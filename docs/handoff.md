@@ -391,3 +391,13 @@ engine12 retains API2/minApp10 and provides fixes to compatible older hosts.
 See [sanitized settings/release evidence](../tests/evidence/source-domains-2026-11-29.json).
 The full live audit is recorded separately from offline success and physical
 Pixel/Xiaomi playback, ngrok/reboot and battery acceptance.
+
+Delivery verified on29 November: main merge097e01a, compatibility exportc9180af,
+all public native/+ manifest versions and signed engine12. The public
+[APK0.3.2](https://github.com/jeanmailpoubelle-rgb/Nuvio_movix/releases/download/anime-host-v0.3.2/Sources-Host-0.3.2.apk)
+was downloaded and SHA256-checked:
+`47b91d2201e3009c78f8dc52cc8ca44a5251309aaec26d0c6d2ea9023a6e633f`.
+The certificate/hash-checking publisher run46221082054 uploaded only the already
+signed public APK; no signing key was uploaded. The completed
+[maintenance investigation](investigations/maintenance-2026-11-29.md) retains
+upstream attention/coverage gaps separately from passing implementation checks.

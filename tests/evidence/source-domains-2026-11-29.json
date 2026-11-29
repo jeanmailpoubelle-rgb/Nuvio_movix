@@ -155,5 +155,14 @@
       "repeat_preflight": "pass",
       "movix_source_repository_checked": false
     }
+  },
+  "delivery": {
+    "main_merge": "097e01a",
+    "legacy_export": "c9180af",
+    "public_manifest_versions_verified": true,
+    "public_engine_sequence_verified": 12,
+    "apk_public_url": "https://github.com/jeanmailpoubelle-rgb/Nuvio_movix/releases/download/anime-host-v0.3.2/Sources-Host-0.3.2.apk",
+    "public_apk_download_hash_verified": true,
+    "signed_apk_publisher_run": 46221082054
   }
 }
