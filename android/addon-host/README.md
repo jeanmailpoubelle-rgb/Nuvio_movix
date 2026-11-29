@@ -4,7 +4,7 @@ One Android app hosts **Anime-Sama+**, **Sources FR+** and **Sources EN+** as
 independent, stream-only Stremio addons. Install their private URLs in Nuvio
 **Addons**. Phone plugins remain a separate installation option.
 
-[Download the signed universal 0.3.0 APK](https://github.com/jeanmailpoubelle-rgb/Nuvio_movix/releases/download/anime-host-v0.3.0/Sources-Host-0.3.0.apk).
+[Download the signed universal 0.3.2 APK](https://github.com/jeanmailpoubelle-rgb/Nuvio_movix/releases/download/anime-host-v0.3.2/Sources-Host-0.3.2.apk).
 Android 8+, phone and TV, ARM32/ARM64/x86/x86_64. Install **over the existing app**;
 do not uninstall or clear data. The historical `local.animesama.host` application
 ID, signing certificate, encrypted credentials, SSH key and original addon URL

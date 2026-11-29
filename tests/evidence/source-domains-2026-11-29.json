@@ -1,0 +1,159 @@
+{
+  "date": "2026-11-29",
+  "source_revision": "3632658bb7948f5a32e5e1b566ae3e8b6f4a5e8e",
+  "versions": {
+    "fr": "1.8.33",
+    "fr_plus": "1.9.0-beta.33",
+    "anime": "1.2.23",
+    "anime_plus": "1.3.0-beta.30",
+    "en": "0.1.0-beta.23",
+    "apk": "0.3.2",
+    "apk_code": 11,
+    "engine_sequence": 12
+  },
+  "reset_contract": {
+    "phone": "pure effective-config switch; retains stored overrides and all other settings",
+    "android": "allowlisted source-domain fields cleared in form only until Save",
+    "preserved": [
+      "AIOmetadata manifest",
+      "Xperience manifest",
+      "TMDB key",
+      "metadata adapter/order",
+      "custom mapping",
+      "edition",
+      "SSH identity",
+      "ngrok connection",
+      "addon tokens/access",
+      "other addons"
+    ]
+  },
+  "offline": {
+    "node_passed": 532,
+    "python_passed": 121,
+    "literal_runtimes": [
+      "mobile",
+      "tv"
+    ],
+    "host_core_passed": 57,
+    "android_lint_release": true,
+    "android_assemble_release": true,
+    "tv_instrumentation": {
+      "run": 46221008736,
+      "passed": 10,
+      "includes": "remote domain reset preserves shared credentials, token and encrypted SSH identity"
+    }
+  },
+  "frembed": {
+    "previous_origin": "https://frembed.pics",
+    "current_origin": "https://frembed.rest",
+    "current_movie_api": {
+      "tmdb": 603,
+      "status": 200,
+      "links": 2
+    },
+    "current_series_api": {
+      "tmdb": 2316,
+      "season": 1,
+      "episode": 1,
+      "status": 200,
+      "links": 3
+    },
+    "old_origin_stale_referer_status": 403,
+    "new_healthy_path_requests_added": 0
+  },
+  "ani_pm": {
+    "default_bootstrap": {
+      "origin": "https://ani.pm",
+      "anilist": 11061,
+      "episode": 1,
+      "status": 200
+    },
+    "alternative_bootstrap": {
+      "origin": "https://anipm.pk",
+      "anilist": 11061,
+      "episode": 1,
+      "status": 200
+    },
+    "scope": "Bootstrap API only for alternative; default full private playback suites separately verified. Settlar/media origins unchanged."
+  },
+  "extra_findings": {
+    "doodstream.com": {
+      "redirect_host": "playmogo.com",
+      "protocol": "existing Dood; exact alias added",
+      "cloud": "challenge, no pass_md5 available; not a playable-media claim"
+    },
+    "bysebuho.com": "separate Byse frontend; no Dood/VOE protocol proof",
+    "embedorigin.cc": "Stream Origin frontend; no Dood/VOE protocol proof",
+    "superplayer.ws": "packed Supervideo player; separate protocol work",
+    "blinkflux.lol": "dormant isolated SwiftFlow audit only; remains disabled"
+  },
+  "apk": {
+    "sha256": "47b91d2201e3009c78f8dc52cc8ca44a5251309aaec26d0c6d2ea9023a6e633f",
+    "certificate_sha256": "9e6c9d4c30838ac79782a572312528ed172da13d9bf96832d52580067bb80653",
+    "application_id": "local.animesama.host",
+    "abi_alignment": "16 KiB checked; all original ABI assets retained",
+    "assets": "Shared source-domain schema and all nine compiled engine hashes verified inside signed APK",
+    "abis": [
+      "arm64-v8a",
+      "armeabi-v7a",
+      "x86",
+      "x86_64"
+    ]
+  },
+  "limits": [
+    "Not physical Android playback, ngrok, reboot or battery acceptance",
+    "Domain changes alone cannot repair an incompatible API/player protocol",
+    "No secret manifest, key, cookie, grant, signed media URL or raw player body included"
+  ],
+  "live_checks": {
+    "source_en": {
+      "aiometadata": {
+        "passed": 19,
+        "total": 19
+      },
+      "xperience": {
+        "passed": 19,
+        "total": 19
+      },
+      "scope": "Installed Mobile entry mapping, playback contract, masters, video, preferred audio and captions"
+    },
+    "vodix_input": {
+      "passed": 12,
+      "total": 12,
+      "scope": "metadata proof only"
+    },
+    "coflix_input": {
+      "passed": 12,
+      "total": 12,
+      "scope": "metadata proof only"
+    },
+    "frembed_premium_recovery": {
+      "passed": 2,
+      "total": 2,
+      "scope": "Ordinary fresh grant, readable HLS and a media segment on literal TV/Mobile"
+    },
+    "office_retry": {
+      "passed": 2,
+      "total": 2,
+      "initial": "Transient media HTTP429 in deep audit",
+      "scope": "Native production entry, media/captions on both literal runtimes"
+    },
+    "daily_mapping": {
+      "run": 46154027611,
+      "event": "schedule",
+      "conclusion": "success",
+      "checked_steps": [
+        "Stage and validate immutable mapping data",
+        "Regression gates",
+        "Publish data only after passing gates",
+        "Refresh legacy installed URLs"
+      ]
+    },
+    "deployed_website": {
+      "first_preflight": "changed modules flagged",
+      "review": "Manual static review of owned challenge/exchange, source schema and player/caption/seek wiring; no new service/API prefix",
+      "repeat_preflight": "pass",
+      "movix_source_repository_checked": false
+    }
+  }
+}
