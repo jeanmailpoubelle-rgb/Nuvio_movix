@@ -65,3 +65,6 @@ coverage in the same change; follow the [addition checklist](maintenance.md#addi
 
 - [Source-domain settings and safe reset](source-domains.md): source overrides,
   per-entry defaults, preservation of credentials and Android editor behaviour.
+
+- [29 November maintenance](investigations/maintenance-2026-11-29.md): safe domain
+  controls, Frembed migration, full audit findings and delivery evidence.

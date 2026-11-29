@@ -1094,7 +1094,7 @@ changes. No healthy-path preflights or signed-media caches are introduced.
 
 The deployed Movix modules were reviewed after the preflight flagged changed
 hashes. Vodix's API, owned challenge/exchange protocol and discovery schema remain
-compatible. New seek-storyboard caching is website UI only; caption ordering/labels
+compatible. The website’s seek-storyboard caching is UI only; caption ordering/labels
 do not justify modifying our grants, trust boundaries or resolver work. The API
 service/prefix inventories are unchanged. No Movix source-repository check was added.
 The scheduled daily mapping run of28 November completed validation/publication and
@@ -1106,3 +1106,7 @@ alias to the existing resolver family. The cloud player requires a challenge,
 so the alias is not a successful-playback claim. Keep the unknown Dood resolution
 and token/upload deduplication rules. Byse/Stream Origin/Superplayer need separate
 protocol work; do not misclassify them as existing hosts to hide audit attention.
+
+The [29 November maintenance report](investigations/maintenance-2026-11-29.md)
+records the completed584-probe scope, strict attention/coverage outcomes, resolved
+findings and separate EN/private/native controls.

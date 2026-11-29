@@ -78,7 +78,7 @@
     "Darkiworld and KissKH are visible upstream but not installed Sources FR integrations.",
     "Movix anime feed is separate from the dedicated Anime-Sama plugin.",
     "No Movix public repository polling.",
-    "29 November: reviewed deployed Vodix challenge/exchange/API routes, subtitle/seek storyboard additions and player category wiring; no new API service/prefix. No source repository polling."
+    "29 November: reviewed deployed Vodix challenge/exchange/API routes, subtitle/seek storyboard support and player category wiring; no new API service/prefix. No source repository polling."
   ],
   "required_daily_steps": [
     "Stage and validate immutable mapping data",
