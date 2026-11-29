@@ -1,0 +1,285 @@
+{
+  "date": "2026-11-29",
+  "run": 46220101234,
+  "workflow_conclusion": "failure (attention and unavailable/unproven paths remain visible)",
+  "deep_audited_revision": "e0007c614fc812b913e8f15b3cd4818911054056",
+  "final_engine_source_revision": "3632658bb7948f5a32e5e1b566ae3e8b6f4a5e8e",
+  "scope": "584 installed-entry and owned recovery probes on literal Mobile/TV, 13 complete shards. No physical playback claim. Follow-up changes tested separately.",
+  "probes": 584,
+  "shards": 13,
+  "statuses": {
+    "pass": 143,
+    "attention": 297,
+    "not-tested": 144
+  },
+  "with_sources": 333,
+  "entries": {
+    "vodix": {
+      "probes": 10,
+      "statuses": {
+        "pass": 10
+      },
+      "with_sources": 10,
+      "issues": {}
+    },
+    "frembed-hosts": {
+      "probes": 32,
+      "statuses": {
+        "attention": 32
+      },
+      "with_sources": 20,
+      "issues": {
+        "candidate-failure": 26,
+        "resolver-returned-no-media": 20,
+        "filtered-only": 6,
+        "upstream-http-failure": 12,
+        "unavailable-or-gated-source": 4,
+        "empty-result": 6
+      }
+    },
+    "movix": {
+      "probes": 68,
+      "statuses": {
+        "pass": 31,
+        "attention": 37
+      },
+      "with_sources": 51,
+      "issues": {
+        "media-unreachable": 2,
+        "subtitle-check-failed": 3,
+        "candidate-failure": 21,
+        "empty-result": 17,
+        "upstream-http-failure": 32,
+        "resolver-returned-no-media": 13,
+        "lookup-budget": 3
+      }
+    },
+    "movix-catalogues": {
+      "probes": 62,
+      "statuses": {
+        "attention": 44,
+        "not-tested": 16,
+        "pass": 2
+      },
+      "with_sources": 22,
+      "issues": {
+        "candidate-failure": 36,
+        "lookup-budget": 4,
+        "resolver-returned-no-media": 30,
+        "upstream-http-failure": 34,
+        "filtered-only": 10,
+        "media-unreachable": 2,
+        "empty-result": 14,
+        "host-not-advertised": 16
+      }
+    },
+    "movix-extra": {
+      "probes": 44,
+      "statuses": {
+        "attention": 44
+      },
+      "with_sources": 38,
+      "issues": {
+        "candidate-failure": 16,
+        "empty-result": 6,
+        "upstream-http-failure": 36,
+        "unsupported-host-advertised": 22,
+        "resolver-returned-no-media": 8,
+        "unavailable-or-gated-source": 10
+      }
+    },
+    "nakios": {
+      "probes": 38,
+      "statuses": {
+        "attention": 36,
+        "pass": 2
+      },
+      "with_sources": 4,
+      "issues": {
+        "candidate-failure": 20,
+        "filtered-only": 34,
+        "resolver-returned-no-media": 18,
+        "unavailable-or-gated-source": 16,
+        "upstream-http-failure": 8,
+        "lookup-budget": 4
+      }
+    },
+    "yablom": {
+      "probes": 18,
+      "statuses": {
+        "pass": 18
+      },
+      "with_sources": 18,
+      "issues": {}
+    },
+    "anime-sama": {
+      "probes": 52,
+      "statuses": {
+        "pass": 26,
+        "attention": 26
+      },
+      "with_sources": 52,
+      "issues": {
+        "upstream-http-failure": 26
+      }
+    },
+    "anime-sama-smoothpre": {
+      "probes": 52,
+      "statuses": {
+        "not-tested": 42,
+        "attention": 4,
+        "pass": 6
+      },
+      "with_sources": 10,
+      "issues": {
+        "host-not-advertised": 42,
+        "unavailable-or-gated-source": 4,
+        "upstream-http-failure": 30
+      }
+    },
+    "anime-sama-voe": {
+      "probes": 52,
+      "statuses": {
+        "pass": 20,
+        "attention": 18,
+        "not-tested": 14
+      },
+      "with_sources": 32,
+      "issues": {
+        "empty-result": 6,
+        "upstream-http-failure": 28,
+        "host-not-advertised": 14,
+        "candidate-failure": 8
+      }
+    },
+    "anime-sama-uqload": {
+      "probes": 52,
+      "statuses": {
+        "pass": 24,
+        "attention": 22,
+        "not-tested": 6
+      },
+      "with_sources": 46,
+      "issues": {
+        "upstream-http-failure": 26,
+        "host-not-advertised": 6
+      }
+    },
+    "anime-sama-vidmoly": {
+      "probes": 52,
+      "statuses": {
+        "not-tested": 52
+      },
+      "with_sources": 0,
+      "issues": {
+        "host-not-advertised": 52,
+        "upstream-http-failure": 26
+      }
+    },
+    "anime-sama-other": {
+      "probes": 52,
+      "statuses": {
+        "attention": 34,
+        "not-tested": 14,
+        "pass": 4
+      },
+      "with_sources": 30,
+      "issues": {
+        "candidate-failure": 12,
+        "unavailable-or-gated-source": 15,
+        "upstream-http-failure": 34,
+        "host-not-advertised": 14,
+        "empty-result": 8
+      }
+    }
+  },
+  "host_coverage": {
+    "ansembed": {
+      "extractions_observed": 94,
+      "status": "observed"
+    },
+    "dood": {
+      "extractions_observed": 12,
+      "status": "observed"
+    },
+    "dropload": {
+      "extractions_observed": 12,
+      "status": "observed"
+    },
+    "lulu": {
+      "extractions_observed": 14,
+      "status": "observed"
+    },
+    "mixdrop": {
+      "extractions_observed": 8,
+      "status": "observed"
+    },
+    "seek": {
+      "extractions_observed": 30,
+      "status": "observed"
+    },
+    "sendvid": {
+      "extractions_observed": 3,
+      "status": "observed"
+    },
+    "sharecloudy": {
+      "extractions_observed": 22,
+      "status": "observed"
+    },
+    "smoothpre": {
+      "extractions_observed": 20,
+      "status": "observed"
+    },
+    "streamwish": {
+      "extractions_observed": 0,
+      "status": "not-tested-live"
+    },
+    "uqload": {
+      "extractions_observed": 170,
+      "status": "observed"
+    },
+    "vidara": {
+      "extractions_observed": 12,
+      "status": "observed"
+    },
+    "vidmoly": {
+      "extractions_observed": 0,
+      "status": "not-tested-live"
+    },
+    "vidzy": {
+      "extractions_observed": 114,
+      "status": "observed"
+    },
+    "voe": {
+      "extractions_observed": 118,
+      "status": "observed"
+    }
+  },
+  "fixes": [
+    "Frembed .pics to .rest with current API/Referer/Origin and no new preflight",
+    "Domain-only phone defaults switch and host form reset preserve credentials/other settings",
+    "Movix custom website origins cannot poison maintained-domain cache",
+    "Verified doodstream.com redirect to known playmogo.com; no invented Dood quality"
+  ],
+  "followups": {
+    "source_domain_regressions": "532 Node,121 Python,57 core,10 TV D-pad; both literal runtime suites; all pass",
+    "dood_alias_recheck": "Both runtimes preserve available sources; Dood challenge remains unavailable. Other unknown protocols stay explicit.",
+    "office_retry": "Both runtimes pass with readable media and captions after initial HTTP429",
+    "frembed_premium_recovery": "2/2 pass: fresh grant, master and media segment on both runtimes",
+    "preflight_repeat": "pass after manual static review of deployed modules; no new services/API prefixes, no Movix repo check",
+    "daily_mapping": "Actual scheduled run46154027611 completed all required validation/publication/compatibility steps",
+    "en_suites": "19/19 each with AIOmetadata and Xperience; masters/media/preferred audio/captions checked",
+    "vodix_input": "12/12 metadata proofs pass",
+    "coflix_input": "12/12 metadata proofs pass",
+    "generic_batch": "Remarried Empress primary proof and Vodix/Coflix available; Cinemeta needs missing official TVDB episode IDs. No guessed mapping added."
+  },
+  "remaining": [
+    "Host404/403/5xx, rate limiting and network failures; some readable files are below FR720p minimum",
+    "144 samples do not advertise the selected host; Vidmoly and StreamWish have no live extraction proof in this matrix",
+    "Byse, Stream Origin, Superplayer are separate unsupported protocols; no speculative aliasing",
+    "Dood cloud challenge remains; source quality unknown without a trusted inventory",
+    "Sendvid remains unavailable on historical TV1.0.0 text-only binary bridge",
+    "Disabled SwiftFlow is exercised only by an explicitly opted-in isolated audit; it remains off in installed production",
+    "No physical Pixel/Xiaomi playback, ngrok, reboot or battery acceptance claimed"
+  ]
+}

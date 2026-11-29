@@ -2,7 +2,7 @@ plugins { id("com.android.application") }
 android {
     namespace = "local.animesama.host"
     compileSdk { version = release(37) }
-    defaultConfig { applicationId = "local.animesama.host"; minSdk = 26; targetSdk = 35; versionCode = 10; versionName = "0.3.1"; testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner" }
+    defaultConfig { applicationId = "local.animesama.host"; minSdk = 26; targetSdk = 35; versionCode = 11; versionName = "0.3.2"; testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner" }
     compileOptions { sourceCompatibility = JavaVersion.VERSION_17; targetCompatibility = JavaVersion.VERSION_17; isCoreLibraryDesugaringEnabled = true }
 
 }
@@ -18,7 +18,7 @@ dependencies {
 }
 abstract class SyncEngine : DefaultTask() {
     @get:Internal abstract val repository: DirectoryProperty
-    @get:InputFiles val engineInputs get() = project.files(repository.file("hosted-engines/bundled.json"), repository.file("hosted-engines/release-public.pem"), project.fileTree(repository.dir("plugins")) { include("**/providers/*.js") })
+    @get:InputFiles val engineInputs get() = project.files(repository.file("config/source-domains.json"), repository.file("hosted-engines/bundled.json"), repository.file("hosted-engines/release-public.pem"), project.fileTree(repository.dir("plugins")) { include("**/providers/*.js") })
     @get:OutputDirectory abstract val outputDirectory: DirectoryProperty
     @TaskAction fun copyEngine() {
         val root = repository.get().asFile
@@ -29,6 +29,7 @@ abstract class SyncEngine : DefaultTask() {
             val file = root.resolve((spec as Map<*, *>)["path"] as String)
             file.copyTo(dir.resolve(name as String), overwrite = true)
         }
+        root.resolve("config/source-domains.json").copyTo(dir.resolve("source-domains.json"))
         root.resolve("hosted-engines/bundled.json").copyTo(dir.resolve("engine-package.json"))
         root.resolve("hosted-engines/release-public.pem").copyTo(dir.resolve("release-public.pem"))
     }

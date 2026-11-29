@@ -443,3 +443,23 @@ test('EN never replaces a conflicting known input episode ID with reference data
   assert.equal((await t.run()).length,0);
   assert.ok(!t.calls.some(c=>c.url.startsWith(config.referenceCatalog+'/')||c.url.includes('playback-bootstrap')));
 });
+
+test('EN website domain override is lookup-local, updates Referer/Origin and never rewrites Settlar/media',async()=>{
+  const replacement='https://replacement.example';
+  const custom=load({settings:{aniPmBaseUrl:replacement},respond:(url,opts)=>response(url.replace(replacement,config.baseUrl))});
+  const reset=load({settings:{aniPmBaseUrl:replacement,sourceDomainsDefault:true}});
+  const original=JSON.parse(JSON.stringify(custom.ctx.SCRAPER_SETTINGS));
+  const [a,b]=await Promise.all([custom.run(),reset.run()]);assert.equal(a.length,2);assert.equal(b.length,2);
+  for(const [h,base] of [[custom,replacement],[reset,config.baseUrl]]){
+    const website=h.calls.filter(c=>c.url.includes('/api/anime/'));
+    assert.ok(website.length);assert.ok(website.every(c=>c.url.startsWith(base+'/')));
+    assert.ok(website.every(c=>c.opts.headers.Referer===base+'/'&&c.opts.headers.Origin===base));
+    assert.ok(h.calls.some(c=>c.url.startsWith(config.embedOrigin+'/api/embed/session?')&&!c.opts.headers.Referer));
+    assert.ok(h.calls.some(c=>c.url.startsWith(signed)));
+  }
+  assert.equal(JSON.stringify(custom.ctx.SCRAPER_SETTINGS),JSON.stringify(original));
+});
+test('invalid EN website override stops before requests; maintained-defaults switch ignores it',async()=>{
+  const bad=load({settings:{aniPmBaseUrl:'https://user:SECRET@host.example'}});assert.equal((await bad.run()).length,0);assert.equal(bad.calls.length,0);assert.ok(!bad.logs.join('').includes('SECRET'));
+  const ignored=load({settings:{aniPmBaseUrl:'invalid',sourceDomainsDefault:true}});assert.equal((await ignored.run()).length,2);
+});

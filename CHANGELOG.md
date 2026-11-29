@@ -1,5 +1,20 @@
 # Changes
 
+## 29 November2026 — source-domain controls and Frembed migration
+
+- FR1.8.33 / FR+beta33, Anime-Sama1.2.23 / +beta30 and EN+beta23 expose optional
+  source-domain overrides. Maintained-defaults switches ignore only domain keys;
+  metadata credentials and unrelated settings are neither erased nor rewritten.
+- Frembed uses `.rest`; API/Referer/Origin change together, with no new preflight.
+  Ani.pm uses lookup-local website overrides; Settlar/media trust stays unchanged.
+- Sources Host0.3.2 adds per-addon domain forms and a scoped reset using the shared
+  schema. Existing compatible hosts can update engine defaults without this APK.
+- Recognize the verified doodstream.com → playmogo.com Dood alias without
+  adding a new protocol or inventing a resolution. Its cloud challenge remains
+  an availability limitation. Keep custom Movix origins out of default caches.
+- Review deployed Movix module changes and actual scheduled mapping execution;
+  keep unavailable sources and missing official episode proof visible in audits.
+
 ## Anime-Sama+1.3.0-beta.29 — Xperience early streaming dates
 
 - Recover an earlier Xperience release date only with independently confirmed

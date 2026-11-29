@@ -1,16 +1,16 @@
 {
   "name": "Sources FR",
-  "version": "1.8.32",
+  "version": "1.8.33",
   "description": "French providers with shared host resolvers; minimum 720p, unknown resolution kept.",
   "author": "Sources FR contributors",
   "scrapers": [
     {
       "id": "french-vodix",
       "name": "Sources FR",
-      "version": "1.8.32",
+      "version": "1.8.33",
       "filename": "providers/vodix.js",
       "author": "Sources FR contributors",
-      "description": "Movix / Vodix \u00b7 Public UHD/HDR catalogue; original multi-audio HLS. TVDB-order translation not yet verified.",
+      "description": "Movix / Vodix · Public UHD/HDR catalogue; original multi-audio HLS. TVDB-order translation not yet verified.",
       "supportedTypes": [
         "movie",
         "tv"
@@ -29,10 +29,10 @@
     {
       "id": "french-frembed-hosts",
       "name": "Sources FR",
-      "version": "1.8.32",
+      "version": "1.8.33",
       "filename": "providers/frembed-hosts.js",
       "author": "Sources FR contributors",
-      "description": "Frembed / Hosts \u00b7 TMDB discovery; shared host extraction, audio/quality inspection and native TV compatibility.",
+      "description": "Frembed / Hosts · TMDB discovery; shared host extraction, audio/quality inspection and native TV compatibility.",
       "supportedTypes": [
         "movie",
         "tv"
@@ -47,13 +47,14 @@
         "fr",
         "en"
       ],
-      "sourceLabel": "Frembed / Hosts"
+      "sourceLabel": "Frembed / Hosts",
+      "hasSettings": true
     },
     {
       "id": "movix-tv",
       "name": "Sources FR",
-      "description": "Purstream API / Cpasmal \u00b7 Fast TMDB mapping; direct Purstream recovery; VF/VOSTFR backup players.",
-      "version": "1.8.32",
+      "description": "Purstream API / Cpasmal · Fast TMDB mapping; direct Purstream recovery; VF/VOSTFR backup players.",
+      "version": "1.8.33",
       "author": "Sources FR contributors",
       "supportedTypes": [
         "movie",
@@ -70,15 +71,16 @@
         "fr",
         "en"
       ],
-      "sourceLabel": "Purstream API / Cpasmal"
+      "sourceLabel": "Purstream API / Cpasmal",
+      "hasSettings": true
     },
     {
       "id": "french-movix-catalogues",
       "name": "Sources FR",
-      "version": "1.8.32",
+      "version": "1.8.33",
       "filename": "providers/movix-catalogues.js",
       "author": "Sources FR contributors",
-      "description": "Movix / Catalogues \u00b7 Public Wiflix, FStream and Coflix lists; exact TMDB episodes, shared native host resolvers.",
+      "description": "Movix / Catalogues · Public Wiflix, FStream and Coflix lists; exact TMDB episodes, shared native host resolvers.",
       "supportedTypes": [
         "movie",
         "tv"
@@ -93,15 +95,16 @@
         "fr",
         "en"
       ],
-      "sourceLabel": "Movix / Catalogues"
+      "sourceLabel": "Movix / Catalogues",
+      "hasSettings": true
     },
     {
       "id": "french-movix-extra",
       "name": "Sources FR",
-      "version": "1.8.32",
+      "version": "1.8.33",
       "filename": "providers/movix-extra.js",
       "author": "Sources FR contributors",
-      "description": "Movix / Extra \u00b7 Public custom and Omega lists; native SeekStreaming and shared host resolvers.",
+      "description": "Movix / Extra · Public custom and Omega lists; native SeekStreaming and shared host resolvers.",
       "supportedTypes": [
         "movie",
         "tv"
@@ -116,15 +119,16 @@
         "fr",
         "en"
       ],
-      "sourceLabel": "Movix / Extra"
+      "sourceLabel": "Movix / Extra",
+      "hasSettings": true
     },
     {
       "id": "nakios-tv",
       "name": "Sources FR",
-      "version": "1.8.32",
+      "version": "1.8.33",
       "filename": "providers/nakios.js",
       "author": "Sources FR contributors",
-      "description": "French Catalogue / Vidzy \u00b7 VF/VOSTFR TMDB lookup; Nakios, Purestream CC and Movix Free catalogue recovery with domain discovery.",
+      "description": "French Catalogue / Vidzy · VF/VOSTFR TMDB lookup; Nakios, Purestream CC and Movix Free catalogue recovery with domain discovery.",
       "supportedTypes": [
         "movie",
         "tv"
@@ -139,13 +143,14 @@
         "fr",
         "en"
       ],
-      "sourceLabel": "French Catalogue / Vidzy"
+      "sourceLabel": "French Catalogue / Vidzy",
+      "hasSettings": true
     },
     {
       "id": "french-yablom",
       "name": "Sources FR",
-      "description": "Yablom / Films \u00b7 Exact movie title/year matching; ShareCloudy playback; validated domain and entry-path recovery.",
-      "version": "1.8.32",
+      "description": "Yablom / Films · Exact movie title/year matching; ShareCloudy playback; validated domain and entry-path recovery.",
+      "version": "1.8.33",
       "author": "Sources FR contributors",
       "supportedTypes": [
         "movie"
@@ -161,12 +166,13 @@
         "fr",
         "en"
       ],
-      "sourceLabel": "Yablom / Films"
+      "sourceLabel": "Yablom / Films",
+      "hasSettings": true
     },
     {
       "id": "purstream-tv",
-      "name": "Purstream (retired \u2014 merged into Purstream API)",
-      "version": "1.8.32",
+      "name": "Purstream (retired — merged into Purstream API)",
+      "version": "1.8.33",
       "filename": "providers/purstream.js",
       "author": "Sources FR contributors",
       "description": "Migration entry for TV 1.0.0. Use Purstream API / Cpasmal; this entry performs no requests.",

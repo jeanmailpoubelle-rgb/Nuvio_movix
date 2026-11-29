@@ -57,13 +57,13 @@ releases and unsigned CI artifacts are different; never publish signing keys.
 Phone/TV installation, foreground recovery and playback need device acceptance;
 a passing JVM test is not physical TV evidence. Sources Host0.3.1 now includes FR and EN; keep the historical prototype evidence separate.
 
-## Current maintenance scope — 27 November 2026
+## Current maintenance scope — 29 November 2026
 
 | Scope | Installed code / tooling | What must stay separate |
 | --- | --- | --- |
-| Native FR1.8.32 / Anime-Sama1.2.22 | `main`; shared resolvers/source discovery | Native metadata; no private manifest requirement |
-| Sources FR+1.9.0-beta.32 / Anime-Sama+1.3.0-beta.29 | Canonical + manifests; `audit.py`, configured-input workflow | Per-backend reference mapping and per-entry settings |
-| Sources EN+0.1.0-beta.22 | Own manifest, `sources-en-maintenance.json`, `verify_sources_en.py` | AniBridge mapping, ani.zip veto, independent Standard/Beta playback |
+| Native FR1.8.33 / Anime-Sama1.2.23 | `main`; shared resolvers/source discovery | Native metadata; no private manifest requirement |
+| Sources FR+1.9.0-beta.33 / Anime-Sama+1.3.0-beta.30 | Canonical + manifests; `audit.py`, configured-input workflow | Per-backend reference mapping and per-entry settings |
+| Sources EN+0.1.0-beta.23 | Own manifest, `sources-en-maintenance.json`, `verify_sources_en.py` | AniBridge mapping, ani.zip veto, independent Standard/Beta playback |
 | Settings diagnostics | Episode diagnostic and EN diagnostic manifests/entries | Informational rows, never successful media |
 
 Use dated verification/evidence for the scope actually tested. The24 November
@@ -1080,3 +1080,33 @@ The focused `anime-fresh-episode.yml` workflow accepts public series/episode inp
 Overgeared (TMDB324502, IMDb tt43691353, S1E1–2) exercises the date discrepancy.
 Check actual selected source slots, not just absence of an error code. Never log
 private manifests or metadata bodies. See [the recovery contract](anime-mapping-fallback.md#xperience-early-streaming-release-proof).
+
+## Source-domain maintenance —29 November2026
+
+Current controls and reset safety are documented in [source domains](source-domains.md).
+Keep the source-schema allowlist free of manifest/API-key/metadata fields. Test
+ignored malformed overrides, API/Referer/Origin consistency, no stored-settings
+mutation, concurrent EN isolation, both literal wrappers and the Android TV reset.
+The phone switch ignores saved addresses; the APK reset clears domain fields only.
+Refresh per-profile plugin entries; explicit obsolete overrides require clearing,
+updating or enabling maintained defaults. Domain changes do not imply host protocol
+changes. No healthy-path preflights or signed-media caches are introduced.
+
+The deployed Movix modules were reviewed after the preflight flagged changed
+hashes. Vodix's API, owned challenge/exchange protocol and discovery schema remain
+compatible. The website’s seek-storyboard caching is UI only; caption ordering/labels
+do not justify modifying our grants, trust boundaries or resolver work. The API
+service/prefix inventories are unchanged. No Movix source-repository check was added.
+The scheduled daily mapping run of28 November completed validation/publication and
+compatibility refresh; record its actual run ID and freshness in dated evidence.
+
+The extra-catalogue audit also found unlabelled `doodstream.com` embeds. A sampled
+public link redirects to the known `playmogo.com` Dood player; add only that exact
+alias to the existing resolver family. The cloud player requires a challenge,
+so the alias is not a successful-playback claim. Keep the unknown Dood resolution
+and token/upload deduplication rules. Byse/Stream Origin/Superplayer need separate
+protocol work; do not misclassify them as existing hosts to hide audit attention.
+
+The [29 November maintenance report](investigations/maintenance-2026-11-29.md)
+records the completed584-probe scope, strict attention/coverage outcomes, resolved
+findings and separate EN/private/native controls.

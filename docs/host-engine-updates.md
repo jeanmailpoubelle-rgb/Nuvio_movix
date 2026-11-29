@@ -1,6 +1,6 @@
 # Hosted engine releases
 
-Sources Host0.3.0/API1 separates Android runtime updates from discovery/mapping/
+Sources Host0.3.2/API2 separates Android runtime updates from discovery/mapping/
 resolver updates. Phone plugins and hosted engines consume the same generated
 production bundles. `scripts/build.cjs` maintains `hosted-engines/bundled.json`;
 never hand-edit hashes or resolver assets.
@@ -117,3 +117,14 @@ retained release key; compatible Sources Host installs need an engine refresh,
 not a new APK. FR/EN versions and policies are unchanged. Normal startup/on-use
 checks retain their six-hour cooldown; use the manual engine check for immediate
 installation. See [public evidence](../tests/evidence/overgeared-xperience-2026-11-29.json).
+
+## 29 November2026 — engine12 and Host0.3.2
+
+Authenticated sequence12 contains FR+beta33, Anime-Sama+beta30 and EN+beta23.
+It updates Frembed to `.rest`, adds optional scoped source-domain settings and
+recognizes the verified doodstream.com alias. It retains API2/minApp10 and the
+existing release key, so Host0.3.1 can receive engine fixes without reinstalling.
+Host0.3.2/code11 adds the source-domain editor and reset UI; those Android controls
+require the new APK. Both use the [same schema and reset contract](source-domains.md).
+The signing certificate remains the original certificate; no keys/manifests are in
+engine metadata or APKs.

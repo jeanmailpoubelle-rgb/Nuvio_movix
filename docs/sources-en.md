@@ -1,8 +1,8 @@
 # Sources EN+ — Ani.pm
 
-Version **0.1.0-beta.22** is a dedicated phone-first plugin, with its own manifest,
+Version **0.1.0-beta.23** is a dedicated phone-first plugin, with its own manifest,
 independent Ani.pm Standard and Beta playback entries and one settings-only diagnostic. It is separate from Sources FR, Anime-Sama and the episode
-diagnostic. Existing provider bundles and settings remain unchanged.
+diagnostic. Mapping and playback policies remain independent.
 
 Xperience is also supported through an explicit input adapter; see
 [Xperience setup and boundaries](xperience.md). Existing settings still default
@@ -518,3 +518,11 @@ combined-season regression, not a separate live AIOmetadata-profile proof.
   remote player scripts. Do not return embed pages as native stream URLs.
 - Full catalogue coverage, physical phone/TV playback, all tracks and seeking are
   not established by the finite fixtures or HTTP samples.
+
+## Optional source address — beta23
+
+Each entry exposes `aniPmBaseUrl` for the website/API only. Blank uses the
+maintained domain. The maintained-defaults switch ignores custom domains without
+erasing either metadata manifest or other settings. Settlar, media and mapping
+origins remain separately validated; concurrent lookups do not share a mutable
+website override. See [source-domain controls](source-domains.md).

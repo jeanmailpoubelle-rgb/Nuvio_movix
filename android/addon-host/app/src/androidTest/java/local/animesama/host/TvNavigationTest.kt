@@ -148,4 +148,29 @@ class TvNavigationTest {
         assertFalse(HostService.running)
         key(KeyEvent.KEYCODE_DPAD_UP); focused(R.id.check_updates)
     }
+    @Test fun domainOnlyResetPreservesSharedCredentialsIdentityAndOtherAddonOptions() {
+        val store = SecretStore(instrumentation.targetContext)
+        store.tunnelIdentity()
+        store.update { saved ->
+            saved.put("tmdbKey", "synthetic-key")
+            saved.getJSONObject("settings").put("aiometadataSavedManifestUrl", "https://aio.example/private/manifest.json")
+                .put("xperienceManifestUrl", "https://xp.example/private/manifest.json")
+            HostedAddons.rows(saved).single().getJSONObject("options")
+                .put("animeSamaBaseUrl", "https://old.example").put("version", "vostfr").put("sourceMap", "KEEP")
+        }
+        val before = store.load()
+        scenario.recreate(); open(R.id.manage_addon); key(KeyEvent.KEYCODE_DPAD_CENTER)
+        focused(R.id.addon_name)
+        open(R.id.reset_domains)
+        scenario.onActivity { assertEquals("", it.findViewById<EditText>(R.id.domain_anime).text.toString()) }
+        open(R.id.save_start)
+        val after = store.load()
+        for (key in listOf("settings", "tmdbKey", "tunnelPrivateKey")) assertEquals(before.get(key).toString(), after.get(key).toString())
+        val old = HostedAddons.rows(before).single(); val updated = HostedAddons.rows(after).single()
+        for (key in listOf("id", "token", "family", "enabled", "access")) assertEquals(old.get(key), updated.get(key))
+        val options = updated.getJSONObject("options")
+        assertFalse(options.has("animeSamaBaseUrl"));assertTrue(options.getBoolean("sourceDomainsDefault"))
+        assertEquals("vostfr", options.getString("version"));assertEquals("KEEP", options.getString("sourceMap"))
+    }
+
 }

@@ -1,6 +1,6 @@
 # Documentation map
 
-Start with the root [installation overview](../README.md). `main` contains both native and + distributions generated from shared source. Reviewed 24 November 2026.
+Start with the root [installation overview](../README.md). `main` contains both native and + distributions generated from shared source. Reviewed 29 November 2026.
 Current versions and copyable install URLs live in the root README; current limitations and
 historical observations have separate homes.
 
@@ -62,3 +62,9 @@ coverage in the same change; follow the [addition checklist](maintenance.md#addi
 - [Sources Host0.3.0 implementation and checks](investigations/host030-2026-11-26.md).
 
 - [27 November maintenance: complete scope, Vodix ranges and retired directory](investigations/maintenance-2026-11-27.md)
+
+- [Source-domain settings and safe reset](source-domains.md): source overrides,
+  per-entry defaults, preservation of credentials and Android editor behaviour.
+
+- [29 November maintenance](investigations/maintenance-2026-11-29.md): safe domain
+  controls, Frembed migration, full audit findings and delivery evidence.

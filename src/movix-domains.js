@@ -3,7 +3,7 @@
 var movixHealthy = null;
 function movixEndpoint(ctx) {
     if (ctx.movixEndpoint) return ctx.movixEndpoint;
-    var s = settings(), cached = !s.apiBase && movixHealthy && Date.now() < movixHealthy.expires ? movixHealthy : null;
+    var s = settings(), cached = !s.apiBase && !s.siteBase && movixHealthy && Date.now() < movixHealthy.expires ? movixHealthy : null;
     ctx.movixEndpoint = { api: site(s.apiBase || cached && cached.api || ENDPOINTS.purstream.wrapperApi),
         site: site(s.siteBase || cached && cached.site || ENDPOINTS.purstream.wrapperSite) };
     return ctx.movixEndpoint;
@@ -52,7 +52,7 @@ function discoverMovix(ctx) {
 }
 function movixJson(path, stage, ctx, accept) {
     if (ctx.movixStoppedError) return Promise.reject(ctx.movixStoppedError);
-    var s = settings(), automatic = !s.apiBase && s.movixFailover !== false;
+    var s = settings(), automatic = !s.apiBase && !s.siteBase && s.movixFailover !== false;
     var first = movixEndpoint(ctx), queue = [first].concat(automatic ? ENDPOINTS.movix.mirrors : []);
     var seen = {}, last, discovered = false;
     ctx.movixDead = ctx.movixDead || {};

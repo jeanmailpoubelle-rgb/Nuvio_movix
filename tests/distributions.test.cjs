@@ -16,7 +16,7 @@ test('every manifest resolves to generated code; native settings never advertise
         const fields = require(artifact).onSettings();
         if (track === 'native') {
           assert.ok(!fields.some(f => ['aiometadataSavedManifestUrl','xperienceManifestUrl','episodeMetadataSource'].includes(f.key)));
-        } else if (product !== 'diagnostic') {
+        } else if (product !== 'diagnostic' && entry.id !== 'french-yablom') {
           assert.ok(fields.some(f => f.key === 'xperienceManifestUrl'));
         }
       }

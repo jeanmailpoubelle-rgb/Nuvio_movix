@@ -148,3 +148,13 @@ test('direct API domain status recovery reuses metadata and verifies the newly f
     assert.equal(item.headers.Referer, 'https://purstream.next-example/');
     assert.equal(h.calls.filter(call => call.url.includes('/3/movie/603')).length, 1);
 });
+test('a website-only override cannot poison maintained-domain recovery after reset',async()=>{
+    const h=load('movix',[{path:dog+primary,body:playable}],{siteBase:'https://custom.example'});
+    assert.equal((await h.run('603','movie')).length,1);
+    assert.equal(h.calls[0].options.headers.Referer,'https://custom.example/');
+    h.context.SCRAPER_SETTINGS.sourceDomainsDefault=true;
+    assert.equal((await h.run('603','movie')).length,1);
+    assert.equal(h.calls[1].options.headers.Referer,'https://movix.dog/');
+    assert.equal(h.context.SCRAPER_SETTINGS.siteBase,'https://custom.example');
+    assert.equal(h.calls.length,2);
+});

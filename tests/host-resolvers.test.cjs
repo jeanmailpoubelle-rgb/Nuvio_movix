@@ -124,7 +124,7 @@ test('Frembed redirect bodies are reused and HLS metadata is not fetched twice',
     ], {inspectHls: true});
     const [item] = await h.run('603', 'movie');
     assert.equal(item.quality, '1080p'); assert.equal(h.calls.length, 2);
-    assert.equal(item.headers.Referer, 'https://frembed.pics/films?id=603');
+    assert.equal(item.headers.Referer, 'https://frembed.rest/films?id=603');
 });
 test('a failed host does not discard healthy streams and host concurrency is bounded', async () => {
     const h = load('frembed-hosts', [
@@ -169,4 +169,14 @@ test('direct Uqload promotional URLs do not satisfy selection or suppress a vali
   {path:'/api/films?',body:{links:[{url:'https://uqload.vc/static/hero.mp4'},{url:'https://cdn.example/real.mp4',quality:'720p',lang:'vf'}]}}
  ]);
  const result=await h.run('603','movie');assert.equal(result.length,1);assert.equal(result[0].url,'https://cdn.example/real.mp4');assert.equal(h.calls.length,1);
+});
+test('verified doodstream.com entry redirects to the known Dood player without needing an upstream host label',async()=>{
+    const h=load('movix-extra',[
+        {path:'/api/links/movie/603',body:{success:true,type:'movie',data:{id:603,links:[{url:'https://doodstream.com/e/fixture',language:'VF',quality:'1080p'}]}}},
+        {path:'https://doodstream.com/e/fixture',url:'https://playmogo.com/e/fixture',body:'<title>Fixture - DoodStream.com</title>$.get("/pass_md5/key/publishedtoken")'},
+        {path:'https://playmogo.com/pass_md5/key/publishedtoken',body:'https://cdn.example/file/'}
+    ]);
+    const [item]=await h.run('603','movie');assert.ok(item);assert.equal(item.quality,undefined);
+    assert.equal(item.headers.Referer,'https://playmogo.com/');assert.equal(h.calls.length,3);
+    assert.ok(!h.calls.some(c=>c.url.startsWith('https://cdn.example/')));
 });

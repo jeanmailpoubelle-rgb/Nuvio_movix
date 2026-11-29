@@ -1,4 +1,4 @@
-# Handoff — mis à jour le 27 novembre 2026
+# Handoff — mis à jour le 29 novembre 2026
 
 ## État et décisions
 
@@ -10,7 +10,7 @@
   Les identifiants et partitions d’hébergeurs restent inchangés.
 - `aiometadata-input` sert les anciennes URL, par export des artefacts « + ».
   Toute modification de source se fait sur `main`, jamais dans cet export.
-- Application : **Sources Host 0.3.0**, dans `android/addon-host/`, avec interface
+- Application : **Sources Host 0.3.2**, dans `android/addon-host/`, avec interface
   télécommande TV, tunnel SSH ngrok intégré et APK universel téléphone/TV. Même application ID, stockage et
   certificat pour préserver les mises à jour. FR/EN hébergés sont intégrés, avec UI par addon et mises à jour de moteurs authentifiées. Voir [livraison des moteurs](host-engine-updates.md) : le secret CI de signature nécessite encore une configuration administrateur (connexion actuelle403).
 - L’utilisateur utilise Nuvio TV **1.1.0** et Mobile. Les fixtures TV historiques
@@ -369,3 +369,25 @@ upload/token plus matching language/format/headers deduplicates within a worker;
 Dood MP4 upload/catalogue labels no longer establish resolution. No probes or
 signed-URL cache. Kalki’s two FStream wrappers identify the same upload; the cloud
 runner cannot confirm720p because supplied media URLs return `error_wrong_ip`.
+
+## Source-domain controls —29 November2026
+
+FR1.8.33/+beta33, Anime-Sama1.2.23/+beta30 and EN+beta23 add the shared
+[source-domain schema and safe reset](source-domains.md). Phone resets only
+ignore domain overrides; APK0.3.2 clears domain fields in the form until Save.
+Both manifests, TMDB key, metadata selection, SSH/connection, tokens and all other
+options remain intact. Movix custom website settings cannot poison the maintained
+origin cache. Native source gears expose no private-metadata requirements.
+
+Frembed `.pics` redirects to `.rest`; direct movie/series inventories respond200,
+where old Referer requests fail403. The verified doodstream.com redirect uses the
+existing Dood resolver, with no quality probing or guessed resolution. Byse, Stream
+Origin and Superplayer are separate unsupported protocols. SwiftFlow stays disabled.
+
+Tests:532 Node,121 Python, both literal wrappers,57 host-core tests, release lint/
+assembly and10 real D-pad emulator tests (including domain reset and credential/
+SSH preservation). Signed APK0.3.2/code11 uses the original package/certificate;
+engine12 retains API2/minApp10 and provides fixes to compatible older hosts.
+See [sanitized settings/release evidence](../tests/evidence/source-domains-2026-11-29.json).
+The full live audit is recorded separately from offline success and physical
+Pixel/Xiaomi playback, ngrok/reboot and battery acceptance.

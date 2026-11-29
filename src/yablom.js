@@ -118,6 +118,7 @@ function yablomLookup(ctx) {
     return tmdbDetails(ctx).then(function (meta) {
         var mirrors = settings().yablomMirrors || ENDPOINTS.yablom.mirrors;
         if (!Array.isArray(mirrors) || !mirrors.length || mirrors.length > 3) throw new Error('Yablom: expected one to three mirrors');
+        if (settings().yablomBaseUrl) mirrors = [{site:settings().yablomBaseUrl}].concat(mirrors).slice(0,3);
         mirrors = mirrors.map(function (item) {
             var root = yablomRoot(typeof item === 'string' ? item : item.site), search = typeof item === 'object' && item.search;
             if (search && (site(search) !== search.replace(/\/$/, '') || origin(search) !== root)) throw new Error('Yablom: search route must belong to its site');

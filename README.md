@@ -22,31 +22,31 @@ Les versions natives n’exigent aucun manifeste personnel.
 Actualiser le dépôt dans chaque profil Nuvio utilisé : le code téléchargé et les
 réglages des fournisseurs sont propres au profil.
 
-**Sources FR** — natif · 1.8.32
+**Sources FR** — natif · 1.8.33
 
 ```text
 https://raw.githubusercontent.com/jeanmailpoubelle-rgb/Nuvio_movix/main/manifest.json
 ```
 
-**Anime-Sama** — natif · 1.2.22
+**Anime-Sama** — natif · 1.2.23
 
 ```text
 https://raw.githubusercontent.com/jeanmailpoubelle-rgb/Nuvio_movix/main/plugins/anime-sama/manifest.json
 ```
 
-**Sources FR+** — correspondance des épisodes · 1.9.0-beta.32
+**Sources FR+** — correspondance des épisodes · 1.9.0-beta.33
 
 ```text
 https://raw.githubusercontent.com/jeanmailpoubelle-rgb/Nuvio_movix/main/plugins/sources-fr-plus/manifest.json
 ```
 
-**Anime-Sama+** — correspondance des épisodes · 1.3.0-beta.29
+**Anime-Sama+** — correspondance des épisodes · 1.3.0-beta.30
 
 ```text
 https://raw.githubusercontent.com/jeanmailpoubelle-rgb/Nuvio_movix/main/plugins/anime-sama-plus/manifest.json
 ```
 
-**Sources EN+** — Ani.pm Standard et Beta · 0.1.0-beta.22
+**Sources EN+** — Ani.pm Standard et Beta · 0.1.0-beta.23
 
 ```text
 https://raw.githubusercontent.com/jeanmailpoubelle-rgb/Nuvio_movix/main/plugins/sources-en/manifest.json
@@ -71,11 +71,15 @@ ses identifiants et ses chemins de fournisseurs restent conservés. Changer l’
 du dépôt peut nécessiter de ressaisir les réglages. Ne pas installer deux copies
 de la même variante dans un profil, sous peine de résultats en double.
 
+Les réglages proposent des [adresses de sources facultatives](docs/source-domains.md)
+et un retour aux domaines maintenus qui préserve les deux manifestes, la clé TMDB
+et tous les autres réglages. Frembed utilise désormais `frembed.rest`.
+
 ## Application Android
 
 [Sources Host](android/addon-host/README.md) héberge **Anime-Sama+, Sources FR+
 et Sources EN+** dans une seule application Android téléphone/TV. Télécharger
-l’[APK signé 0.3.1](https://github.com/jeanmailpoubelle-rgb/Nuvio_movix/releases/download/anime-host-v0.3.1/Sources-Host-0.3.1.apk).
+l’[APK signé 0.3.2](https://github.com/jeanmailpoubelle-rgb/Nuvio_movix/releases/download/anime-host-v0.3.2/Sources-Host-0.3.2.apk).
 Installer par-dessus la version précédente pour conserver configuration, clé SSH
 et URL existante. Les addons s’installent dans **Addons**, les plugins ci-dessus
 gardent leurs propres URL.

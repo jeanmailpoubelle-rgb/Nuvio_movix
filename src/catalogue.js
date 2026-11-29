@@ -67,7 +67,7 @@ function catalogueFallback(ctx, coordinates) {
         var mirrors = settings().catalogueMirrors || ENDPOINTS.catalogue.mirrors;
         if (!Array.isArray(mirrors) || !mirrors.length) throw new Error('Catalogue: expected mirror list');
         mirrors = mirrors.map(site);
-        if (settings().siteBase) mirrors.unshift(site(settings().siteBase));
+        if (settings().catalogueBaseUrl || settings().siteBase) mirrors.unshift(site(settings().catalogueBaseUrl || settings().siteBase));
         var attempted = {};
         function attempt(base) {
             if (attempted[base]) return Promise.reject(new Error('Catalogue: already attempted'));
