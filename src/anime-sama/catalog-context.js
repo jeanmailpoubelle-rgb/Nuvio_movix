@@ -196,6 +196,7 @@ async function inputEpisodeContext(provider,id,season,episode,key,metadata,setti
   }
   let mapped,referenceRecovery=false;const findResults=new Map();
   try {mapped=await InputMetadata.resolve(state,metadata.referenceMeta,'nuvio-catalog',{
+    officialTvdbDateProof:true,
     referenceByImdb:async()=>{
       referenceRecovery=true;
       if(!ids.imdbId)throw InputMetadata.fail('INPUT_METADATA_QUERY_ID_UNAVAILABLE');
@@ -205,7 +206,7 @@ async function inputEpisodeContext(provider,id,season,episode,key,metadata,setti
     },
     episodeDetails:async(s,e)=>{
       if(!key)throw InputMetadata.fail('INPUT_METADATA_TMDB_KEY_REQUIRED');
-      return api(provider,'/tv/'+ids.tmdbId+'/season/'+s+'/episode/'+e+'?append_to_response=translations',key);
+      return api(provider,'/tv/'+ids.tmdbId+'/season/'+s+'/episode/'+e+'?append_to_response=external_ids,translations',key);
     },
     findTvdb:async external=>{
       if(!key)throw InputMetadata.fail('INPUT_METADATA_TMDB_KEY_REQUIRED');

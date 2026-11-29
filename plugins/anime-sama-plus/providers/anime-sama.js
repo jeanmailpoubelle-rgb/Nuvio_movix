@@ -3,7 +3,7 @@
  */
 (function () {
 'use strict';
-var PROVIDER_NAME = "Anime-Sama+", PROVIDER_ID = "anime-sama", VERSION = "1.3.0-beta.28";
+var PROVIDER_NAME = "Anime-Sama+", PROVIDER_ID = "anime-sama", VERSION = "1.3.0-beta.29";
 var INPUT_METADATA_ENABLED = true;
 var PREVIEW_INPUT_REQUIRED = true;
 var ENDPOINTS = {"catalogue":{"vidzy":"https://vidzy.org","lulu":["https://livavid.sbs","https://lulustream.com","https://luluvdo.com","https://luluvdoo.com","https://luluvid.com"],"mirrors":["https://nakios.live","https://purestream.cc","https://movix.free"],"directories":[{"url":"https://nakios.org/","brand":"nakios","parser":"labelled-table"}]},"purstream":{"wrapperApi":"https://api.movix.dog","wrapperSite":"https://movix.dog","directApi":"https://api.purstream.id/api/v1","playbackSite":"https://purstream.club","status":"https://purstream.wiki/api/status"},"frembed":{"base":"https://frembed.pics"},"hosts":{"vidzy":["vidzy.org","vidzy.cc","vidzy.live","vidzy.lol"],"voe":["voe.*","tubeless.*","simpulum.*","urochs.*","nathanfromsubject.*","yip.su","metagnath.*","donaldlineelse.*","charlestoughrace.*","jeremyparticipantanything.*","magasavor.net","susanexpectcare.com","derricknationtop.com","caseyseemavoid.com"],"dood":["dood.*","d000d.*","d0000d.*","ds2play.*","ds2video.*","dsvplay.*","vide0.net","myvidplay.*","playmogo.*","dooodster.com"],"uqload":["uqload.*"],"vidmoly":["vidmoly.*"],"streamwish":["streamwish.*","wish.*","strwish.*","swdyu.*","swhoi.*","streamhls.*","hgcloud.*","kswplayer.*","uqloads.*","embedwish.*","wishfast.*","sfastwish.*","playerwish.*","hlswish.*"],"mixdrop":["mixdrop.*","mxdrop.*","mdy48tn97.*"],"vidara":["vidara.to","vidara.so"],"seek":["embed4me.com","embedseek.com","embedseek.online","embedseek.xyz","seekplayer.me"],"dropload":["dropload.*","dr0pstream.*"],"sharecloudy":["sharecloudy.com"],"ansembed":["ansembed.*"],"smoothpre":["smoothpre.*"],"sendvid":["sendvid.com"]},"streams":{"minimumResolution":720},"limits":{"requests":24,"elapsedMs":45000,"hostConcurrency":3},"movix":{"directory":"https://movix.online/","mirrors":[{"api":"https://api.movix.cash","site":"https://movix.cash"}],"catalogues":["wiflix","fstream","coflix"],"sites":["https://movix.miami"],"extra":["custom","omega"]},"selection":{"targetSources":3,"hostPriority":["seek","sharecloudy","vidzy","vidara","uqload","voe","lulu","mixdrop","vidmoly","streamwish","dood","dropload"]},"yablom":{"defaultLanguage":"VF","mirrors":[{"site":"https://xatobam.com","search":"https://xatobam.com/1564e60/home/xatobam"},{"site":"https://yadlov.com","search":"https://yadlov.com/e04fae1/home/yadlov"}],"directories":[{"url":"https://yablom.com/","parser":"brand-address"},{"url":"https://fmhy.net/non-english","parser":"fmhy"}]},"episodeMapping":{"tmdbApi":"https://api.themoviedb.org/3","inputCatalog":"auto","catalog":"https://catalog.nuvio.tv","cinemeta":"https://v3-cinemeta.strem.io","targets":{"custom":"nuvio-catalog","primary":"nuvio-catalog","direct":"nuvio-catalog","backup":"cinemeta","vidzy":"cinemeta","catalogue":"native","frembed":"nuvio-catalog","premium":"native","wiflix":"native","fstream":"native","coflix":"native","omega":"native","swiftflow":"nuvio-catalog","vodix":"native"}},"seek":{"redirectHosts":["turboembed.com"]},"vodix":{"origins":["https://vodix.top"],"maxBits":16,"maxAttempts":524288,"proofMs":8000}};
@@ -3039,6 +3039,7 @@ async function inputEpisodeContext(provider,id,season,episode,key,metadata,setti
   }
   let mapped,referenceRecovery=false;const findResults=new Map();
   try {mapped=await InputMetadata.resolve(state,metadata.referenceMeta,'nuvio-catalog',{
+    officialTvdbDateProof:true,
     referenceByImdb:async()=>{
       referenceRecovery=true;
       if(!ids.imdbId)throw InputMetadata.fail('INPUT_METADATA_QUERY_ID_UNAVAILABLE');
@@ -3048,7 +3049,7 @@ async function inputEpisodeContext(provider,id,season,episode,key,metadata,setti
     },
     episodeDetails:async(s,e)=>{
       if(!key)throw InputMetadata.fail('INPUT_METADATA_TMDB_KEY_REQUIRED');
-      return api(provider,'/tv/'+ids.tmdbId+'/season/'+s+'/episode/'+e+'?append_to_response=translations',key);
+      return api(provider,'/tv/'+ids.tmdbId+'/season/'+s+'/episode/'+e+'?append_to_response=external_ids,translations',key);
     },
     findTvdb:async external=>{
       if(!key)throw InputMetadata.fail('INPUT_METADATA_TMDB_KEY_REQUIRED');
@@ -3322,6 +3323,38 @@ async function xperienceOfficialAnchor(state,target,io) {
   if(!left||!right||!names.has(left)||!names.has(right)||source.filter(v=>title(v)===left).length!==1||targetRegular.filter(v=>title(v)===right).length!==1)return null;
   return v;
 }
+async function xperienceEarlyReleaseIdentity(state,target,selected,external,found,io) {
+  // AS opt-in only. Artwork/date disagreement needs independent official episode
+  // identity AND unique translated titles; never enlarge the ordinary date guard.
+  if(!io.officialTvdbDateProof||state.adapter!=='xperience'||external.basis!=='artwork'||!io.episodeDetails)return null;
+  const allSource=videos(state.meta),allTarget=videos(target),regular=v=>positive(v.season)&&positive(v.episode);
+  const source=allSource.filter(regular),reference=allTarget.filter(regular);
+  const left=streamId(state.video.id),right=streamId(selected.id);
+  const bases=[state.ids.imdbId,state.ids.tmdbId&&'tmdb:'+state.ids.tmdbId].filter(Boolean);
+  if(!left||!right||!bases.includes(left.base)||!bases.includes(right.base)||
+    left.season!==Number(state.video.season)||left.episode!==Number(state.video.episode)||
+    right.season!==Number(selected.season)||right.episode!==Number(selected.episode)||
+    left.season!==right.season||left.episode!==right.episode||
+    allSource.filter(v=>v.id===state.video.id).length!==1||allTarget.filter(v=>v.id===selected.id).length!==1||
+    allSource.filter(v=>tvdbEpisode(v,state.provider,state.proxyOrigin)?.id===external.id).length!==1||
+    source.filter(v=>sameDate(v,state.video)).length!==1||reference.filter(v=>sameDate(v,selected)).length!==1)return null;
+  const title=v=>signature(v)?.title,a=title(state.video),b=title(selected);
+  if(!a||!b||source.filter(v=>title(v)===a).length!==1||reference.filter(v=>title(v)===b).length!==1)return null;
+  const details=await io.episodeDetails(Number(selected.season),Number(selected.episode));
+  if(!positive(details?.id)||String(details.id)!==String(found.id)||
+    Number(details.season_number)!==Number(selected.season)||Number(details.episode_number)!==Number(selected.episode)||
+    details.show_id!=null&&String(details.show_id)!==String(state.ids.tmdbId)||
+    !/^\d{4}-\d{2}-\d{2}$/.test(details.air_date||''))throw fail('INPUT_METADATA_OFFICIAL_EPISODE_CONFLICT');
+  const officialId=details.external_ids?.tvdb_id;
+  if(!positive(officialId))return null;
+  if(String(officialId)!==external.id)throw fail('INPUT_METADATA_OFFICIAL_EPISODE_CONFLICT');
+  const day=Date.parse(details.air_date+'T00:00:00Z'),inputDate=date(state.video);
+  if(!Number.isFinite(day)||new Date(day).toISOString().slice(0,10)!==details.air_date||
+    inputDate===null||inputDate>=day||!sameDate(selected,{released:details.air_date}))return null;
+  const names=new Set([details.name,...(Array.isArray(details.translations?.translations)?details.translations.translations.map(t=>t?.data?.name):[])]
+    .map(name=>title({title:name,released:details.air_date,season:selected.season,episode:selected.episode})).filter(Boolean));
+  return names.has(a)&&names.has(b)?selected:null;
+}
 function recoveredReference(primary, alternate, ids) {
   identity(alternate,ids);
   const regular=meta=>videos(meta).filter(v=>positive(v.season)&&positive(v.episode));
@@ -3402,6 +3435,8 @@ async function resolveAgainst(state, target, kind, io = {}) {
       const proofs=videos(canonical).filter(v=>v.id===state.video.id&&String(v.tvdb_id||'')===external.id&&sameDate(state.video,v));
       if(proofs.length===1)return result(selected,'tvdb-id-with-stream-corroboration');
     }
+    const early=await xperienceEarlyReleaseIdentity(state,target,selected,external,found,io);
+    if(early)return result(early,'tvdb-official-id-and-translated-titles/early-release');
     throw fail('INPUT_METADATA_EPISODE_DATE_CONFLICT');
   }
   const matched=titleMatch(state,target);
