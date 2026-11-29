@@ -1,7 +1,7 @@
 # Xperience input metadata — +
 
-Preview versions: Sources FR+ **1.9.0-beta.21**, Anime-Sama+ **1.3.0-beta.22**,
-episode diagnostic **1.0.0-beta.20**, Sources EN **0.1.0-beta.20**.
+Current playback versions: Sources FR+ **1.9.0-beta.32**, Anime-Sama+ **1.3.0-beta.29**,
+Sources EN+ **0.1.0-beta.22**.
 Native and + products share main; the native metadata contract is retained. This adapter preserves the existing AIOmetadata path;
 settings default to AIOmetadata for existing installations.
 
@@ -218,3 +218,14 @@ with direct metadata for both reported titles. Current beta29's The Body
 Coflix discovery returns3 links and Vodix1 with Xperience, matching native; the
 focused probe does not include Frembed. This is not proof of phone playback or
 all source availability. See [evidence](../tests/evidence/xperience-profile-cache-2026-11-27.json).
+
+## Early streaming dates — 29 November 2026
+
+Overgeared S1E1–2 exposed a five-day difference: Xperience reports the early
+streaming date, while AIOmetadata and the reference use the broadcast date.
+The known TVDB episode IDs agree. Anime-Sama+beta29 can recover these requests
+with a second official ID check and unique translated episode titles; it never
+widens the ordinary date window or guesses an episode offset. See the
+[proof and rejection rules](anime-mapping-fallback.md#xperience-early-streaming-release-proof).
+Refresh Anime-Sama+ in each Nuvio profile; per-entry settings are retained.
+The live check verifies VF/VOSTFR source slots for E1/E2, not physical playback.

@@ -1,5 +1,15 @@
 # Changes
 
+## Anime-Sama+1.3.0-beta.29 — Xperience early streaming dates
+
+- Recover an earlier Xperience release date only with independently confirmed
+  official TMDB/TVDB episode IDs, unique stream identities and translated titles.
+  Preserve normal date guards, source mapping and healthy-path request counts.
+- Reproduced Overgeared S1E1–2 and verified matching VF/VOSTFR source slots with
+  Xperience, AIOmetadata and native controls. Physical playback remains untested.
+- The focused private probe accepts public series/episode inputs. No private URLs
+  or metadata bodies are published.
+
 ## FR1.8.32 / FR+beta32 · Anime-Sama1.2.22 / Anime-Sama+beta28 — Dood provenance
 
 - Deduplicate Dood results within a worker only when the resolved known origin,
