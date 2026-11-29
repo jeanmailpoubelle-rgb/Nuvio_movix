@@ -1,0 +1,134 @@
+{
+  "ids": {
+    "tmdbId": "324502",
+    "imdbId": "tt43691353"
+  },
+  "source": {
+    "id": "tt43691353",
+    "videos": [
+      {
+        "season": 1,
+        "episode": 1,
+        "id": "tt43691353:1:1",
+        "name": "La Classe l\u00e9gendaire",
+        "released": "2026-09-27T14:30:00.000Z",
+        "thumbnail": "https://artworks.thetvdb.com/banners/series/478752/episodes/11823655.jpg"
+      },
+      {
+        "season": 1,
+        "episode": 2,
+        "id": "tt43691353:1:2",
+        "name": "Un premier pas pour le forgeron",
+        "released": "2026-10-04T14:30:00.000Z",
+        "thumbnail": "https://artworks.thetvdb.com/banners/series/478752/episodes/12004882.jpg"
+      }
+    ]
+  },
+  "target": {
+    "id": "tt43691353",
+    "videos": [
+      {
+        "season": 1,
+        "episode": 1,
+        "id": "tt43691353:1:1",
+        "name": "Legendary Class",
+        "released": "2026-10-02T00:00:00.000Z"
+      },
+      {
+        "season": 1,
+        "episode": 2,
+        "id": "tt43691353:1:2",
+        "name": "First Step Towards Being a Blacksmith",
+        "released": "2026-10-09T00:00:00.000Z"
+      }
+    ]
+  },
+  "details": [
+    {
+      "id": 7348088,
+      "season_number": 1,
+      "episode_number": 1,
+      "name": "Legendary Class",
+      "air_date": "2026-10-02",
+      "translations": {
+        "translations": [
+          {
+            "data": {
+              "name": "\u30ec\u30b8\u30a7\u30f3\u30c0\u30ea\u30fc\u8ee2\u8077"
+            }
+          },
+          {
+            "data": {
+              "name": "Legendary Class"
+            }
+          },
+          {
+            "data": {
+              "name": "La Classe l\u00e9gendaire"
+            }
+          }
+        ]
+      },
+      "external_ids": {
+        "tvdb_id": 11823655
+      }
+    },
+    {
+      "id": 7874232,
+      "season_number": 1,
+      "episode_number": 2,
+      "name": "First Step Towards Being a Blacksmith",
+      "air_date": "2026-10-09",
+      "translations": {
+        "translations": [
+          {
+            "data": {
+              "name": "\u935b\u51b6\u8077\u4eba\u306e\u7b2c\u4e00\u6b69"
+            }
+          },
+          {
+            "data": {
+              "name": "First Step Towards Being a Blacksmith"
+            }
+          },
+          {
+            "data": {
+              "name": "Un premier pas pour le forgeron"
+            }
+          }
+        ]
+      },
+      "external_ids": {
+        "tvdb_id": 12004882
+      }
+    }
+  ],
+  "find": [
+    {
+      "tvdb_episode_id": "11823655",
+      "results": [
+        {
+          "id": 7348088,
+          "show_id": 324502,
+          "season_number": 1,
+          "episode_number": 1,
+          "name": "Legendary Class",
+          "air_date": "2026-10-02"
+        }
+      ]
+    },
+    {
+      "tvdb_episode_id": "12004882",
+      "results": [
+        {
+          "id": 7874232,
+          "show_id": 324502,
+          "season_number": 1,
+          "episode_number": 2,
+          "name": "First Step Towards Being a Blacksmith",
+          "air_date": "2026-10-09"
+        }
+      ]
+    }
+  ]
+}

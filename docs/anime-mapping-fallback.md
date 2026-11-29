@@ -79,3 +79,29 @@ missing data, immutable data publication, and actual generated Mobile/TV entries
 historical simulation that changes only the public find/canonical title responses
 in memory. Private metadata and source selection remain live; no host playback
 or physical device acceptance is claimed. See [the comparison study](investigations/anime-mapping-routes-2026-11-26.md).
+
+## Xperience early streaming release proof
+
+Anime-Sama+1.3.0-beta.29 adds a separate final proof after a **positive** official
+TVDB episode `/find` result when an artwork-derived ID has a conflicting date.
+This is independent of the successful-empty-find AniBridge fallback above.
+Only Anime-Sama opts in; FR/EN policy is unchanged.
+
+Require the known series identity, unique compatible stream IDs/coordinates,
+unique TVDB artwork episode ID, individually unique release dates and meaningful
+unique episode titles in both inventories. Read one official episode detail with
+external IDs and translations. Its episode ID must equal `/find`, its TVDB ID
+must equal the selected input identity, and its coordinates must match the
+selected reference row. Both titles must occur among the official translations;
+the reference release must agree with the official broadcast date. Only an earlier
+input release qualifies. No arbitrary date offset or title-specific exception is
+stored. Missing proof, generic/repeated titles, batch dates, conflicting IDs,
+changed stream coordinates and failed requests remain unavailable.
+
+Ordinary date checks stay at their existing 24-hour tolerance. Healthy paths add
+no requests; only this disagreement path reads official episode details, after
+existing corroboration attempts. The mapping basis is
+`tvdb-official-id-and-translated-titles/early-release`. The existing Anime-Sama
+source identity, season/range/slot and selected-edition checks run afterward.
+Overgeared E1/E2 select the same slots as AIOmetadata and native in the
+[dated evidence](../tests/evidence/overgeared-xperience-2026-11-29.json).

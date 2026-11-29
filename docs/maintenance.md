@@ -62,7 +62,7 @@ a passing JVM test is not physical TV evidence. Sources Host0.3.1 now includes F
 | Scope | Installed code / tooling | What must stay separate |
 | --- | --- | --- |
 | Native FR1.8.32 / Anime-Sama1.2.22 | `main`; shared resolvers/source discovery | Native metadata; no private manifest requirement |
-| Sources FR+1.9.0-beta.32 / Anime-Sama+1.3.0-beta.28 | Canonical + manifests; `audit.py`, configured-input workflow | Per-backend reference mapping and per-entry settings |
+| Sources FR+1.9.0-beta.32 / Anime-Sama+1.3.0-beta.29 | Canonical + manifests; `audit.py`, configured-input workflow | Per-backend reference mapping and per-entry settings |
 | Sources EN+0.1.0-beta.22 | Own manifest, `sources-en-maintenance.json`, `verify_sources_en.py` | AniBridge mapping, ani.zip veto, independent Standard/Beta playback |
 | Settings diagnostics | Episode diagnostic and EN diagnostic manifests/entries | Informational rows, never successful media |
 
@@ -1073,3 +1073,10 @@ Run `dood-provenance.test.cjs`, upload-audio/host tests, and literal `dood-alias
 playback URLs all returned an identical14-byte non-media response on this runner;
 one was classified as `error_wrong_ip`. No full media resolution was measured.
 See [the investigation](investigations/dood-duplicates-quality-2026-11-28.md).
+
+For Xperience-only early-release misses, compare the selected public episode ID,
+release and translated title with AIOmetadata and official TMDB episode details.
+The focused `anime-fresh-episode.yml` workflow accepts public series/episode inputs;
+Overgeared (TMDB324502, IMDb tt43691353, S1E1–2) exercises the date discrepancy.
+Check actual selected source slots, not just absence of an error code. Never log
+private manifests or metadata bodies. See [the recovery contract](anime-mapping-fallback.md#xperience-early-streaming-release-proof).

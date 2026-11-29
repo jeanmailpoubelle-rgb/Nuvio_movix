@@ -584,3 +584,9 @@ upload ID and published token, with identical language/format/headers, may
 deduplicate rotating signed URLs within a worker; preserve captions/chosen URL.
 Cover unknown hosts, changed token/credentials and distinct editions. See the
 28 November Dood investigation; actual720p remains blocked by CDN wrong-IP here.
+
+Anime-Sama+beta29 alone opts into `officialTvdbDateProof` for Xperience artwork-ID
+early releases. Positive official find plus a second episode-details ID check and
+unique official translated titles are mandatory; keep stream/date/title uniqueness
+and the reference broadcast date. Never widen sameDate or enable FR/EN by default.
+Exercise Overgeared S1E1–2 and rejection fixtures; this is not the empty-find bridge.

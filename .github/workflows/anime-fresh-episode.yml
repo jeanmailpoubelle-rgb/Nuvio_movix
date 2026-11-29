@@ -1,6 +1,23 @@
 name: Anime fresh episode investigation
 on:
   workflow_dispatch:
+    inputs:
+      tmdb_id:
+        description: Public TMDB series ID
+        default: '321518'
+        type: string
+      imdb_id:
+        description: Public IMDb series ID
+        default: 'tt43691408'
+        type: string
+      season:
+        description: Displayed season
+        default: '1'
+        type: string
+      episodes:
+        description: Comma-separated displayed episodes (maximum six)
+        default: '7,8'
+        type: string
   push:
     branches: [main]
     paths: ['scripts/probe_anime_fresh_episode.py', '.github/workflows/anime-fresh-episode.yml']
@@ -21,7 +38,11 @@ jobs:
           NUVIO_XPERIENCE_MANIFEST_URL: ${{ secrets.NUVIO_XPERIENCE_MANIFEST_URL }}
           NUVIO_AIOMETADATA_MANIFEST_URL: ${{ secrets.NUVIO_AIOMETADATA_MANIFEST_URL }}
           NUVIO_TMDB_API_KEY: ${{ secrets.NUVIO_TMDB_API_KEY }}
-        run: python scripts/probe_anime_fresh_episode.py
+          PROBE_TMDB_ID: ${{ inputs.tmdb_id || '321518' }}
+          PROBE_IMDB_ID: ${{ inputs.imdb_id || 'tt43691408' }}
+          PROBE_SEASON: ${{ inputs.season || '1' }}
+          PROBE_EPISODES: ${{ inputs.episodes || '7,8' }}
+        run: python scripts/probe_anime_fresh_episode.py --tmdb-id "$PROBE_TMDB_ID" --imdb-id "$PROBE_IMDB_ID" --season "$PROBE_SEASON" --episodes "$PROBE_EPISODES"
       - uses: actions/upload-artifact@v4
         with:
           name: fresh-episode-public-facts

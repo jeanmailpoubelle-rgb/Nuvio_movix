@@ -226,6 +226,38 @@ async function xperienceOfficialAnchor(state,target,io) {
   if(!left||!right||!names.has(left)||!names.has(right)||source.filter(v=>title(v)===left).length!==1||targetRegular.filter(v=>title(v)===right).length!==1)return null;
   return v;
 }
+async function xperienceEarlyReleaseIdentity(state,target,selected,external,found,io) {
+  // AS opt-in only. Artwork/date disagreement needs independent official episode
+  // identity AND unique translated titles; never enlarge the ordinary date guard.
+  if(!io.officialTvdbDateProof||state.adapter!=='xperience'||external.basis!=='artwork'||!io.episodeDetails)return null;
+  const allSource=videos(state.meta),allTarget=videos(target),regular=v=>positive(v.season)&&positive(v.episode);
+  const source=allSource.filter(regular),reference=allTarget.filter(regular);
+  const left=streamId(state.video.id),right=streamId(selected.id);
+  const bases=[state.ids.imdbId,state.ids.tmdbId&&'tmdb:'+state.ids.tmdbId].filter(Boolean);
+  if(!left||!right||!bases.includes(left.base)||!bases.includes(right.base)||
+    left.season!==Number(state.video.season)||left.episode!==Number(state.video.episode)||
+    right.season!==Number(selected.season)||right.episode!==Number(selected.episode)||
+    left.season!==right.season||left.episode!==right.episode||
+    allSource.filter(v=>v.id===state.video.id).length!==1||allTarget.filter(v=>v.id===selected.id).length!==1||
+    allSource.filter(v=>tvdbEpisode(v,state.provider,state.proxyOrigin)?.id===external.id).length!==1||
+    source.filter(v=>sameDate(v,state.video)).length!==1||reference.filter(v=>sameDate(v,selected)).length!==1)return null;
+  const title=v=>signature(v)?.title,a=title(state.video),b=title(selected);
+  if(!a||!b||source.filter(v=>title(v)===a).length!==1||reference.filter(v=>title(v)===b).length!==1)return null;
+  const details=await io.episodeDetails(Number(selected.season),Number(selected.episode));
+  if(!positive(details?.id)||String(details.id)!==String(found.id)||
+    Number(details.season_number)!==Number(selected.season)||Number(details.episode_number)!==Number(selected.episode)||
+    details.show_id!=null&&String(details.show_id)!==String(state.ids.tmdbId)||
+    !/^\d{4}-\d{2}-\d{2}$/.test(details.air_date||''))throw fail('INPUT_METADATA_OFFICIAL_EPISODE_CONFLICT');
+  const officialId=details.external_ids?.tvdb_id;
+  if(!positive(officialId))return null;
+  if(String(officialId)!==external.id)throw fail('INPUT_METADATA_OFFICIAL_EPISODE_CONFLICT');
+  const day=Date.parse(details.air_date+'T00:00:00Z'),inputDate=date(state.video);
+  if(!Number.isFinite(day)||new Date(day).toISOString().slice(0,10)!==details.air_date||
+    inputDate===null||inputDate>=day||!sameDate(selected,{released:details.air_date}))return null;
+  const names=new Set([details.name,...(Array.isArray(details.translations?.translations)?details.translations.translations.map(t=>t?.data?.name):[])]
+    .map(name=>title({title:name,released:details.air_date,season:selected.season,episode:selected.episode})).filter(Boolean));
+  return names.has(a)&&names.has(b)?selected:null;
+}
 function recoveredReference(primary, alternate, ids) {
   identity(alternate,ids);
   const regular=meta=>videos(meta).filter(v=>positive(v.season)&&positive(v.episode));
@@ -306,6 +338,8 @@ async function resolveAgainst(state, target, kind, io = {}) {
       const proofs=videos(canonical).filter(v=>v.id===state.video.id&&String(v.tvdb_id||'')===external.id&&sameDate(state.video,v));
       if(proofs.length===1)return result(selected,'tvdb-id-with-stream-corroboration');
     }
+    const early=await xperienceEarlyReleaseIdentity(state,target,selected,external,found,io);
+    if(early)return result(early,'tvdb-official-id-and-translated-titles/early-release');
     throw fail('INPUT_METADATA_EPISODE_DATE_CONFLICT');
   }
   const matched=titleMatch(state,target);

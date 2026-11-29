@@ -108,3 +108,12 @@ New bundles declare API2/minApp10. Host0.3.0 refuses these updates and retains i
 working package; install the new APK first. The new runtime accepts API1 releases
 for verified rollback. A JavaScript-only update cannot add the missing native POST
 contract to an older APK.
+
+## 29 November 2026 — engine 11
+
+Authenticated sequence11 delivers Anime-Sama+1.3.0-beta.29's narrowly verified
+Xperience early-release mapping. It uses the existing API2/minApp10 contract and
+retained release key; compatible Sources Host installs need an engine refresh,
+not a new APK. FR/EN versions and policies are unchanged. Normal startup/on-use
+checks retain their six-hour cooldown; use the manual engine check for immediate
+installation. See [public evidence](../tests/evidence/overgeared-xperience-2026-11-29.json).
