@@ -17,7 +17,7 @@ object SourceDomains {
     fun normalize(value: String, allowPath: Boolean): String {
         val clean = value.trim().trimEnd('/')
         val uri = try { URI(clean) } catch (_: Exception) { throw IllegalArgumentException("SOURCE_DOMAIN_INVALID") }
-        require(uri.scheme == "https" && uri.rawUserInfo == null && uri.rawQuery == null && uri.rawFragment == null && uri.port == -1) { "SOURCE_DOMAIN_INVALID" }
+        require(uri.scheme.equals("https", ignoreCase = true) && uri.rawUserInfo == null && uri.rawQuery == null && uri.rawFragment == null && uri.port == -1) { "SOURCE_DOMAIN_INVALID" }
         val host = uri.host ?: throw IllegalArgumentException("SOURCE_DOMAIN_INVALID")
         require(host.matches(Regex("[a-zA-Z0-9](?:[a-zA-Z0-9-]*[a-zA-Z0-9])?(?:\\.[a-zA-Z0-9](?:[a-zA-Z0-9-]*[a-zA-Z0-9])?)+")) && host.any { it.isLetter() }) { "SOURCE_DOMAIN_INVALID" }
         val path = uri.rawPath.orEmpty()

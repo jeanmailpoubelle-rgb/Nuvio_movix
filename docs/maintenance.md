@@ -1080,3 +1080,22 @@ The focused `anime-fresh-episode.yml` workflow accepts public series/episode inp
 Overgeared (TMDB324502, IMDb tt43691353, S1E1–2) exercises the date discrepancy.
 Check actual selected source slots, not just absence of an error code. Never log
 private manifests or metadata bodies. See [the recovery contract](anime-mapping-fallback.md#xperience-early-streaming-release-proof).
+
+## Source-domain maintenance —29 November2026
+
+Current controls and reset safety are documented in [source domains](source-domains.md).
+Keep the source-schema allowlist free of manifest/API-key/metadata fields. Test
+ignored malformed overrides, API/Referer/Origin consistency, no stored-settings
+mutation, concurrent EN isolation, both literal wrappers and the Android TV reset.
+The phone switch ignores saved addresses; the APK reset clears domain fields only.
+Refresh per-profile plugin entries; explicit obsolete overrides require clearing,
+updating or enabling maintained defaults. Domain changes do not imply host protocol
+changes. No healthy-path preflights or signed-media caches are introduced.
+
+The deployed Movix modules were reviewed after the preflight flagged changed
+hashes. Vodix's API, owned challenge/exchange protocol and discovery schema remain
+compatible. New seek-storyboard caching is website UI only; caption ordering/labels
+do not justify modifying our grants, trust boundaries or resolver work. The API
+service/prefix inventories are unchanged. No Movix source-repository check was added.
+The scheduled daily mapping run of28 November completed validation/publication and
+compatibility refresh; record its actual run ID and freshness in dated evidence.

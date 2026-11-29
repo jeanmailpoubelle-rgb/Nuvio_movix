@@ -138,3 +138,12 @@ isolation and media preservation. TV tests cover D-pad navigation, keyboard,
 selectors, visible credentials, configuration preservation and background hosting.
 Physical Pixel/Xiaomi playback, battery use, reboot and remote delivery still need
 user/device acceptance.
+
+## Source domains — Host0.3.2
+
+Each addon editor offers optional source addresses and a domain-only reset. Both
+saved metadata manifests, API key, SSH identity, connection and other addon fields
+stay intact. Reset changes the current form; Save applies it, Cancel discards it.
+See [the shared settings contract](../../docs/source-domains.md). Compatible older
+hosts receive the new Frembed default through an engine update; the editor itself
+requires this APK. Install over the existing application to retain its data.

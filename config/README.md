@@ -139,8 +139,8 @@ See [target defaults, protocol and failure map](../docs/episode-mapping.md).
 Changing a domain within a host family uses the same resolver protocol. A new
 host with a different protocol needs its own adapter.
 
-Frembed's default is `https://frembed.pics`, confirmed on 24 November 2026 by the
-old `.shop` origin's redirect and matching movie/episode API records. Requests
+Frembed's default is `https://frembed.rest`, confirmed on29 November2026 by the
+old `.pics` origin's redirect and matching movie/episode API records. Requests
 through the retired origin retain an old Referer and receive
 `Access denied - Invalid Referer`; direct current-origin requests succeed.
 Update `frembed.base` so the API URL, Referer and premium-grant Origin change
@@ -271,3 +271,9 @@ labelled-table directory remain. No unverified substitute address is configured.
 Coflix's episode target stays `native`: FR+beta29 may execute its standard query
 only for a separately proven same-coordinate TMDB input. No target change to
 `nuvio-catalog` or guessed TVDB alternate numbering is introduced.
+
+`source-domains.json` owns the per-family/entry public-address field allowlist.
+`src/source-domains.js` supplies validation and non-mutating effective settings;
+Sources Host packages the same schema for its editor. See [safe domain overrides
+and resets](../docs/source-domains.md). Never add private metadata/key/token fields
+to this allowlist. EN overrides only the Ani.pm website/API, not player trust origins.

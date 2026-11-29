@@ -590,3 +590,12 @@ early releases. Positive official find plus a second episode-details ID check an
 unique official translated titles are mandatory; keep stream/date/title uniqueness
 and the reference broadcast date. Never widen sameDate or enable FR/EN by default.
 Exercise Overgeared S1E1–2 and rejection fixtures; this is not the empty-find bridge.
+
+Source-domain schema is config/source-domains.json. Preserve credentials/order/keys
+and all unrelated settings during resets. Phone sourceDomainsDefault is a pure
+effective-config switch: ignore overrides, never mutate storage. Host0.3.2 reset
+clears only allowlisted domain fields in the addon form until Save. Keep shared
+metadata, token/SSH/access and other addons intact. EN aniPmBaseUrl is lookup-local;
+never mutate global config or rewrite Settlar/media origins. Native FR source gears
+must not expose private metadata controls. Test source-domains, literal wrappers,
+core/reset and10-test Android TV instrumentation before publishing the APK.
