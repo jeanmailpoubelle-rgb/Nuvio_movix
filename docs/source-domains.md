@@ -34,6 +34,9 @@ not editable host-family patterns. The Ani.pm override does not rewrite Settlar,
 Beta media, mapping-service or metadata origins. Standard and Beta remain
 independent. A bad override fails closed; no private manifest is sent to it.
 Movix API and website fields are independent: change both only when both moved.
+Either explicit Movix override pins that endpoint pair and disables automatic
+mirror switching for that lookup. Custom website origins never enter the shared
+healthy-default cache, so resetting cannot revive a previous custom Referer.
 
 ## Sources Host
 

@@ -9,6 +9,9 @@
   Ani.pm uses lookup-local website overrides; Settlar/media trust stays unchanged.
 - Sources Host0.3.2 adds per-addon domain forms and a scoped reset using the shared
   schema. Existing compatible hosts can update engine defaults without this APK.
+- Recognize the verified doodstream.com → playmogo.com Dood alias without
+  adding a new protocol or inventing a resolution. Its cloud challenge remains
+  an availability limitation. Keep custom Movix origins out of default caches.
 - Review deployed Movix module changes and actual scheduled mapping execution;
   keep unavailable sources and missing official episode proof visible in audits.
 

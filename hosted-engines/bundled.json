@@ -101,35 +101,35 @@
   "files": {
     "anime-anime-sama.js": {
       "path": "plugins/anime-sama-plus/providers/anime-sama.js",
-      "sha256": "a0d6b9dfed8480cbe1996d27b2ecb9320e4e3dab2342625aef65c7c0131a80ae"
+      "sha256": "1020c7f31c0d488b788d63ff4f81db21eac777f640edb4a47217546625155324"
     },
     "fr-vodix.js": {
       "path": "plugins/sources-fr-plus/providers/vodix.js",
-      "sha256": "ebf69e20404c19b36a487ccc2bc3bc8ce794ae819f2b6e624e5cbf8597094ba1"
+      "sha256": "da9af52bba03d53e3c1337826dc6e27b74aea727f84eb462be9a316ce1166652"
     },
     "fr-frembed-hosts.js": {
       "path": "plugins/sources-fr-plus/providers/frembed-hosts.js",
-      "sha256": "f0a551e2c46a1b72065dd8a7c13df0ce7e9a84945764e27412a62b0524455b5f"
+      "sha256": "6900eddb275f85fc18a280f18482cab3844b73d6388309f66e1edd876f426c9d"
     },
     "fr-movix.js": {
       "path": "plugins/sources-fr-plus/providers/movix.js",
-      "sha256": "57dbe20527cc93e9a434171fdda51c420ce79e5260eb2b4fcbf21de88a1d3c0e"
+      "sha256": "75b777f67f367cf01b91ac2c8387a78e05360c02730ba7b45cdd93fa72b30492"
     },
     "fr-movix-catalogues.js": {
       "path": "plugins/sources-fr-plus/providers/movix-catalogues.js",
-      "sha256": "e4291a5b38195e3565cd7553f0d77e59097c8e03193e36da4fe45591b485c099"
+      "sha256": "3288c7fae30aa64bacdf861d9a7036bb579590d9370a065ad83cfd8e20293461"
     },
     "fr-movix-extra.js": {
       "path": "plugins/sources-fr-plus/providers/movix-extra.js",
-      "sha256": "e242a17c2c038928067cbd6fe7bbbebf194d4d7cafa049ca18e6499a9b5fdb3a"
+      "sha256": "ff6e089ff7bbe5f384a40b5a74e7b87c0e804e1b2dc4bc2921464276b2502be1"
     },
     "fr-nakios.js": {
       "path": "plugins/sources-fr-plus/providers/nakios.js",
-      "sha256": "a2e07e6c0420a96847a9451a5affad41f4f0258932d8237371bcfe4c14380eb0"
+      "sha256": "8dd50ba51dea4ebca73fb51425b1e852d971662be61d97437606f5a6d4deb82e"
     },
     "fr-yablom.js": {
       "path": "plugins/sources-fr-plus/providers/yablom.js",
-      "sha256": "3c597142f65dd508de85cba22eb0419c2129ba0349923fb6b85fe32ac80e0f64"
+      "sha256": "405371eb6f70bcd7b6ffff52d4de917b158f1e9f04e59def5c44122e298f8a3a"
     },
     "en-sources-en.js": {
       "path": "plugins/sources-en/providers/sources-en.js",

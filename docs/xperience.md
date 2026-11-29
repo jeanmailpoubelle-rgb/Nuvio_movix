@@ -1,7 +1,7 @@
 # Xperience input metadata — +
 
-Current playback versions: Sources FR+ **1.9.0-beta.32**, Anime-Sama+ **1.3.0-beta.29**,
-Sources EN+ **0.1.0-beta.22**.
+Current playback versions: Sources FR+ **1.9.0-beta.33**, Anime-Sama+ **1.3.0-beta.30**,
+Sources EN+ **0.1.0-beta.23**.
 Native and + products share main; the native metadata contract is retained. This adapter preserves the existing AIOmetadata path;
 settings default to AIOmetadata for existing installations.
 

@@ -170,3 +170,13 @@ test('direct Uqload promotional URLs do not satisfy selection or suppress a vali
  ]);
  const result=await h.run('603','movie');assert.equal(result.length,1);assert.equal(result[0].url,'https://cdn.example/real.mp4');assert.equal(h.calls.length,1);
 });
+test('verified doodstream.com entry redirects to the known Dood player without needing an upstream host label',async()=>{
+    const h=load('movix-extra',[
+        {path:'/api/links/movie/603',body:{success:true,type:'movie',data:{id:603,links:[{url:'https://doodstream.com/e/fixture',language:'VF',quality:'1080p'}]}}},
+        {path:'https://doodstream.com/e/fixture',url:'https://playmogo.com/e/fixture',body:'<title>Fixture - DoodStream.com</title>$.get("/pass_md5/key/publishedtoken")'},
+        {path:'https://playmogo.com/pass_md5/key/publishedtoken',body:'https://cdn.example/file/'}
+    ]);
+    const [item]=await h.run('603','movie');assert.ok(item);assert.equal(item.quality,undefined);
+    assert.equal(item.headers.Referer,'https://playmogo.com/');assert.equal(h.calls.length,3);
+    assert.ok(!h.calls.some(c=>c.url.startsWith('https://cdn.example/')));
+});

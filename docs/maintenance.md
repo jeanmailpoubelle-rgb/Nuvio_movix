@@ -61,9 +61,9 @@ a passing JVM test is not physical TV evidence. Sources Host0.3.1 now includes F
 
 | Scope | Installed code / tooling | What must stay separate |
 | --- | --- | --- |
-| Native FR1.8.32 / Anime-Sama1.2.22 | `main`; shared resolvers/source discovery | Native metadata; no private manifest requirement |
-| Sources FR+1.9.0-beta.32 / Anime-Sama+1.3.0-beta.29 | Canonical + manifests; `audit.py`, configured-input workflow | Per-backend reference mapping and per-entry settings |
-| Sources EN+0.1.0-beta.22 | Own manifest, `sources-en-maintenance.json`, `verify_sources_en.py` | AniBridge mapping, ani.zip veto, independent Standard/Beta playback |
+| Native FR1.8.33 / Anime-Sama1.2.23 | `main`; shared resolvers/source discovery | Native metadata; no private manifest requirement |
+| Sources FR+1.9.0-beta.33 / Anime-Sama+1.3.0-beta.30 | Canonical + manifests; `audit.py`, configured-input workflow | Per-backend reference mapping and per-entry settings |
+| Sources EN+0.1.0-beta.23 | Own manifest, `sources-en-maintenance.json`, `verify_sources_en.py` | AniBridge mapping, ani.zip veto, independent Standard/Beta playback |
 | Settings diagnostics | Episode diagnostic and EN diagnostic manifests/entries | Informational rows, never successful media |
 
 Use dated verification/evidence for the scope actually tested. The24 November
@@ -1099,3 +1099,10 @@ do not justify modifying our grants, trust boundaries or resolver work. The API
 service/prefix inventories are unchanged. No Movix source-repository check was added.
 The scheduled daily mapping run of28 November completed validation/publication and
 compatibility refresh; record its actual run ID and freshness in dated evidence.
+
+The extra-catalogue audit also found unlabelled `doodstream.com` embeds. A sampled
+public link redirects to the known `playmogo.com` Dood player; add only that exact
+alias to the existing resolver family. The cloud player requires a challenge,
+so the alias is not a successful-playback claim. Keep the unknown Dood resolution
+and token/upload deduplication rules. Byse/Stream Origin/Superplayer need separate
+protocol work; do not misclassify them as existing hosts to hide audit attention.
