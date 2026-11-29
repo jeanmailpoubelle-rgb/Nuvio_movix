@@ -29,7 +29,7 @@
     "status": "https://purstream.wiki/api/status"
   },
   "frembed": {
-    "base": "https://frembed.pics"
+    "base": "https://frembed.rest"
   },
   "hosts": {
     "vidzy": [

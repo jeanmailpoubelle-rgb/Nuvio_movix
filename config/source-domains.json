@@ -1,0 +1,17 @@
+{
+  "sources-fr": [
+    {"key":"frembedBaseUrl","label":"Frembed — site/API","defaultPath":"frembed.base","entries":["frembed-hosts","movix"]},
+    {"key":"apiBase","label":"Movix — API","defaultPath":"purstream.wrapperApi","entries":["vodix","movix","movix-catalogues","movix-extra"]},
+    {"key":"siteBase","label":"Movix — site / Referer","defaultPath":"purstream.wrapperSite","entries":["vodix","movix","movix-catalogues","movix-extra"]},
+    {"key":"directApiBase","label":"Purstream — API (avec /api/v1)","defaultPath":"purstream.directApi","path":true,"entries":["movix"]},
+    {"key":"purstreamReferer","label":"Purstream — site / Referer","defaultPath":"purstream.playbackSite","entries":["movix"]},
+    {"key":"catalogueBaseUrl","label":"Catalogue — site prioritaire","defaultPath":"catalogue.mirrors.0","entries":["nakios"]},
+    {"key":"yablomBaseUrl","label":"Yablom — site prioritaire","defaultPath":"yablom.mirrors.0.site","entries":["yablom"]}
+  ],
+  "sources-en": [
+    {"key":"aniPmBaseUrl","label":"Ani.pm — site/API","defaultPath":"baseUrl"}
+  ],
+  "anime-sama": [
+    {"key":"animeSamaBaseUrl","label":"Anime-Sama — site/API","defaultPath":"animeSamaBaseUrl"}
+  ]
+}

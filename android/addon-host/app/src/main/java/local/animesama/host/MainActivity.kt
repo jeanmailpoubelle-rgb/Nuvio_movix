@@ -223,12 +223,24 @@ class MainActivity : Activity() {
         val order = select(R.id.episode_order, "Episode order in Nuvio", orders, options.optString("inputMetadataProvider", if (en) "tvdb" else "auto"), card)
         val edition = if (!en) select(R.id.editions, "Editions", linkedMapOf("all" to "VF and VOSTFR", "vf" to "VF", "vostfr" to "VOSTFR"), options.optString("version", "all"), card) else null
         if (en) text("Original, French and English audio; French and English subtitles. MULTI keeps all embedded tracks. Standard and Beta remain independent sources.", parent = card)
+        val domainSchema = assets.open("source-domains.json").bufferedReader().use { JSONObject(it.readText()) }
+        text("Source domains — optional. Blank uses the installed engine’s maintained default. Metadata manifests, TMDB key and connection settings are never reset here.", parent = card)
+        val domainMode = select(R.id.domain_mode, "Source domains", linkedMapOf("custom" to "Use overrides when filled", "defaults" to "Use maintained defaults only"), if (options.optBoolean("sourceDomainsDefault")) "defaults" else "custom", card)
+        val domainFields = SourceDomains.fields(domainSchema, family).associate { row ->
+            val key = row.getString("key")
+            key to field(domainFieldId(key), row.getString("label"), options.optString(key), card)
+        }
+        var resetDomainFields = false
+        button(R.id.reset_domains, "Reset source domains only", card) {
+            domainFields.values.forEach { it.setText("") }; domainMode.view.setSelection(1); resetDomainFields = true
+            Toast.makeText(this, "Domains reset in this form. Save addon to apply. Metadata and connection settings stay saved.", Toast.LENGTH_LONG).show()
+        }
         val access = select(R.id.addon_access, "Where to use it", linkedMapOf("device" to "This device only", "lan" to "Home network", "remote" to "This device + HTTPS gateway", "https" to "Home network + HTTPS gateway"), addon.getString("access"), card)
         text("HTTPS uses the shared ngrok connection. Your private installation URL stays the same when you edit this addon.", parent = card)
         button(R.id.save_start, "Save addon", card) {
             try {
                 val changed = JSONObject(addon.toString()).put("name", name.text.toString().trim()).put("access", access.value)
-                val settings = JSONObject(options.toString()).put("inputMetadataAdapter", active.value).put("inputMetadataProvider", order.value)
+                val settings = SourceDomains.edit(options, domainSchema, family, domainFields.mapValues { it.value.text.toString() }, domainMode.value == "defaults", resetDomainFields).put("inputMetadataAdapter", active.value).put("inputMetadataProvider", order.value)
                     .put("episodeMetadataSource", mode?.value ?: "aiometadata").put("version", edition?.value ?: "all")
                 changed.put("options", settings)
                 store.update { s ->
@@ -241,6 +253,18 @@ class MainActivity : Activity() {
             catch (_: Exception) { error("Check addon settings", "Use a name of 1–60 characters and valid settings. Up to 12 addons can be saved. Your previous configuration is unchanged.") }
         }
         button(R.id.cancel_edit, "Cancel", card) { navigate("addons") }
+    }
+    private fun domainFieldId(key: String): Int = when (key) {
+        "frembedBaseUrl" -> R.id.domain_frembed
+        "apiBase" -> R.id.domain_movix_api
+        "siteBase" -> R.id.domain_movix_site
+        "directApiBase" -> R.id.domain_purstream_api
+        "purstreamReferer" -> R.id.domain_purstream_site
+        "catalogueBaseUrl" -> R.id.domain_catalogue
+        "yablomBaseUrl" -> R.id.domain_yablom
+        "animeSamaBaseUrl" -> R.id.domain_anime
+        "aniPmBaseUrl" -> R.id.domain_anipm
+        else -> View.generateViewId()
     }
     private fun metadata() {
         val saved = store.load(); val settings = saved.optJSONObject("settings") ?: JSONObject()

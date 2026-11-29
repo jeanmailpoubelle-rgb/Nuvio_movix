@@ -34,4 +34,15 @@
     <item name="family_anime" type="id" />
     <item name="family_fr" type="id" />
     <item name="family_en" type="id" />
+    <item name="domain_mode" type="id" />
+    <item name="reset_domains" type="id" />
+    <item name="domain_frembed" type="id" />
+    <item name="domain_movix_api" type="id" />
+    <item name="domain_movix_site" type="id" />
+    <item name="domain_purstream_api" type="id" />
+    <item name="domain_purstream_site" type="id" />
+    <item name="domain_catalogue" type="id" />
+    <item name="domain_yablom" type="id" />
+    <item name="domain_anime" type="id" />
+    <item name="domain_anipm" type="id" />
 </resources>

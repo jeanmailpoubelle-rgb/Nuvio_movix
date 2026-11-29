@@ -14,7 +14,7 @@ function endpointFailure(error) {
     var json = /\bjson\b/i.test(error.contentType || '');
     return !error.status || error.status >= 500 && !json || (error.status === 404 || error.status === 403) && !!error.contentType && !json;
 }
-function settings() { return typeof SCRAPER_SETTINGS === 'object' && SCRAPER_SETTINGS || {}; }
+function settings() { var value = typeof SCRAPER_SETTINGS === 'object' && SCRAPER_SETTINGS || {}; return typeof SourceDomains !== 'undefined' ? SourceDomains.effective(value, 'sources-fr') : value; }
 function message(error) { return error && error.message ? error.message : String(error); }
 function origin(url) { var m = String(url).match(/^https?:\/\/[^/?#]+/i); return m ? m[0] : ''; }
 // Public configuration patterns only: reuse compilation across candidates, not

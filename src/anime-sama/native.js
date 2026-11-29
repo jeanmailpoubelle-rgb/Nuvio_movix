@@ -1,3 +1,4 @@
+const SourceDomains=require('../source-domains');
 // Native matching ported from Nuvio_anime_sama f8605f1; shared resolver delivery.
 const { AnimeSamaProvider } = require('./provider');
 const { defaults } = require('./config');
@@ -11,6 +12,7 @@ const pluginVersion = typeof VERSION === 'string' ? VERSION : 'development';
 function clean(value) { return String(value || '').normalize('NFKD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim(); }
 function failure(code) { return Object.assign(new Error(code),{code}); }
 function nativeProvider(settings,scope) {
+  settings=SourceDomains.effective(settings,'anime-sama');
   return new AnimeSamaProvider({animeSamaBaseUrl:settings.animeSamaBaseUrl || defaults.animeSamaBaseUrl,version:settings.version || defaults.version,
     hostScope:scope || entryScope(typeof SCRAPER_ID==='string'?SCRAPER_ID:'')});
 }
@@ -164,7 +166,7 @@ function onSettings() {
   const label=scope==='other'?'Autres hébergeurs':scope==='all'?'Tous les hébergeurs':HOST_NAMES[scope];
   return [
     {type:'info',label:`Anime-Sama ${pluginVersion} · ${label} · Entrée indépendante. Paramètres propres à cette entrée. Tester avec un véritable épisode animé ; Matrix est indisponible.`},
-    {type:'text',key:'animeSamaBaseUrl',label:'Adresse du site Anime-Sama',placeholder:defaults.animeSamaBaseUrl,description:'Laisser vide pour utiliser la configuration du plugin.'},
+    ...SourceDomains.fields('anime-sama',undefined,defaults),
     {type:'select',key:'version',label:'Version',defaultValue:defaults.version,options:[{label:'Toutes les versions',value:'all'},{label:'VOSTFR',value:'vostfr'},{label:'VF',value:'vf'}]},
     ...InputMetadata.settingsFields(),
     {type:'text',key:'sourceMap',label:'Correspondances TMDB (JSON)',description:'Correspondances personnalisées facultatives pour des cas ambigus. Voir le README.'},

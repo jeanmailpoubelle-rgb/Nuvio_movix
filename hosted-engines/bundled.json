@@ -4,7 +4,7 @@
   "sequence": 0,
   "engines": {
     "anime-sama": {
-      "version": "1.3.0-beta.29",
+      "version": "1.3.0-beta.30",
       "entries": [
         {
           "id": "",
@@ -17,7 +17,7 @@
       ]
     },
     "sources-fr": {
-      "version": "1.9.0-beta.32",
+      "version": "1.9.0-beta.33",
       "entries": [
         {
           "id": "french-vodix",
@@ -77,7 +77,7 @@
       ]
     },
     "sources-en": {
-      "version": "0.1.0-beta.22",
+      "version": "0.1.0-beta.23",
       "entries": [
         {
           "id": "sources-en-anipm",
@@ -101,39 +101,39 @@
   "files": {
     "anime-anime-sama.js": {
       "path": "plugins/anime-sama-plus/providers/anime-sama.js",
-      "sha256": "e33c33b3a7e353279ba3a576a1c2322cfb941a6bfa18c80ebb85ea79ac0894c2"
+      "sha256": "a0d6b9dfed8480cbe1996d27b2ecb9320e4e3dab2342625aef65c7c0131a80ae"
     },
     "fr-vodix.js": {
       "path": "plugins/sources-fr-plus/providers/vodix.js",
-      "sha256": "471de4b5204df376fce05f9364784e7f2217019047dc9475fedc38114c7edebf"
+      "sha256": "ebf69e20404c19b36a487ccc2bc3bc8ce794ae819f2b6e624e5cbf8597094ba1"
     },
     "fr-frembed-hosts.js": {
       "path": "plugins/sources-fr-plus/providers/frembed-hosts.js",
-      "sha256": "ef626b0962103ebcc461994e6dbdd61842305f993a89dc34ae740eceefdd5885"
+      "sha256": "f0a551e2c46a1b72065dd8a7c13df0ce7e9a84945764e27412a62b0524455b5f"
     },
     "fr-movix.js": {
       "path": "plugins/sources-fr-plus/providers/movix.js",
-      "sha256": "3be024429a155739e09e1afedac4d6e62d85b40a598c8eace8da67d79fda768c"
+      "sha256": "57dbe20527cc93e9a434171fdda51c420ce79e5260eb2b4fcbf21de88a1d3c0e"
     },
     "fr-movix-catalogues.js": {
       "path": "plugins/sources-fr-plus/providers/movix-catalogues.js",
-      "sha256": "85ce81dcc046b59f04379159a4c521ae596c96429ad42295a12d7989ec28f674"
+      "sha256": "e4291a5b38195e3565cd7553f0d77e59097c8e03193e36da4fe45591b485c099"
     },
     "fr-movix-extra.js": {
       "path": "plugins/sources-fr-plus/providers/movix-extra.js",
-      "sha256": "67757f2c0a52e8de099406ae0d35fd2e2e2c82efe4cae4f4ef389d6b2ae252a3"
+      "sha256": "e242a17c2c038928067cbd6fe7bbbebf194d4d7cafa049ca18e6499a9b5fdb3a"
     },
     "fr-nakios.js": {
       "path": "plugins/sources-fr-plus/providers/nakios.js",
-      "sha256": "df74aeeae16d4a76ccfe964c95c33def24a5365449d10803685b38af25b105b6"
+      "sha256": "a2e07e6c0420a96847a9451a5affad41f4f0258932d8237371bcfe4c14380eb0"
     },
     "fr-yablom.js": {
       "path": "plugins/sources-fr-plus/providers/yablom.js",
-      "sha256": "e6e362db758166decbc5a2fbe8f410000859323f19817a0aaf877a41d03947f0"
+      "sha256": "3c597142f65dd508de85cba22eb0419c2129ba0349923fb6b85fe32ac80e0f64"
     },
     "en-sources-en.js": {
       "path": "plugins/sources-en/providers/sources-en.js",
-      "sha256": "2f43c3c02eaba49f18373962e7e4bb8534e361f1550eef08898a41c04bddd885"
+      "sha256": "617f7fd9a255269f9a000c06325353aa926f1978e616ffaa3863b17b9df4ecd5"
     }
   }
 }

@@ -2,6 +2,7 @@
 (function(){
 'use strict';
 var SourcesEN=(function(){var modules={"src/sources-en/native.js":function(require,module,exports){
+const SourceDomains=require("src/source-domains.js");
 const config=require("config/sources-en.json");
 const Input=require("src/input-metadata.js");
 const MapEpisodes=require("src/sources-en/mapping.js");
@@ -30,9 +31,9 @@ function requestStage(url,settings={}) {
   if(url===config.mappingBaseUrl+'/current.json')return 'Version AniBridge HTTP';
   if(url.startsWith(config.mappingBaseUrl+'/'))return 'Correspondance';
   if(url.startsWith(config.episodeApi+'?'))return 'Preuve épisode';
-  if(url.startsWith(config.baseUrl+'/api/anime/playback-bootstrap/'))return 'Ani.pm bootstrap';
-  if(url.startsWith(config.baseUrl+'/api/anime/settlar/session?'))return 'Ani.pm session';
-  if(url.startsWith(config.baseUrl+config.betaServerPath))return url.includes('/copy?')?'Ani.pm Beta accès':'Ani.pm Beta catalogue';
+  if(url.startsWith((SourceDomains.effective(settings,'sources-en').aniPmBaseUrl||config.baseUrl)+'/api/anime/playback-bootstrap/'))return 'Ani.pm bootstrap';
+  if(url.startsWith((SourceDomains.effective(settings,'sources-en').aniPmBaseUrl||config.baseUrl)+'/api/anime/settlar/session?'))return 'Ani.pm session';
+  if(url.startsWith((SourceDomains.effective(settings,'sources-en').aniPmBaseUrl||config.baseUrl)+config.betaServerPath))return url.includes('/copy?')?'Ani.pm Beta accès':'Ani.pm Beta catalogue';
   if(url.startsWith(config.embedOrigin+config.betaMediaPath))return 'Playlist Beta';
   if(url.startsWith(config.embedOrigin+'/embed/v1?'))return 'Initialisation Settlar';
   if(url.startsWith(config.embedOrigin+'/'))return 'Lecteur Settlar';
@@ -40,6 +41,7 @@ function requestStage(url,settings={}) {
   return settings.inputMetadataAdapter==='xperience'?'Xperience':'AIOmetadata';
 }
 function http(settings,trace) {
+  const baseUrl=SourceDomains.effective(settings,'sources-en').aniPmBaseUrl||config.baseUrl;
   const started=Date.now(),fetcher=runtimeFetch(typeof fetch==='function'?fetch:undefined);let requests=0;
   async function text(url,headers={},received) {
     if(requests>=config.limits.requests||Date.now()-started>=config.limits.elapsedMs)throw Input.fail('EN_LOOKUP_BUDGET');
@@ -64,7 +66,7 @@ function http(settings,trace) {
     if(body.length>2*1024*1024)throw Input.fail('EN_RESPONSE_TOO_LARGE');
     return body;
   }
-  return {text,json:async(url,headers)=>{try{return JSON.parse(await text(url,headers));}catch(e){if(e.code)throw e;throw Input.fail('EN_JSON_UNREADABLE');}},count:()=>requests};
+  return {baseUrl,text,json:async(url,headers)=>{try{return JSON.parse(await text(url,headers));}catch(e){if(e.code)throw e;throw Input.fail('EN_JSON_UNREADABLE');}},count:()=>requests};
 }
 function sessionCookies(header) {
   // Only fresh cookies applicable to this exact HTTPS host and API path. Never
@@ -98,7 +100,7 @@ async function embedSession(io,embed,rawToken) {
   // session before retrying the same token once. Never execute its scripts.
   let cookies='';
   try{
-    await io.text(embed,{'Referer':config.baseUrl+'/',Accept:'text/html,application/xhtml+xml'},response=>{cookies=sessionCookies(response.headers?.get('set-cookie'));});
+    await io.text(embed,{'Referer':io.baseUrl+'/',Accept:'text/html,application/xhtml+xml'},response=>{cookies=sessionCookies(response.headers?.get('set-cookie'));});
     return await io.json(endpoint,{...headers,...(cookies?{Cookie:cookies}:{})});
   }
   catch(error){if(error.status===403)throw Input.fail('EN_SETTLAR_ACCESS_DENIED');throw error;}
@@ -172,13 +174,13 @@ async function selectedEpisode(io,settings,context,season,episode,trace) {
   return {...mapped,input:{provider:state.provider,season,episode}};
 }
 async function bootstrap(io,mapped) {
-  const b=await io.json(config.baseUrl+'/api/anime/playback-bootstrap/anilist/'+mapped.anilistId+'?'+query({ep:mapped.episode,lang:'sub'}),{'Referer':config.baseUrl+'/','Origin':config.baseUrl});
+  const b=await io.json(io.baseUrl+'/api/anime/playback-bootstrap/anilist/'+mapped.anilistId+'?'+query({ep:mapped.episode,lang:'sub'}),{'Referer':io.baseUrl+'/','Origin':io.baseUrl});
   if(Number(b?.core?.anilistId)!==mapped.anilistId||Number(b?.episode)!==mapped.episode||typeof b.settlarSelection!=='string'||!b.settlarSelection)throw Input.fail('EN_PLAYBACK_IDENTITY_CONFLICT');
   return b;
 }
 async function channel(io,b,mapped,mode,original) {
-  const headers={'Referer':config.baseUrl+'/','Origin':config.baseUrl};
-  const grant=await io.json(config.baseUrl+'/api/anime/settlar/session?'+query({selection:b.settlarSelection,provider:'anipm',ep:mapped.episode,channel:mode,telemetry:'0'}),headers);
+  const headers={'Referer':io.baseUrl+'/','Origin':io.baseUrl};
+  const grant=await io.json(io.baseUrl+'/api/anime/settlar/session?'+query({selection:b.settlarSelection,provider:'anipm',ep:mapped.episode,channel:mode,telemetry:'0'}),headers);
   return renderSession(io,await openEmbed(io,grant.embedUrl),mapped,original,'standard',mode);
 }
 async function openEmbed(io,value) {
@@ -195,8 +197,8 @@ function betaMedia(url) {
   }catch(_error){return false;}
 }
 async function betaChannel(io,mapped,original,settings,trace) {
-  const endpoint=config.baseUrl+config.betaServerPath+mapped.anilistId;
-  const headers={Accept:'application/json',Referer:config.baseUrl+'/'};
+  const endpoint=io.baseUrl+config.betaServerPath+mapped.anilistId;
+  const headers={Accept:'application/json',Referer:io.baseUrl+'/'};
   const available=await io.json(endpoint,headers);
   if(typeof available?.available!=='boolean')throw Input.fail('EN_BETA_SCHEMA_CHANGED');
   if(!available.available){diagnostic(settings,'EN_BETA_STATUS',{state:'unavailable'},trace);return null;}
@@ -238,8 +240,9 @@ async function renderSession(io,session,mapped,original,server,mode) {
 async function lookup(settings,id,type,season,episode,trace,server='standard') {
   if(!['tv','series','movie'].includes(type))return [];
   type=type==='series'?'tv':type;
-  const io=http(settings,trace);
+  let io;
   try {
+    io=http(settings,trace);
     if(type==='tv') {
       Input.configuration(settings,{provider:'tvdb'}); // fail before ALL network work
       season=Number(season);episode=Number(episode);
@@ -265,7 +268,7 @@ async function lookup(settings,id,type,season,episode,trace,server='standard') {
     unique.sort((a,b)=>a.name<b.name?-1:a.name>b.name?1:0);
     diagnostic(settings,'EN_COMPLETE',{sources:unique.length,requests:io.count()},trace);
     return unique;
-  }catch(error){diagnostic(settings,error.code||'EN_LOOKUP_UNAVAILABLE',{requests:io.count()},trace);return !trace&&settings.mappingWarnings!==false?mappingWarning(error,season,episode):[];}
+  }catch(error){diagnostic(settings,error.code||'EN_LOOKUP_UNAVAILABLE',{requests:io?.count()||0},trace);return !trace&&settings.mappingWarnings!==false?mappingWarning(error,season,episode):[];}
 }
 
 function mappingWarning(error,season,episode) {
@@ -336,6 +339,7 @@ async function getStreams(id,type,season,episode) {
 function onSettings() {
   const fields=[
     {type:'info',label:'Sources EN+ · Series require your personal AIOmetadata or Xperience manifest. Select the matching adapter. TVDB Aired Order or TMDB only. IMDb is recommended. Settings are local to this entry/device.'},
+    ...SourceDomains.fields('sources-en',undefined,config),
     {type:'toggle',key:'mappingWarnings',label:'Show informational mapping warning rows (not playable)',defaultValue:true},
     ...Input.settingsFields().filter(f=>['inputMetadataAdapter','aiometadataSavedManifestUrl','xperienceManifestUrl','aiometadataIdType'].includes(f.key)),
     {type:'select',key:'inputMetadataProvider',label:'Anime episode order shown in your profile',defaultValue:'tvdb',options:[{label:'TVDB — Aired Order',value:'tvdb'},{label:'TMDB',value:'tmdb'}]},
@@ -352,6 +356,49 @@ function onSettings() {
 }
 module.exports={getStreams,onSettings};
 
+},
+"src/source-domains.js":function(require,module,exports){
+// User-selected public source addresses only. Never read/write metadata credentials.
+const schema=require("config/source-domains.json");
+const resetKey='sourceDomainsDefault';
+const legacy={'sources-fr':['catalogueMirrors','yablomMirrors']};
+function definitions(family,entry) {
+  return (schema[family]||[]).filter(row=>!entry||!row.entries||row.entries.includes(entry));
+}
+function normalize(value,allowPath=false) {
+  if(typeof value!=='string')throw new Error('SOURCE_DOMAIN_INVALID');
+  const input=value.trim().replace(/\/+$/,'');
+  const match=/^https:\/\/([a-z0-9](?:[a-z0-9-]*[a-z0-9])?(?:\.[a-z0-9](?:[a-z0-9-]*[a-z0-9])?)+)(\/[^\s?#@\\]*)?$/i.exec(input);
+  if(!match||/^[\d.]+$/.test(match[1])||!/[a-z]/i.test(match[1])||(!allowPath&&match[2])||
+    match[2]&&(!/^\/[a-z0-9._~/-]+$/i.test(match[2])||match[2].split('/').some(p=>p==='.'||p==='..')))throw new Error('SOURCE_DOMAIN_INVALID');
+  return 'https://'+match[1].toLowerCase()+(match[2]||'');
+}
+function effective(settings={},family) {
+  const rows=definitions(family),keys=rows.map(row=>row.key).concat(legacy[family]||[]);
+  if(settings[resetKey]===true) {
+    const copy={...settings};for(const key of keys)delete copy[key];
+    // Nakios historically accepted siteBase as a catalogue override too.
+    if(family==='sources-fr')delete copy.siteBase;
+    return copy;
+  }
+  const active=rows.filter(row=>settings[row.key]!=null&&settings[row.key]!=='');
+  if(!active.length)return settings;
+  const copy={...settings};for(const row of active)copy[row.key]=typeof settings[row.key]==='string'&&!settings[row.key].trim()?'':normalize(settings[row.key],!!row.path);
+  return copy;
+}
+function fields(family,entry,defaults={}) {
+  const rows=definitions(family,entry);
+  return [
+    {type:'info',label:'Domaines des sources — facultatif. Vide = adresse maintenue par le plugin. Ne modifie ni les manifestes AIOmetadata/Xperience ni la clé TMDB.'},
+    {type:'toggle',key:resetKey,label:'Utiliser uniquement les domaines par défaut',defaultValue:false,description:'Ignore les adresses personnalisées sans les effacer. Aucun autre réglage ne change. Désactiver pour utiliser les champs ci-dessous.'},
+    ...rows.map(row=>({type:'text',key:row.key,label:row.label,placeholder:row.defaultPath.split('.').reduce((o,k)=>o?.[k],defaults)||'https://…',description:row.path?'URL HTTPS complète de l’API, chemin conservé. Vide = défaut.':'Origine HTTPS uniquement, sans chemin, paramètre ni identifiant. Vide = défaut.'}))
+  ];
+}
+module.exports={definitions,normalize,effective,fields,resetKey};
+
+},
+"config/source-domains.json":function(require,module,exports){
+module.exports={"sources-fr":[{"key":"frembedBaseUrl","label":"Frembed — site/API","defaultPath":"frembed.base","entries":["frembed-hosts","movix"]},{"key":"apiBase","label":"Movix — API","defaultPath":"purstream.wrapperApi","entries":["vodix","movix","movix-catalogues","movix-extra"]},{"key":"siteBase","label":"Movix — site / Referer","defaultPath":"purstream.wrapperSite","entries":["vodix","movix","movix-catalogues","movix-extra"]},{"key":"directApiBase","label":"Purstream — API (avec /api/v1)","defaultPath":"purstream.directApi","path":true,"entries":["movix"]},{"key":"purstreamReferer","label":"Purstream — site / Referer","defaultPath":"purstream.playbackSite","entries":["movix"]},{"key":"catalogueBaseUrl","label":"Catalogue — site prioritaire","defaultPath":"catalogue.mirrors.0","entries":["nakios"]},{"key":"yablomBaseUrl","label":"Yablom — site prioritaire","defaultPath":"yablom.mirrors.0.site","entries":["yablom"]}],"sources-en":[{"key":"aniPmBaseUrl","label":"Ani.pm — site/API","defaultPath":"baseUrl"}],"anime-sama":[{"key":"animeSamaBaseUrl","label":"Anime-Sama — site/API","defaultPath":"animeSamaBaseUrl"}]};
 },
 "config/sources-en.json":function(require,module,exports){
 module.exports={"baseUrl":"https://ani.pm","embedOrigin":"https://embed.settlar.io","mediaHosts":["media.settlar.io"],"mappingBaseUrl":"https://raw.githubusercontent.com/jeanmailpoubelle-rgb/Nuvio_movix/main/plugins/sources-en/data","mappingRevision":"ad47b6255671b76f","mappingBuckets":64,"episodeApi":"https://api.ani.zip/mappings","tmdbApi":"https://api.themoviedb.org/3","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/149.0.0.0 Safari/537.36","limits":{"requests":24,"elapsedMs":45000},"minimumResolution":0,"betaServerPath":"/api/anime/beta-server/","betaMediaPath":"/backup/v1/h/","referenceCatalog":"https://v3-cinemeta.strem.io"};
