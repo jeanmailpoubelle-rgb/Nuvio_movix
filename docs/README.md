@@ -1,6 +1,6 @@
 # Documentation map
 
-Start with the root [installation overview](../README.md). `main` contains both native and + distributions generated from shared source. Reviewed 29 November 2026.
+Start with the root [installation overview](../README.md). `main` contains both native and + distributions generated from shared source. Reviewed 30 November 2026.
 Current versions and copyable install URLs live in the root README; current limitations and
 historical observations have separate homes.
 
@@ -68,3 +68,6 @@ coverage in the same change; follow the [addition checklist](maintenance.md#addi
 
 - [29 November maintenance](investigations/maintenance-2026-11-29.md): safe domain
   controls, Frembed migration, full audit findings and delivery evidence.
+
+- [30 November maintenance](investigations/maintenance-2026-11-30.md): deployed
+  website review, daily mapping execution, live source checks and engine integrity.

@@ -94,6 +94,8 @@ Voir le [guide Pixel](docs/pixel-integrated-host.md) et les
 
 ## Développement et maintenance
 
+- [Maintenance du 30 novembre 2026](docs/investigations/maintenance-2026-11-30.md) :
+  contrôles des sources, des domaines, du mapping quotidien et du moteur Android.
 - [Architecture et distributions](docs/architecture.md) : code partagé, frontières et chemins publiés.
 - [Handoff](docs/handoff.md) : état actuel, commandes de validation, publication et travail restant.
 - [Documentation](docs/README.md) : guides par composant.

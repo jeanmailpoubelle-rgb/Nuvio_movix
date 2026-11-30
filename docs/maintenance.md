@@ -57,7 +57,11 @@ releases and unsigned CI artifacts are different; never publish signing keys.
 Phone/TV installation, foreground recovery and playback need device acceptance;
 a passing JVM test is not physical TV evidence. Sources Host0.3.1 now includes FR and EN; keep the historical prototype evidence separate.
 
-## Current maintenance scope — 29 November 2026
+## Current maintenance scope — 30 November 2026
+
+Latest [dated maintenance findings](investigations/maintenance-2026-11-30.md)
+separate live failures, successful retries and the reviewed website baseline.
+No product or engine version bump accompanies a documentation/baseline review.
 
 | Scope | Installed code / tooling | What must stay separate |
 | --- | --- | --- |
