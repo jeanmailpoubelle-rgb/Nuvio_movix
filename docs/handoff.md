@@ -1,7 +1,11 @@
-# Handoff — mis à jour le 29 novembre 2026
+# Handoff — mis à jour le 30 novembre 2026
 
 ## État et décisions
 
+- [Maintenance du 30 novembre](investigations/maintenance-2026-11-30.md) : domaines
+  actuels vérifiés, baseline du site déployé revue, exécution quotidienne du
+  mapping et moteur signé contrôlés. Les erreurs CDN/challenges restent visibles ;
+  aucune nouvelle route de mapping ni mise à jour APK/moteur pour cette revue.
 - `main` est la source commune. Les plugins natifs et les versions « + » restent
   deux produits distincts ; aucune migration forcée des profils TMDB.
 - FR et Anime-Sama sont générés depuis les mêmes sources et domaines. Seule la
