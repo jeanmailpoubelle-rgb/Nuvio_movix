@@ -71,3 +71,6 @@ coverage in the same change; follow the [addition checklist](maintenance.md#addi
 
 - [30 November maintenance](investigations/maintenance-2026-11-30.md): deployed
   website review, daily mapping execution, live source checks and engine integrity.
+
+- [Movix TMDB → Anime-Sama lookup investigation](investigations/movix-anime-tmdb-2026-11-30.md):
+  measured discovery shortcut, mapping boundaries and an unshipped prototype.
