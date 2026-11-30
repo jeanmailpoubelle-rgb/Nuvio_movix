@@ -53,6 +53,14 @@ slots and edition choices in these four cases. Different timings on an unchanged
 path are network variation, not an optimization benefit. The measurements are
 exploratory, with two non-interleaved samples, not a production speed benchmark.
 
+A separate local-slug control removed apostrophes before constructing Witch's
+candidate path. It selected the same slot without Movix, in six requests rather
+than eight (1.68s and2.03s). This shows the API is not necessary to fix that
+specific spelling mismatch. Those non-interleaved timings do not establish that
+one alternative is intrinsically faster. Fix cheap deterministic slug handling
+before attributing every saved search to a need for an external API; the Haikyuu
+and Apothecary cases illustrate broader ID-lookup value.
+
 Apothecary Diaries native S3E9 returned `NO_EXACT_SOURCE_ALIAS` in both current
 selection attempts. The hint prototype instead verified the source page and
 selected VOSTFR slot8 in both attempts. This is title-discovery evidence only:

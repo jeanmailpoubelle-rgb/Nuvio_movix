@@ -439,5 +439,41 @@
       ]
     }
   ],
-  "recommendation": "Consider only a guarded title-location hint after direct-slug failure, before original title search; no episode inventory or media resolver replacement"
+  "recommendation": "Consider only a guarded title-location hint after direct-slug failure, before original title search; no episode inventory or media resolver replacement",
+  "local_apostrophe_slug_control": [
+    {
+      "case": "witch",
+      "repeat": 1,
+      "seconds": 2.033,
+      "requests": 6,
+      "outcome": {
+        "kind": "selection",
+        "ms": 2002,
+        "refs": [
+          {
+            "path": "/catalogue/the-worlds-strongest-witch/saison1/vostfr/",
+            "index": 7,
+            "language": "vostfr"
+          }
+        ]
+      }
+    },
+    {
+      "case": "witch",
+      "repeat": 2,
+      "seconds": 1.681,
+      "requests": 6,
+      "outcome": {
+        "kind": "selection",
+        "ms": 1650,
+        "refs": [
+          {
+            "path": "/catalogue/the-worlds-strongest-witch/saison1/vostfr/",
+            "index": 7,
+            "language": "vostfr"
+          }
+        ]
+      }
+    }
+  ]
 }
