@@ -1,0 +1,479 @@
+{
+  "date": "2026-11-30",
+  "scope": "Exploratory native discovery only: literal Mobile wrapper, cloud Python HTTP, two non-interleaved samples per variant; no production changes, no private input or physical playback test",
+  "baseline_sha256": "cfe45ce9a37f9aa047a23d7fd511658149674c8704f5c30bbeba8bccdf056490",
+  "api_origin": "https://api.movix.chat",
+  "variants": {
+    "current": {
+      "jjk": {
+        "seconds": [
+          1.869,
+          2.04
+        ],
+        "requests": [
+          4,
+          4
+        ],
+        "successful_selections": 2,
+        "selected_refs": [
+          {
+            "path": "/catalogue/jujutsu-kaisen/saison1/vostfr/",
+            "index": 0,
+            "language": "vostfr"
+          },
+          {
+            "path": "/catalogue/jujutsu-kaisen/saison1/vf/",
+            "index": 0,
+            "language": "vf"
+          }
+        ]
+      },
+      "apothecary": {
+        "seconds": [
+          3.184,
+          1.434
+        ],
+        "requests": [
+          4,
+          4
+        ],
+        "successful_selections": 0,
+        "failure_codes": [
+          "NO_EXACT_SOURCE_ALIAS"
+        ]
+      },
+      "witch": {
+        "seconds": [
+          2.355,
+          1.967
+        ],
+        "requests": [
+          8,
+          8
+        ],
+        "successful_selections": 2,
+        "selected_refs": [
+          {
+            "path": "/catalogue/the-worlds-strongest-witch/saison1/vostfr/",
+            "index": 7,
+            "language": "vostfr"
+          }
+        ]
+      },
+      "hunter": {
+        "seconds": [
+          0.972,
+          1.195
+        ],
+        "requests": [
+          4,
+          4
+        ],
+        "successful_selections": 2,
+        "selected_refs": [
+          {
+            "path": "/catalogue/hunter-x-hunter/saison1/vostfr/",
+            "index": 0,
+            "language": "vostfr"
+          },
+          {
+            "path": "/catalogue/hunter-x-hunter/saison1/vf/",
+            "index": 0,
+            "language": "vf"
+          }
+        ]
+      },
+      "haikyuu": {
+        "seconds": [
+          2.053,
+          2.292
+        ],
+        "requests": [
+          7,
+          7
+        ],
+        "successful_selections": 2,
+        "selected_refs": [
+          {
+            "path": "/catalogue/haikyuu/saison2/vostfr/",
+            "index": 14,
+            "language": "vostfr"
+          },
+          {
+            "path": "/catalogue/haikyuu/saison2/vf/",
+            "index": 14,
+            "language": "vf"
+          }
+        ]
+      }
+    },
+    "after_direct_miss_hint_prototype": {
+      "jjk": {
+        "seconds": [
+          1.696,
+          1.141
+        ],
+        "requests": [
+          4,
+          4
+        ],
+        "successful_selections": 2,
+        "selected_refs": [
+          {
+            "path": "/catalogue/jujutsu-kaisen/saison1/vostfr/",
+            "index": 0,
+            "language": "vostfr"
+          },
+          {
+            "path": "/catalogue/jujutsu-kaisen/saison1/vf/",
+            "index": 0,
+            "language": "vf"
+          }
+        ]
+      },
+      "apothecary": {
+        "seconds": [
+          1.641,
+          1.214
+        ],
+        "requests": [
+          7,
+          7
+        ],
+        "successful_selections": 2,
+        "selected_refs": [
+          {
+            "path": "/catalogue/les-carnets-de-lapothicaire/saison3/vostfr/",
+            "index": 8,
+            "language": "vostfr"
+          }
+        ]
+      },
+      "witch": {
+        "seconds": [
+          1.376,
+          1.305
+        ],
+        "requests": [
+          8,
+          8
+        ],
+        "successful_selections": 2,
+        "selected_refs": [
+          {
+            "path": "/catalogue/the-worlds-strongest-witch/saison1/vostfr/",
+            "index": 7,
+            "language": "vostfr"
+          }
+        ]
+      },
+      "hunter": {
+        "seconds": [
+          0.955,
+          1.125
+        ],
+        "requests": [
+          4,
+          4
+        ],
+        "successful_selections": 2,
+        "selected_refs": [
+          {
+            "path": "/catalogue/hunter-x-hunter/saison1/vostfr/",
+            "index": 0,
+            "language": "vostfr"
+          },
+          {
+            "path": "/catalogue/hunter-x-hunter/saison1/vf/",
+            "index": 0,
+            "language": "vf"
+          }
+        ]
+      },
+      "haikyuu": {
+        "seconds": [
+          1.176,
+          1.185
+        ],
+        "requests": [
+          6,
+          6
+        ],
+        "successful_selections": 2,
+        "selected_refs": [
+          {
+            "path": "/catalogue/haikyuu/saison2/vostfr/",
+            "index": 14,
+            "language": "vostfr"
+          },
+          {
+            "path": "/catalogue/haikyuu/saison2/vf/",
+            "index": 14,
+            "language": "vf"
+          }
+        ]
+      }
+    }
+  },
+  "api_title_samples": [
+    {
+      "case": "jjk",
+      "type": "tv",
+      "id": "95479",
+      "status": 200,
+      "seconds": 0.588,
+      "bytes": 33471,
+      "titles": [
+        {
+          "slug": "jujutsu-kaisen",
+          "source_groups": {
+            "saison1": 24,
+            "film": 1,
+            "saison2": 23,
+            "saison3": 12
+          }
+        }
+      ]
+    },
+    {
+      "case": "hunter",
+      "type": "tv",
+      "id": "46298",
+      "status": 200,
+      "seconds": 0.254,
+      "bytes": 89073,
+      "titles": [
+        {
+          "slug": "hunter-x-hunter",
+          "source_groups": {
+            "saison1hs": 30,
+            "saison1": 148,
+            "kai": 21
+          }
+        }
+      ]
+    },
+    {
+      "case": "apothecary",
+      "type": "tv",
+      "id": "220542",
+      "status": 200,
+      "seconds": 0.204,
+      "bytes": 28278,
+      "titles": [
+        {
+          "slug": "les-carnets-de-lapothicaire",
+          "source_groups": {
+            "saison1": 24,
+            "saison2": 24,
+            "saison3": 9
+          }
+        }
+      ]
+    },
+    {
+      "case": "haikyuu",
+      "type": "tv",
+      "id": "60863",
+      "status": 200,
+      "seconds": 0.513,
+      "bytes": 39565,
+      "titles": [
+        {
+          "slug": "haikyuu",
+          "source_groups": {
+            "saison1": 25,
+            "saison2": 25,
+            "saison3": 10,
+            "saison4": 25,
+            "film": 2
+          }
+        }
+      ]
+    },
+    {
+      "case": "witch",
+      "type": "tv",
+      "id": "321518",
+      "status": 200,
+      "seconds": 0.359,
+      "bytes": 4831,
+      "titles": [
+        {
+          "slug": "the-worlds-strongest-witch",
+          "source_groups": {
+            "saison1": 8
+          }
+        }
+      ]
+    },
+    {
+      "case": "your-name",
+      "type": "movie",
+      "id": "372058",
+      "status": 200,
+      "seconds": 0.167,
+      "bytes": 720,
+      "titles": [
+        {
+          "slug": "your-name",
+          "source_groups": {
+            "film": 1
+          }
+        }
+      ]
+    }
+  ],
+  "api_repeat_seconds": {
+    "jjk": [
+      0.412,
+      0.189,
+      0.17
+    ],
+    "apothecary": [
+      0.392,
+      0.194,
+      0.216
+    ],
+    "witch": [
+      0.387,
+      0.191,
+      0.144
+    ]
+  },
+  "large_titles": [
+    {
+      "case": "one-piece",
+      "status": 200,
+      "bytes": 629698,
+      "seconds": 0.467,
+      "titles": [
+        {
+          "slug": "one-piece",
+          "seasons": 27,
+          "episodes": 1374
+        }
+      ]
+    },
+    {
+      "case": "conan",
+      "status": 200,
+      "bytes": 265667,
+      "seconds": 0.176,
+      "titles": [
+        {
+          "slug": "detective-conan",
+          "seasons": 32,
+          "episodes": 1250
+        }
+      ]
+    }
+  ],
+  "published_counts": [
+    {
+      "slug": "the-worlds-strongest-witch",
+      "path": "/catalogue/the-worlds-strongest-witch/saison1/vostfr/",
+      "count": 8
+    },
+    {
+      "slug": "les-carnets-de-lapothicaire",
+      "path": "/catalogue/les-carnets-de-lapothicaire/saison3/vostfr/",
+      "count": 9
+    },
+    {
+      "slug": "jujutsu-kaisen",
+      "path": "/catalogue/jujutsu-kaisen/saison1/vostfr/",
+      "count": 24
+    }
+  ],
+  "unchanged_full_native": [
+    {
+      "case": "jjk",
+      "seconds": 3.67,
+      "requests": 12,
+      "sources": 2,
+      "events": [],
+      "http_failures": []
+    },
+    {
+      "case": "witch",
+      "seconds": 3.37,
+      "requests": 12,
+      "sources": 1,
+      "events": [],
+      "http_failures": [
+        {
+          "host": "anime-sama.to",
+          "status": 404,
+          "playlist": false
+        },
+        {
+          "host": "anime-sama.to",
+          "status": 404,
+          "playlist": false
+        },
+        {
+          "host": "anime-sama.to",
+          "status": 404,
+          "playlist": false
+        },
+        {
+          "host": "anime-sama.to",
+          "status": 404,
+          "playlist": false
+        }
+      ]
+    },
+    {
+      "case": "apothecary",
+      "seconds": 1.23,
+      "requests": 4,
+      "sources": 0,
+      "events": [],
+      "http_failures": [
+        {
+          "host": "anime-sama.to",
+          "status": 404,
+          "playlist": false
+        }
+      ]
+    }
+  ],
+  "recommendation": "Consider only a guarded title-location hint after direct-slug failure, before original title search; no episode inventory or media resolver replacement",
+  "local_apostrophe_slug_control": [
+    {
+      "case": "witch",
+      "repeat": 1,
+      "seconds": 2.033,
+      "requests": 6,
+      "outcome": {
+        "kind": "selection",
+        "ms": 2002,
+        "refs": [
+          {
+            "path": "/catalogue/the-worlds-strongest-witch/saison1/vostfr/",
+            "index": 7,
+            "language": "vostfr"
+          }
+        ]
+      }
+    },
+    {
+      "case": "witch",
+      "repeat": 2,
+      "seconds": 1.681,
+      "requests": 6,
+      "outcome": {
+        "kind": "selection",
+        "ms": 1650,
+        "refs": [
+          {
+            "path": "/catalogue/the-worlds-strongest-witch/saison1/vostfr/",
+            "index": 7,
+            "language": "vostfr"
+          }
+        ]
+      }
+    }
+  ]
+}
