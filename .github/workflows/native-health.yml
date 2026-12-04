@@ -3,9 +3,9 @@ on:
   workflow_dispatch:
     inputs:
       provider:
-        description: Native smoke controls or focused Vodix range/media recheck
+        description: Native smoke controls or focused Vodix/Yablom recheck
         type: choice
-        options: [all, vodix]
+        options: [all, vodix, yablom]
         default: all
   workflow_call:
     inputs:
@@ -35,6 +35,8 @@ jobs:
         run: |
           if [ "$MAINTENANCE_PROVIDER" = vodix ]; then
             python scripts/audit.py --skip-offline --track native --provider vodix --profile deep --runtime both --max-seconds 900 --output reports/native-health
+          elif [ "$MAINTENANCE_PROVIDER" = yablom ]; then
+            python scripts/audit.py --skip-offline --track native --provider yablom --profile deep --runtime both --max-seconds 900 --output reports/native-health
           else
             python scripts/audit.py --skip-offline --track native --profile smoke --runtime both --max-seconds 1500 --output reports/native-health
           fi
@@ -46,4 +48,17 @@ jobs:
             reports/native-health/report.json
             reports/native-health/report.md
           if-no-files-found: warn
+          retention-days: 14
+      - name: Mapped Yablom distribution on both literal runtimes
+        if: ${{ always() && inputs.provider == 'yablom' }}
+        env:
+          NUVIO_TMDB_API_KEY: ${{ secrets.NUVIO_TMDB_API_KEY }}
+        run: python scripts/audit.py --skip-offline --track plus --provider yablom --profile deep --runtime both --max-seconds 900 --output reports/plus-health
+      - uses: actions/upload-artifact@v4
+        if: ${{ always() && inputs.provider == 'yablom' }}
+        with:
+          name: mapped-yablom-health
+          path: |
+            reports/plus-health/report.json
+            reports/plus-health/report.md
           retention-days: 14

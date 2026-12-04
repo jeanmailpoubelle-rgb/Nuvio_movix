@@ -248,6 +248,30 @@ class AuditTests(unittest.TestCase):
         for status, text in [(503,'Cloudflare: service unavailable'), (502,body.decode()), (403,body.decode())]:
             self.assertEqual('', quickjs_check.transport_failure(status, text))
 
+    def test_live_redirect_limit_is_distinct_from_an_ordinary_302_and_keeps_failures_visible(self):
+        with patch.object(sys, 'path', [str(ROOT / 'scripts'), *sys.path]):
+            import quickjs_check
+        from urllib.error import HTTPError
+        reasons = [
+            ('The HTTP server returned a redirect error that would lead to an infinite loop. private-detail', True),
+            ('Found', False),
+        ]
+        for runtime in ['tv', 'mobile']:
+            for reason, limited in reasons:
+                def unavailable(request, **kwargs):
+                    raise HTTPError(request.full_url, 302, reason, {}, io.BytesIO(b''))
+                with self.subTest(runtime=runtime, limited=limited), patch.object(quickjs_check.urllib.request, 'urlopen', side_effect=unavailable), contextlib_redirect():
+                    _, summary = quickjs_check.check(ROOT / 'plugins/sources-fr-plus/providers/movix.js', ['603', 'movie', None, None],
+                                                     live=True, allow_empty=True, runtime=runtime)
+                self.assertTrue(summary['http_failures'])
+                self.assertTrue(all((item.get('transport') == 'redirect-limit') == limited for item in summary['http_failures']))
+                self.assertNotIn('private-detail', json.dumps(audit.safe(summary)))
+                # Another working stream must not hide this failed alternative.
+                status, issues = audit.classify({**summary, 'sources': 1}, [{'ok': True}], [], set())
+                self.assertEqual('attention', status)
+                self.assertIn('upstream-http-failure', issues)
+                self.assertEqual(limited, 'test-client-redirect-limit' in issues)
+
     def test_anime_benchmark_runs_both_real_wrappers_with_fixture_transport(self):
         with patch.object(sys, 'path', [str(ROOT / 'scripts'), *sys.path]):
             import benchmark_anime

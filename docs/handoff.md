@@ -1,7 +1,13 @@
-# Handoff — mis à jour le 30 novembre 2026
+# Handoff — mis à jour le 4 décembre 2026
 
 ## État et décisions
 
+- [Maintenance du 4 décembre](investigations/maintenance-2026-12-04.md) : Sources FR
+  1.8.34 / FR+ beta34 utilisent le miroir Yablom vérifié `purdav.com`. Les limites
+  de redirection du client Python sont distinguées des erreurs des sources.
+  Le moteur signé 13 (source `3a56c0b`, API2/minApp10) livre le correctif aux hôtes
+  compatibles sans nouvel APK. 36 contrôles Yablom finaux passent ; le rapport
+  distingue le balayage initial de 584 des vérifications après correction.
 - [Maintenance du 30 novembre](investigations/maintenance-2026-11-30.md) : domaines
   actuels vérifiés, baseline du site déployé revue, exécution quotidienne du
   mapping et moteur signé contrôlés. Les erreurs CDN/challenges restent visibles ;

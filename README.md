@@ -22,7 +22,7 @@ Les versions natives n’exigent aucun manifeste personnel.
 Actualiser le dépôt dans chaque profil Nuvio utilisé : le code téléchargé et les
 réglages des fournisseurs sont propres au profil.
 
-**Sources FR** — natif · 1.8.33
+**Sources FR** — natif · 1.8.34
 
 ```text
 https://raw.githubusercontent.com/jeanmailpoubelle-rgb/Nuvio_movix/main/manifest.json
@@ -34,7 +34,7 @@ https://raw.githubusercontent.com/jeanmailpoubelle-rgb/Nuvio_movix/main/manifest
 https://raw.githubusercontent.com/jeanmailpoubelle-rgb/Nuvio_movix/main/plugins/anime-sama/manifest.json
 ```
 
-**Sources FR+** — correspondance des épisodes · 1.9.0-beta.33
+**Sources FR+** — correspondance des épisodes · 1.9.0-beta.34
 
 ```text
 https://raw.githubusercontent.com/jeanmailpoubelle-rgb/Nuvio_movix/main/plugins/sources-fr-plus/manifest.json
@@ -94,8 +94,8 @@ Voir le [guide Pixel](docs/pixel-integrated-host.md) et les
 
 ## Développement et maintenance
 
-- [Maintenance du 30 novembre 2026](docs/investigations/maintenance-2026-11-30.md) :
-  contrôles des sources, des domaines, du mapping quotidien et du moteur Android.
+- [Maintenance du 4 décembre 2026](docs/investigations/maintenance-2026-12-04.md) :
+  migration du miroir Yablom, contrôles des sources et diagnostic des redirections VOE.
 - [Architecture et distributions](docs/architecture.md) : code partagé, frontières et chemins publiés.
 - [Handoff](docs/handoff.md) : état actuel, commandes de validation, publication et travail restant.
 - [Documentation](docs/README.md) : guides par composant.

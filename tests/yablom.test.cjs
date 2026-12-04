@@ -5,7 +5,7 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const vm = require('node:vm');
 const path = require('node:path');
-const primary = 'https://xatobam.com', secondary = 'https://yadlov.com';
+const primary = 'https://xatobam.com', secondary = 'https://purdav.com';
 const search = primary + '/1564e60/home/xatobam';
 const movie = primary + '/1564e60/b/xatobam/12';
 const player = 'https://sharecloudy.com/iframe/fixture';
@@ -146,7 +146,7 @@ test('Yablom branded address and scoped FMHY directory recover only after mirror
     for(const directory of ['brand','fmhy']) {
         const root='https://recovered.example',route=root+'/live/home/current',detail=root+'/live/b/current/12';
         const h=load([{url:search,status:503},{url:primary+'/',status:503},
-            {url:secondary+'/e04fae1/home/yadlov',status:503},{url:secondary+'/',status:503},
+            {url:secondary+'/1ac2060/home/purdav',status:503},{url:secondary+'/',status:503},
             {url:'https://yablom.com/',body:directory==='brand'?`<main><a class="nom" href="${root}/">Current site</a></main>`:'<main>Unavailable</main>'},
             {url:'https://fmhy.net/non-english',body:`<h2 id="other"><a href="https://wrong.example/">yablom</a></h2><h2 id="french-francais">French<a href="${root}/">yablom</a><h2 id="next">`},
             {url:root+'/',body:form(route,'')},{url:route,body:form(route)+card(detail)}, {url:detail,body:page()},...routes()]);
@@ -155,7 +155,7 @@ test('Yablom branded address and scoped FMHY directory recover only after mirror
     }
 });
 test('Yablom remembers a healthy secondary search address after the primary fails',async()=>{
-    const route=secondary+'/e04fae1/home/yadlov',detail=secondary+'/e04fae1/b/yadlov/12';
+    const route=secondary+'/1ac2060/home/purdav',detail=secondary+'/1ac2060/b/purdav/12';
     const h=load([{url:search,status:503},{url:primary+'/',status:503},
         {url:route,body:form(route)+card(detail)},{url:detail,body:page()},...routes()]);
     assert.equal((await h.run('603','movie')).length,1);const count=h.calls.length;
@@ -163,24 +163,24 @@ test('Yablom remembers a healthy secondary search address after the primary fail
     assert.equal(h.calls.filter(c=>c.url===search).length,1);
 });
 test('Yablom default backup skips the retired announcement and uses its verified POST shortcut',async()=>{
-    const route=secondary+'/e04fae1/home/yadlov',detail=secondary+'/e04fae1/b/yadlov/12';
+    const route=secondary+'/1ac2060/home/purdav',detail=secondary+'/1ac2060/b/purdav/12';
     const h=load([{url:search,status:410},{url:primary+'/',status:503},
-        {url:'https://pirvab.com/f91ba98/home/pirvab',status:404},
-        {url:'https://pirvab.com/',body:'<h1>NOTRE NOUVELLE ADRESSE</h1><p>yadlov.com</p>'},
-        {url:secondary+'/',body:'<a href="e04fae1">Enter</a>'},
-        {url:secondary+'/e04fae1',final:route,body:form(route,'')},
+        {url:'https://yadlov.com/e04fae1/home/yadlov',status:404},
+        {url:'https://yadlov.com/',body:'<h1>NOTRE NOUVELLE ADRESSE</h1><p>purdav.com</p>'},
+        {url:secondary+'/',body:'<a href="1ac2060">Enter</a>'},
+        {url:secondary+'/1ac2060',final:route,body:form(route,'')},
         {url:route,body:form(route)+card(detail)}, {url:detail,body:page()},...routes()]);
     const [item]=await h.run('603','movie');
     assert.ok(item, 'A failed primary must reach the current backup');
     assert.equal(item.url,media); assert.equal(audio(item),'MULTI');
     assert.equal(h.calls.length,7, 'Use the verified search directly without another landing/discovery chain');
-    assert.ok(!h.calls.some(c=>c.url.startsWith('https://pirvab.com/') || c.url===secondary+'/'));
+    assert.ok(!h.calls.some(c=>c.url.startsWith('https://yadlov.com/') || c.url===secondary+'/'));
     const post=h.calls.find(c=>c.url===route);
     assert.equal(post.options.method,'POST'); assert.equal(post.options.body,'searchword=Matrix');
 });
 test('Yablom loops, parked pages and cross-origin forms cannot produce media',async()=>{
     const h=load([{url:search,body:form('https://ads.example/x/home/ads')}, {url:primary+'/',body:'<p>Buy this domain</p>'},
-        {url:secondary+'/e04fae1/home/yadlov',status:404},{url:secondary+'/',body:'Nouvelle adresse: xatobam.com'},
+        {url:secondary+'/1ac2060/home/purdav',status:404},{url:secondary+'/',body:'Nouvelle adresse: xatobam.com'},
         {url:'https://yablom.com/',body:'<main><a class="nom" href="https://pirvab.com/">pirvab</a></main>'},
         {url:'https://fmhy.net/non-english',body:'<h2 id="french-francais"><a href="https://xatobam.com/">yablom</a>'},...routes()]);
     assert.equal((await h.run('603','movie')).length,0);assert.ok(h.calls.length<12);

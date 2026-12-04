@@ -149,10 +149,10 @@ actual host inventories and ordinary grants; an HTTP 200 home page is
 insufficient. No permanent Frembed current-address status API is verified.
 The `frembed-domain` fixture covers this boundary on both literal runtimes.
 
-Yablom's secondary catalogue moved from `trimav.com` to `yadlov.com` on the same
-maintenance pass. The old homepage names the replacement; the new root publishes
-an entry whose actual form action is `/e04fae1/home/yadlov`. Its configured shortcut
-avoids the old404 and discovery round trips. Do not infer future entry tokens or
+Yablom's secondary catalogue moved from `yadlov.com` to `purdav.com` on 4 December.
+The retired homepage and the Yablom directory both name the replacement; the new
+root publishes an entry whose actual POST action is `/1ac2060/home/purdav`. Its
+configured shortcut avoids the old404 and discovery round trips. Do not infer future entry tokens or
 movie IDs. The existing normal announcement/directory recovery stays in place;
 `yablom-backup-default` covers the shortcut, while explicit custom overrides remain
 the caller's choice.
