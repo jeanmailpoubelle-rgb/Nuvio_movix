@@ -1010,6 +1010,19 @@ The Avengers Vodix availability reference was initially empty but is now indexed
 Keep its stable case ID for historical comparisons; do not assert permanent
 absence. The offline valid-empty response regression covers the protocol boundary.
 
+For `test-client-redirect-limit`, inspect the safe `http_failures[].transport`
+marker before diagnosing a host or mapping regression. Python urllib defaults to
+ten redirects; a valid longer chain can reach the player under a bounded follow-up
+while the initial probe remains an attention row. Keep its failure visible, do not
+increase production limits or promote untested media. The 4 December VOE trace
+reaches the player through 11 same-file redirects with a 20-redirect research bound.
+
+Yablom's backup origin/form must be confirmed from its old announcement and a
+trusted directory, then verified with POST search and actual media. The focused
+`native-health.yml` option `provider=yablom` checks 18 native and 18 mapped probes,
+including each maintained mirror and address-directory recovery. Refresh only
+the verified default shortcut; preserve custom settings and normal recovery.
+
 Advertised unsupported hosts now remain explicit `unsupported-host-advertised`
 findings even when another source plays. `report.json:unsupported_hosts` and the
 Markdown section aggregate reported domains from runtime inventories. Selection

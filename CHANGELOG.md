@@ -6,7 +6,7 @@
   the independently confirmed Purdav origin and its published POST form. Healthy
   discovery adds no requests; announcement/directory recovery remains available.
 - The audit identifies Python's redirect-limit errors separately from ordinary
-  host responses. A bounded VOE follow-up reaches four streams through11 redirects;
+  host responses. A bounded VOE follow-up reaches four streams through 11 redirects;
   production redirect handling, resolver code and playback selection are unchanged.
 - Refresh the reviewed deployed-website baseline and actual daily-mapping checks.
   Android runtime/API requirements and saved metadata settings are unchanged.
