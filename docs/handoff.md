@@ -1,7 +1,10 @@
-# Handoff — mis à jour le 30 novembre 2026
+# Handoff — mis à jour le 4 décembre 2026
 
 ## État et décisions
 
+- [Maintenance du 4 décembre](investigations/maintenance-2026-12-04.md) : Sources FR
+  1.8.34 / FR+ beta34 utilisent le miroir Yablom vérifié `purdav.com`. Les limites
+  de redirection du client Python sont distinguées des erreurs des sources.
 - [Maintenance du 30 novembre](investigations/maintenance-2026-11-30.md) : domaines
   actuels vérifiés, baseline du site déployé revue, exécution quotidienne du
   mapping et moteur signé contrôlés. Les erreurs CDN/challenges restent visibles ;

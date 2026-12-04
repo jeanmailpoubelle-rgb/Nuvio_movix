@@ -57,16 +57,17 @@ releases and unsigned CI artifacts are different; never publish signing keys.
 Phone/TV installation, foreground recovery and playback need device acceptance;
 a passing JVM test is not physical TV evidence. Sources Host0.3.1 now includes FR and EN; keep the historical prototype evidence separate.
 
-## Current maintenance scope — 30 November 2026
+## Current maintenance scope — 4 December 2026
 
-Latest [dated maintenance findings](investigations/maintenance-2026-11-30.md)
+Latest [dated maintenance findings](investigations/maintenance-2026-12-04.md)
 separate live failures, successful retries and the reviewed website baseline.
-No product or engine version bump accompanies a documentation/baseline review.
+The Yablom backup shortcut is refreshed in FR1.8.34 / FR+ beta34; Android runtime
+requirements are unchanged. Documentation-only baseline reviews need no release.
 
 | Scope | Installed code / tooling | What must stay separate |
 | --- | --- | --- |
-| Native FR1.8.33 / Anime-Sama1.2.23 | `main`; shared resolvers/source discovery | Native metadata; no private manifest requirement |
-| Sources FR+1.9.0-beta.33 / Anime-Sama+1.3.0-beta.30 | Canonical + manifests; `audit.py`, configured-input workflow | Per-backend reference mapping and per-entry settings |
+| Native FR1.8.34 / Anime-Sama1.2.23 | `main`; shared resolvers/source discovery | Native metadata; no private manifest requirement |
+| Sources FR+1.9.0-beta.34 / Anime-Sama+1.3.0-beta.30 | Canonical + manifests; `audit.py`, configured-input workflow | Per-backend reference mapping and per-entry settings |
 | Sources EN+0.1.0-beta.23 | Own manifest, `sources-en-maintenance.json`, `verify_sources_en.py` | AniBridge mapping, ani.zip veto, independent Standard/Beta playback |
 | Settings diagnostics | Episode diagnostic and EN diagnostic manifests/entries | Informational rows, never successful media |
 

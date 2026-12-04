@@ -56,30 +56,31 @@
     "vodix"
   ],
   "module_sha256": {
-    "HLSPlayer": "844d2ce86600c88db4738940b1c6a2903099298e8d8f7392906d58c644a46ae9",
-    "WatchMovie": "11ebb0c093593ea9ed7350e1197a19709142ac5ebda7e7e665471f73d884e62d",
-    "WatchTv": "511626c232bc26b2e85fe7ca070a7f2700a6873b6304816f653ebae3a74e0665",
+    "HLSPlayer": "9ca659613a16edee9d7f9581708a20101da868fca6eb52d337c3f6fb4cc27bf7",
+    "WatchMovie": "a5b2d504521c5c7b66a81bb26c6c5f9a8d5b42a7e35d20292ac49f60910af26c",
+    "WatchTv": "d1ec26a296176f515819c2ae80ac33fb439950101068aa58346d93a8392d7840",
     "animeSamaService": "0aaa5bb675b9c59687437e323a74db3c8afd355be50c3b82f3efb4e20ed700d4",
     "downloadLinksService": "8e6257917e3e5e2f0091f8c076a94343130ed5cb80d0060b8d90bc533a73e9d0",
-    "index": "c7c920b525cc55f7fd7b970822a354302ac1bef2d378c8385b77fc39e38caaf3",
-    "referralService": "86ba737d8e7e0435f93a771683334b7482065aece5346f46721e5f65822da84f",
-    "registry": "746e9267a230d00d6a066e40799150d46ea982e2d8085adf0a0ffb2999a62e7f",
+    "index": "65795b7ee2b42567b3e326cd83a6f813935fca523dc0cb01406eb38324136a60",
+    "referralService": "22d2107f803a8e14bfa2037ac6a9f5e083d2af15114600c5332e6ee809581adf",
+    "registry": "bd4ca27b559c671273e54d356de961bd573810e953c3eb0afca6fc43c93097fb",
     "tvAiringService": "00a904d3e66965175cd839d1feac33af3f5bf2e2a6d208a06caa7e3ee5dad01a",
     "tvmazeEpisodes": "f10e84e0783046c2de93e44b5ab2301605703e7f0c48883d04fb4a3400411f65",
-    "vipDonationsService": "afa6d97dee7e6c384d3fd283224a61e589c9dc8915b3fd08b25c55500d3c7819",
-    "vodixService": "40e99be934e6a15e2049ebd8a01a8960eca5951ce19e6e55bf6fab102251af36"
+    "vipDonationsService": "1bf85413bba22360e9fb833d722cc3d912d850ba3a5023de8de61f6433a47603",
+    "vodixService": "66233aff364963910ee41dc2da51d1c48121b5b52508643aa6d77a6566fffa1f"
   },
   "daily_mapping_repository": "jeanmailpoubelle-rgb/Nuvio_movix",
   "daily_mapping_workflow": "sources-en-mappings.yml",
   "maximum_scheduled_age_hours": 36,
-  "reviewed_date": "2026-11-30",
+  "reviewed_date": "2026-12-04",
   "coverage_notes": [
     "Deployed frontend discovery only; inventory membership is not implemented-provider or playback approval.",
     "Darkiworld and KissKH are visible upstream but not installed Sources FR integrations.",
     "Movix anime feed is separate from the dedicated Anime-Sama plugin.",
     "No Movix public repository polling.",
     "29 November: reviewed deployed Vodix challenge/exchange/API routes, subtitle/seek storyboard support and player category wiring; no new API service/prefix. No source repository polling.",
-    "30 November: reviewed changed HLSPlayer reload-loop diagnostics and deployed chunk/dependency updates; Vodix service byte-identical to previous sample, API/service inventory unchanged. No source repository monitoring."
+    "30 November: reviewed changed HLSPlayer reload-loop diagnostics and deployed chunk/dependency updates; Vodix service byte-identical to previous sample, API/service inventory unchanged. No source repository monitoring.",
+    "4 December: reviewed deployed player/subtitle lifecycle, Vodix progress/abort callbacks and forced-caption propagation. Vodix exchange helper and API inventory unchanged; referral/VIP modules remain unrelated to source discovery. No Movix repository monitoring."
   ],
   "required_daily_steps": [
     "Stage and validate immutable mapping data",

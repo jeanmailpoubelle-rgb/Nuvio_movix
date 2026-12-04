@@ -1,5 +1,16 @@
 # Changes
 
+## 4 December 2026 — Yablom backup migration and maintenance diagnostics
+
+- Sources FR1.8.34 / FR+ beta34 replace the retired Yadlov backup shortcut with
+  the independently confirmed Purdav origin and its published POST form. Healthy
+  discovery adds no requests; announcement/directory recovery remains available.
+- The audit identifies Python's redirect-limit errors separately from ordinary
+  host responses. A bounded VOE follow-up reaches four streams through11 redirects;
+  production redirect handling, resolver code and playback selection are unchanged.
+- Refresh the reviewed deployed-website baseline and actual daily-mapping checks.
+  Android runtime/API requirements and saved metadata settings are unchanged.
+
 ## 29 November2026 — source-domain controls and Frembed migration
 
 - FR1.8.33 / FR+beta33, Anime-Sama1.2.23 / +beta30 and EN+beta23 expose optional

@@ -184,6 +184,8 @@ def classify(summary, media, captions, diagnostics, episode_reference=None):
         # selected lookup's coverage blocked rather than diagnosing the provider.
         return 'blocked', ['environment-transport-failure']
     issues = []
+    if any(item.get('transport') == 'redirect-limit' for item in summary.get('http_failures', [])):
+        issues.append('test-client-redirect-limit')
     if summary['sources'] == 0:
         issues.append('filtered-only' if summary.get('filtered_sources') else 'empty-result')
     if any(not p['ok'] and p.get('reason') != 'DASH playback probe is not implemented' for p in media):

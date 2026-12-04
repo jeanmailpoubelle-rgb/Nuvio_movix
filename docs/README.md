@@ -1,6 +1,6 @@
 # Documentation map
 
-Start with the root [installation overview](../README.md). `main` contains both native and + distributions generated from shared source. Reviewed 30 November 2026.
+Start with the root [installation overview](../README.md). `main` contains both native and + distributions generated from shared source. Reviewed 4 December 2026.
 Current versions and copyable install URLs live in the root README; current limitations and
 historical observations have separate homes.
 
@@ -74,3 +74,6 @@ coverage in the same change; follow the [addition checklist](maintenance.md#addi
 
 - [Movix TMDB → Anime-Sama lookup investigation](investigations/movix-anime-tmdb-2026-11-30.md):
   measured discovery shortcut, mapping boundaries and an unshipped prototype.
+
+- [4 December maintenance](investigations/maintenance-2026-12-04.md): Yablom mirror
+  migration, full live scope and VOE test-client redirect-limit diagnostics.
