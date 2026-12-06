@@ -281,6 +281,8 @@ class AuditTests(unittest.TestCase):
         self.assertEqual('media.example', facts['from_host'])
         self.assertEqual('target.example', facts['to_host'])
         self.assertEqual(443, facts['from_port'])
+        self.assertFalse(facts['same_path'])
+        self.assertFalse(facts['same_query'])
         self.assertNotIn('capability', json.dumps(facts))
         self.assertNotIn('token', json.dumps(facts))
         hidden = quickjs_check.origin_change(before, after, 200, private=True)
@@ -306,6 +308,7 @@ class AuditTests(unittest.TestCase):
             self.assertFalse(streams, 'Reporting must not accept an untrusted final origin')
             self.assertEqual(1, summary['requests'], 'Reporting adds no requests')
             self.assertEqual('foreign.example', summary['http_origin_changes'][0]['to_host'])
+            self.assertFalse(summary['http_origin_changes'][0]['hls'])
             self.assertNotIn('not-for-report', json.dumps(audit.safe(summary)))
 
     def test_anime_benchmark_runs_both_real_wrappers_with_fixture_transport(self):

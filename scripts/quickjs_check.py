@@ -564,7 +564,9 @@ def origin_change(requested, final, status, private=False):
                     from_host='[configured-metadata]' if private else before.hostname,
                     to_host='[configured-metadata]' if private else after.hostname,
                     from_port=None if private else before.port,
-                    to_port=None if private else after.port)
+                    to_port=None if private else after.port,
+                    same_path=before.path == after.path,
+                    same_query=before.query == after.query)
     except ValueError:
         return None  # Diagnostics must not change transport behaviour.
 
@@ -616,6 +618,7 @@ def check(provider, args, live=False, scenario='direct', metadata_key='', provid
                 parsed = urllib.parse.urlsplit(url)
                 changed = origin_change(url, data['url'], data['status'], private_request(url) or private_request(data['url']))
                 if changed:
+                    changed['hls'] = data['body'].lstrip().startswith('#EXTM3U')
                     http_origin_changes.append(changed)
                 display = '[configured-metadata]' if private_request(url) else parsed.netloc+parsed.path
                 emit(f"HTTP {data['status']} {display} ({time.monotonic()-started:.1f}s)", flush=True)

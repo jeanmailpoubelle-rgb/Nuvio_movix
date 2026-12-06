@@ -4,7 +4,9 @@
 
 - [Maintenance du 6 décembre](investigations/maintenance-2026-12-06.md) : domaines,
   mapping quotidien et moteur 13 vérifiés. Les 19 contrôles EN Xperience passent
-  après relance ; les 19 AIOmetadata passent aussi. Le diagnostic HTTP conserve
+  après relance ; les 19 AIOmetadata passent aussi. Une vérification ultérieure
+  reproduit une redirection Standard media→embed avec AIOmetadata : ce défaut
+  intermittent ne dépend pas du catalogue et reste rejeté. Le diagnostic HTTP conserve
   seulement les hôtes publics lors d’un changement d’origine et masque les hôtes
   de métadonnées privées. SwiftFlow reste désactivé ; Ibdov est documenté comme
   inventaire découvert, sans nouvelle intégration ni mise à jour APK/moteur.

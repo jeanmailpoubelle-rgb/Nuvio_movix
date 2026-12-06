@@ -109,7 +109,31 @@
     },
     "vodix_input": "12/12 metadata eligibility proofs pass; separate from actual playback",
     "coflix_input": "12/12 metadata eligibility proofs pass; separate from actual playback",
-    "generic_batch": "21 checks; known missing official TVDB episode identity leaves 15 backup-proof rows unavailable; six pass. Do not infer failed primary playback."
+    "generic_batch": "21 checks; known missing official TVDB episode identity leaves 15 backup-proof rows unavailable; six pass. Do not infer failed primary playback.",
+    "en_post_merge": {
+      "run": 47674184130,
+      "adapter": "aiometadata",
+      "statuses": {
+        "pass": 5,
+        "attention": 14
+      },
+      "origin_changes": {
+        "from_host": "media.settlar.io",
+        "to_host": "embed.settlar.io",
+        "status": 200,
+        "observations": 26
+      },
+      "conclusion": "Standard-origin failure recurs independently of metadata adapter; origin guard unchanged"
+    },
+    "en_focused_with_content_facts": {
+      "run": 47674454014,
+      "result": "Four fresh independent Hunter Standard checks pass; no redirected failing body reproduced. HLS validity of the earlier redirected response remains unknown.",
+      "additional_runs": [
+        47674511403,
+        47674513977,
+        47674516531
+      ]
+    }
   },
   "remaining": [
     "Host challenges, HTTP429/503 and source/network availability remain visible",
