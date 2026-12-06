@@ -67,7 +67,8 @@ only; no plugin, engine or APK release is needed.
 
 For `EN_ORIGIN_CHANGED`, retain the failed run and compare a fresh independent
 Standard/Beta check before inferring a domain migration. Live QuickJS summaries
-now expose `http_origin_changes`: hostname/port facts only, with configured
+now expose `http_origin_changes`: hostname/port facts, path/query equality and
+HLS-prefix booleans only, with configured
 metadata hosts redacted. Never log capability paths, query strings, cookies or
 response bodies, or relax the production origin guard to make a probe pass.
 

@@ -88,8 +88,21 @@ fresh Xperience rerun passes 19/19 as well. Fresh public controls with the new
 telemetry pass Hunter Standard and Beta and report no origin change. Rerun
 evidence and the broad source audit are recorded separately.
 
+A later automatic check after publication (run 47674184130, AIOmetadata)
+reproduces the same 14 Standard failures / five Beta passes. The new telemetry
+now identifies 26 HTTP200 final-origin changes from `media.settlar.io` to
+`embed.settlar.io`. Thus the intermittent failure is **not specific to Xperience**.
+The origin guard rejects the response before interpreting it; HTTP200 and an
+owned destination alone do not prove a valid same-episode master. A fresh
+focused run 47674454014 passes again. Three additional independent focused
+runners (47674511403, 47674513977, 47674516531) also pass. No failing redirected
+body was captured in these successful checks; its HLS validity remains unknown.
+Do not describe the successful rerun as a
+permanent resolution of this upstream behaviour.
+
 Maintenance reports now retain `http_origin_changes`: public source/destination
-hosts and port facts only. Configured metadata hosts are redacted; paths, query
+hosts and port facts, path/query equality booleans and an HLS-prefix boolean.
+Configured metadata hosts are redacted; actual paths, query
 strings, tokens, headers and bodies are excluded. Both literal bridges have
 regressions showing that the extra reporting adds no requests and still rejects
 an untrusted origin. This changes tooling only, not the plugin trust policy.
