@@ -9,6 +9,7 @@
     "animeSamaService",
     "downloadLinksService",
     "referralService",
+    "swiftfluxService",
     "tvAiringService",
     "vipDonationsService",
     "vodixService"
@@ -32,6 +33,7 @@
     "fstream",
     "hero-promos",
     "history",
+    "ibdov",
     "imdb",
     "kisskh",
     "links",
@@ -56,23 +58,24 @@
     "vodix"
   ],
   "module_sha256": {
-    "HLSPlayer": "9ca659613a16edee9d7f9581708a20101da868fca6eb52d337c3f6fb4cc27bf7",
-    "WatchMovie": "a5b2d504521c5c7b66a81bb26c6c5f9a8d5b42a7e35d20292ac49f60910af26c",
-    "WatchTv": "d1ec26a296176f515819c2ae80ac33fb439950101068aa58346d93a8392d7840",
-    "animeSamaService": "0aaa5bb675b9c59687437e323a74db3c8afd355be50c3b82f3efb4e20ed700d4",
-    "downloadLinksService": "8e6257917e3e5e2f0091f8c076a94343130ed5cb80d0060b8d90bc533a73e9d0",
-    "index": "65795b7ee2b42567b3e326cd83a6f813935fca523dc0cb01406eb38324136a60",
-    "referralService": "22d2107f803a8e14bfa2037ac6a9f5e083d2af15114600c5332e6ee809581adf",
-    "registry": "bd4ca27b559c671273e54d356de961bd573810e953c3eb0afca6fc43c93097fb",
+    "HLSPlayer": "2eeda86d020f6c8914968bf803b1d448720675a76f2c1a9e711fd97afb8e1513",
+    "WatchMovie": "795e896e876c1c975734f0bf785612c306a6c3f00ef3a4ef9e4a5e0caf04a3c2",
+    "WatchTv": "65d3bdcaa8cf37fc7af791ab87ea81fcfb2a3f92b8b0f7a79b833d7ba2e30211",
+    "animeSamaService": "2c9208966ba59281556d6b4983aff23827dbbdff3e610816493b0033b2bc5db9",
+    "downloadLinksService": "ef1cfced1620b9ee1008f4894ea89089f053e03cd2801e1df3012d02abdcf2da",
+    "index": "4794d2088cffe668d47ca43fd3a7c4ce201506425a0a85e02dd1156f51135d24",
+    "referralService": "fc887e6600510d1e7d6b3a57325a2d2b65c900b1045580339812bc61da66095e",
+    "registry": "ee4597ddc2f3b8d3fa1452475f17ec99c8f5e10450078bddc1892474c42baff0",
+    "swiftfluxService": "618d919fc100358673374da87619c6dc366a39ebccf5329894aca397b44a757a",
     "tvAiringService": "00a904d3e66965175cd839d1feac33af3f5bf2e2a6d208a06caa7e3ee5dad01a",
     "tvmazeEpisodes": "f10e84e0783046c2de93e44b5ab2301605703e7f0c48883d04fb4a3400411f65",
-    "vipDonationsService": "1bf85413bba22360e9fb833d722cc3d912d850ba3a5023de8de61f6433a47603",
-    "vodixService": "66233aff364963910ee41dc2da51d1c48121b5b52508643aa6d77a6566fffa1f"
+    "vipDonationsService": "2543d72d2faee93655328d4f7ce772ec9f95e0654847d3ee509c1ad7985ed13e",
+    "vodixService": "0737db83f35d978d4725c5b65995fb6e6a12241e81212e8d40c3e45205efdb66"
   },
   "daily_mapping_repository": "jeanmailpoubelle-rgb/Nuvio_movix",
   "daily_mapping_workflow": "sources-en-mappings.yml",
   "maximum_scheduled_age_hours": 36,
-  "reviewed_date": "2026-12-04",
+  "reviewed_date": "2026-12-06",
   "coverage_notes": [
     "Deployed frontend discovery only; inventory membership is not implemented-provider or playback approval.",
     "Darkiworld and KissKH are visible upstream but not installed Sources FR integrations.",
@@ -80,7 +83,8 @@
     "No Movix public repository polling.",
     "29 November: reviewed deployed Vodix challenge/exchange/API routes, subtitle/seek storyboard support and player category wiring; no new API service/prefix. No source repository polling.",
     "30 November: reviewed changed HLSPlayer reload-loop diagnostics and deployed chunk/dependency updates; Vodix service byte-identical to previous sample, API/service inventory unchanged. No source repository monitoring.",
-    "4 December: reviewed deployed player/subtitle lifecycle, Vodix progress/abort callbacks and forced-caption propagation. Vodix exchange helper and API inventory unchanged; referral/VIP modules remain unrelated to source discovery. No Movix repository monitoring."
+    "4 December: reviewed deployed player/subtitle lifecycle, Vodix progress/abort callbacks and forced-caption propagation. Vodix exchange helper and API inventory unchanged; referral/VIP modules remain unrelated to source discovery. No Movix repository monitoring.",
+    "6 December: reviewed Swiftflux client for existing disabled SwiftFlow MP4 route and new Ibdov movie inventory; discovery-only, not enabled integrations. Vodix caption registry moved to shared frontend code; API/challenge/exchange contract unchanged. No Movix repository monitoring."
   ],
   "required_daily_steps": [
     "Stage and validate immutable mapping data",

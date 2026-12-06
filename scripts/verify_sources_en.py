@@ -139,7 +139,7 @@ def main():
                 player_contract_ok = bool(streams) and all(s.get('type') == 'hls' and s.get('format') == 'm3u8' for s in streams)
                 row.update(mapping_ok=mapping_ok, mapping_revisions=[e['revision'] for e in events if e['code']=='EN_MAPPING_DATA'], player_contract_ok=player_contract_ok, events=events, sources=len(streams), requests=summary['requests'], seconds=summary['seconds'],
                     streams=[{'server':s.get('server'), 'type': s.get('type'), 'quality': s.get('quality'), 'audio': s.get('audioLanguages'), 'subtitles': s.get('subtitleLanguages')} for s in streams],
-                    http_failures=summary['http_failures'])
+                    http_failures=summary['http_failures'], http_origin_changes=summary.get('http_origin_changes', []))
                 media = [probe_media(s) for s in streams]
                 subtitles = [probe_subtitles(stream) for stream in streams]
                 audio = [probe_audio(stream) for stream in streams] if entry_id == 'sources-en-anipm-beta' else []
@@ -158,7 +158,8 @@ def main():
             print('  checks', 'player_contract', row.get('player_contract_ok'), 'expected_audio', row.get('expected_audio_ok'),
                 'media_failed', sum(not item['ok'] for item in row.get('media', [])),
                 'captions_failed', sum(not item['ok'] for item in row.get('captions', [])),
-                'audio_failed', sum(not item['ok'] for item in row.get('audio', [])), 'code', row.get('code', ''), flush=True)
+                'audio_failed', sum(not item['ok'] for item in row.get('audio', [])),
+                'origin_changes', len(row.get('http_origin_changes', [])), 'code', row.get('code', ''), flush=True)
     return 0 if all(r['status'] == 'pass' for r in report['results']) else 1
 
 if __name__ == '__main__':

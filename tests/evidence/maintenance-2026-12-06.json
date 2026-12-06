@@ -1,0 +1,121 @@
+{
+  "date": "2026-12-06",
+  "run": 47671298846,
+  "deep_audited_revision": "1f3f90e8084cb1647a4e688a1a41a85f8a04866f",
+  "scope": "Deep installed-entry/owned-recovery audit on literal TV1.0.0 and Mobile wrappers; independent native/input/EN controls. HTTP verification is not physical playback.",
+  "production_changes": false,
+  "changes": [
+    "Reviewed deployed website inventory and hashes without executing downloaded code or monitoring the Movix repository",
+    "Tool-only HTTP origin-change facts omit paths, query strings, tokens and bodies; private metadata hosts are redacted; origin rejection remains unchanged"
+  ],
+  "checks": {
+    "node_tests": 532,
+    "python_tests": 124,
+    "literal_runtimes": [
+      "tv",
+      "mobile"
+    ],
+    "preflight_tests": 6
+  },
+  "daily_mapping": {
+    "status": "pass",
+    "issues": [],
+    "last_scheduled": {
+      "id": 47661197709,
+      "event": "schedule",
+      "created_at": "2026-12-06T14:30:06Z",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    "last_success": {
+      "id": 47661197709,
+      "event": "schedule",
+      "created_at": "2026-12-06T14:30:06Z",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    "successful_age_hours": 1.66,
+    "missing_steps": []
+  },
+  "engine": {
+    "sequence": 13,
+    "api": 2,
+    "minApp": 10,
+    "revision": "3a56c0b3cbb73803bc4ee1d72d5479e4a17f2788",
+    "signature_ok": true,
+    "files_verified": 9,
+    "files_expected": 9
+  },
+  "apk": {
+    "version": "0.3.2",
+    "bytes": 5832436,
+    "sha256": "47b91d2201e3009c78f8dc52cc8ca44a5251309aaec26d0c6d2ea9023a6e633f",
+    "matches_recorded_release": true
+  },
+  "frontend_review": {
+    "changed_modules": [
+      "changed-module:HLSPlayer",
+      "changed-module:WatchMovie",
+      "changed-module:WatchTv",
+      "changed-module:animeSamaService",
+      "changed-module:downloadLinksService",
+      "changed-module:index",
+      "changed-module:referralService",
+      "changed-module:registry",
+      "changed-module:vipDonationsService",
+      "changed-module:vodixService",
+      "new-api-prefix:ibdov",
+      "new-service:swiftfluxService",
+      "unreviewed-module:swiftfluxService"
+    ],
+    "findings": [
+      "Swiftflux service is a client for existing /api/swiftflow/mp4/resolve; disabled production route remains disabled.",
+      "Ibdov movie route is new upstream player discovery, not an installed provider or verified extraction.",
+      "Vodix moves embedded caption registry into a shared frontend module; discovery/challenge/exchange schema unchanged.",
+      "Anime-Sama service retains TMDB lookup/episode APIs and adds catalogue/home presentation fields; its ID hint remains unshipped in our plugin."
+    ],
+    "downloaded_code_executed": false,
+    "movix_repository_monitored": false
+  },
+  "followups": {
+    "en_initial": {
+      "run": 47671298846,
+      "aiometadata": "19/19 pass",
+      "xperience": "5 pass / 14 attention: Standard EN_ORIGIN_CHANGED; all episode mappings confirmed"
+    },
+    "en_fresh_xperience": {
+      "run": 47672101183,
+      "result": "19/19 pass; no production origin changes"
+    },
+    "en_focused_private": {
+      "runs": [
+        47671944246,
+        47671946702
+      ],
+      "result": "Hunter S1E1 passes with each adapter"
+    },
+    "en_local_live": "Hunter S1E1, Hunter S2E72 and Apothecary S1E1 pass public controls; fresh telemetry controls pass Hunter Standard and Beta without origin changes",
+    "native_controls": {
+      "probes": 64,
+      "statuses": {
+        "pass": 26,
+        "attention": 24,
+        "not-tested": 14
+      }
+    },
+    "vodix_retry": {
+      "run": 47672367562,
+      "result": "7/8 native checks pass; HP7 Mobile helper remains unavailable; initial preferred-audio failure retained"
+    },
+    "vodix_input": "12/12 metadata eligibility proofs pass; separate from actual playback",
+    "coflix_input": "12/12 metadata eligibility proofs pass; separate from actual playback",
+    "generic_batch": "21 checks; known missing official TVDB episode identity leaves 15 backup-proof rows unavailable; six pass. Do not infer failed primary playback."
+  },
+  "remaining": [
+    "Host challenges, HTTP429/503 and source/network availability remain visible",
+    "VOE test-client redirect bound is distinct from a resolver or mapping failure",
+    "SwiftFlow remains disabled; Swiftflux and new Ibdov inventory are not enabled integrations",
+    "No shipped Movix TMDB/Anime-Sama ID-hint prototype or forced audio preference",
+    "No physical Pixel/Xiaomi playback, ngrok, power/reboot or battery acceptance claimed"
+  ]
+}

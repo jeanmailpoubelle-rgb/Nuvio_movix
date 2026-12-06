@@ -57,12 +57,19 @@ releases and unsigned CI artifacts are different; never publish signing keys.
 Phone/TV installation, foreground recovery and playback need device acceptance;
 a passing JVM test is not physical TV evidence. Sources Host0.3.1 now includes FR and EN; keep the historical prototype evidence separate.
 
-## Current maintenance scope — 4 December 2026
+## Current maintenance scope — 6 December 2026
 
-Latest [dated maintenance findings](investigations/maintenance-2026-12-04.md)
+Latest [dated maintenance findings](investigations/maintenance-2026-12-06.md)
 separate live failures, successful retries and the reviewed website baseline.
 The Yablom backup shortcut is refreshed in FR1.8.34 / FR+ beta34; Android runtime
-requirements are unchanged. Documentation-only baseline reviews need no release.
+requirements are unchanged. The 6 December review changes development tooling
+only; no plugin, engine or APK release is needed.
+
+For `EN_ORIGIN_CHANGED`, retain the failed run and compare a fresh independent
+Standard/Beta check before inferring a domain migration. Live QuickJS summaries
+now expose `http_origin_changes`: hostname/port facts only, with configured
+metadata hosts redacted. Never log capability paths, query strings, cookies or
+response bodies, or relax the production origin guard to make a probe pass.
 
 | Scope | Installed code / tooling | What must stay separate |
 | --- | --- | --- |
