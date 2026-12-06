@@ -37,6 +37,42 @@ the pinned key (API 2/minimum app code 10, source `3a56c0b`). The public Host 0.
 recorded release SHA256. A maintenance baseline/documentation review alone needs
 no plugin, engine or APK version bump.
 
+## Complete live audit
+
+[Deep run 47671298846](https://github.com/jeanmailpoubelle-rgb/Nuvio_movix/actions/runs/47671298846)
+finishes all 13 shards and successfully merges full coverage: **584 probes,
+141 pass / 300 attention / 143 not tested**, with **326 returning sources**.
+The previous deep run had 134 pass / 306 attention / 144 not tested and 320
+returning sources. These are separate observations, not a measured improvement
+caused by this tooling-only change.
+
+An attention row can return playable media while another advertised candidate,
+audio track or caption fails. A not-tested row means the selected host was not
+advertised; it does not establish a working resolver. The workflow correctly
+remains red because it preserves these failures, the initial EN origin issue
+and the website baseline alert present when it started. The reviewed website
+preflight passes separately.
+
+| Entry | Pass | Attention | Not tested |
+| --- | ---: | ---: | ---: |
+| vodix | 8 | 2 | 0 |
+| frembed-hosts | 0 | 32 | 0 |
+| movix | 38 | 30 | 0 |
+| movix-catalogues | 6 | 40 | 16 |
+| movix-extra | 0 | 44 | 0 |
+| nakios | 4 | 34 | 0 |
+| yablom | 18 | 0 | 0 |
+| anime-sama | 23 | 29 | 0 |
+| anime-sama-smoothpre | 10 | 1 | 41 |
+| anime-sama-voe | 4 | 34 | 14 |
+| anime-sama-uqload | 24 | 22 | 6 |
+| anime-sama-vidmoly | 0 | 0 | 52 |
+| anime-sama-other | 6 | 32 | 14 |
+
+Independent native controls cover another 64 probes (26 pass / 24 attention /
+14 not tested). EN and private-input proofs below are separate inventories,
+not part of the 584-probe total.
+
 ## Source EN origin observation
 
 The initial Xperience run confirms episode mappings in all 19 cases, but all 14

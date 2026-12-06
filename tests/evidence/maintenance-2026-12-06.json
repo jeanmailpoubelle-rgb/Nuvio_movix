@@ -117,5 +117,203 @@
     "SwiftFlow remains disabled; Swiftflux and new Ibdov inventory are not enabled integrations",
     "No shipped Movix TMDB/Anime-Sama ID-hint prototype or forced audio preference",
     "No physical Pixel/Xiaomi playback, ngrok, power/reboot or battery acceptance claimed"
-  ]
+  ],
+  "workflow_conclusion": "failure: strict attention rows, initial EN origin failures and initially unreviewed website hashes remain recorded; full 13-shard coverage merge succeeded",
+  "probes": 584,
+  "shards": 13,
+  "statuses": {
+    "pass": 141,
+    "attention": 300,
+    "not-tested": 143
+  },
+  "with_sources": 326,
+  "entries": {
+    "vodix": {
+      "probes": 10,
+      "statuses": {
+        "pass": 8,
+        "attention": 2
+      },
+      "with_sources": 9,
+      "issues": {
+        "preferred-audio-unverified": 1,
+        "empty-result": 1,
+        "unavailable-or-gated-source": 1,
+        "upstream-http-failure": 1
+      }
+    },
+    "frembed-hosts": {
+      "probes": 32,
+      "statuses": {
+        "attention": 32
+      },
+      "with_sources": 20,
+      "issues": {
+        "candidate-failure": 26,
+        "resolver-returned-no-media": 20,
+        "filtered-only": 6,
+        "upstream-http-failure": 12,
+        "unavailable-or-gated-source": 4,
+        "empty-result": 6
+      }
+    },
+    "movix": {
+      "probes": 68,
+      "statuses": {
+        "pass": 38,
+        "attention": 30
+      },
+      "with_sources": 53,
+      "issues": {
+        "candidate-failure": 18,
+        "empty-result": 15,
+        "upstream-http-failure": 27,
+        "resolver-returned-no-media": 12,
+        "lookup-budget": 2,
+        "subtitle-check-failed": 1
+      }
+    },
+    "movix-catalogues": {
+      "probes": 62,
+      "statuses": {
+        "attention": 40,
+        "not-tested": 16,
+        "pass": 6
+      },
+      "with_sources": 32,
+      "issues": {
+        "candidate-failure": 32,
+        "resolver-returned-no-media": 30,
+        "unavailable-or-gated-source": 28,
+        "upstream-http-failure": 26,
+        "filtered-only": 6,
+        "empty-result": 8,
+        "host-not-advertised": 16
+      }
+    },
+    "movix-extra": {
+      "probes": 44,
+      "statuses": {
+        "attention": 44
+      },
+      "with_sources": 38,
+      "issues": {
+        "candidate-failure": 18,
+        "empty-result": 6,
+        "upstream-http-failure": 36,
+        "unsupported-host-advertised": 22,
+        "resolver-returned-no-media": 10,
+        "unavailable-or-gated-source": 12
+      }
+    },
+    "nakios": {
+      "probes": 38,
+      "statuses": {
+        "attention": 34,
+        "pass": 4
+      },
+      "with_sources": 4,
+      "issues": {
+        "candidate-failure": 18,
+        "filtered-only": 34,
+        "resolver-returned-no-media": 16,
+        "unavailable-or-gated-source": 14,
+        "upstream-http-failure": 8,
+        "lookup-budget": 4
+      }
+    },
+    "yablom": {
+      "probes": 18,
+      "statuses": {
+        "pass": 18
+      },
+      "with_sources": 18,
+      "issues": {}
+    },
+    "anime-sama": {
+      "probes": 52,
+      "statuses": {
+        "attention": 29,
+        "pass": 23
+      },
+      "with_sources": 50,
+      "issues": {
+        "upstream-http-failure": 29,
+        "candidate-failure": 1,
+        "empty-result": 2,
+        "episode-mapping-differs": 1
+      }
+    },
+    "anime-sama-smoothpre": {
+      "probes": 52,
+      "statuses": {
+        "attention": 1,
+        "not-tested": 41,
+        "pass": 10
+      },
+      "with_sources": 10,
+      "issues": {
+        "empty-result": 1,
+        "episode-mapping-differs": 1,
+        "upstream-http-failure": 27,
+        "host-not-advertised": 41
+      }
+    },
+    "anime-sama-voe": {
+      "probes": 52,
+      "statuses": {
+        "attention": 34,
+        "not-tested": 14,
+        "pass": 4
+      },
+      "with_sources": 14,
+      "issues": {
+        "empty-result": 24,
+        "test-client-redirect-limit": 20,
+        "upstream-http-failure": 44,
+        "host-not-advertised": 14,
+        "candidate-failure": 8
+      }
+    },
+    "anime-sama-uqload": {
+      "probes": 52,
+      "statuses": {
+        "pass": 24,
+        "attention": 22,
+        "not-tested": 6
+      },
+      "with_sources": 46,
+      "issues": {
+        "upstream-http-failure": 26,
+        "host-not-advertised": 6
+      }
+    },
+    "anime-sama-vidmoly": {
+      "probes": 52,
+      "statuses": {
+        "not-tested": 52
+      },
+      "with_sources": 0,
+      "issues": {
+        "host-not-advertised": 52,
+        "upstream-http-failure": 26
+      }
+    },
+    "anime-sama-other": {
+      "probes": 52,
+      "statuses": {
+        "attention": 32,
+        "not-tested": 14,
+        "pass": 6
+      },
+      "with_sources": 32,
+      "issues": {
+        "candidate-failure": 12,
+        "host-not-advertised": 14,
+        "upstream-http-failure": 26,
+        "empty-result": 6,
+        "unavailable-or-gated-source": 6
+      }
+    }
+  }
 }
