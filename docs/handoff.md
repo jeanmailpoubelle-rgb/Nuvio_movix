@@ -1,6 +1,13 @@
-# Handoff — mis à jour le 4 décembre 2026
+# Handoff — mis à jour le 6 décembre 2026
 
 ## État et décisions
+
+- [Maintenance du 6 décembre](investigations/maintenance-2026-12-06.md) : domaines,
+  mapping quotidien et moteur 13 vérifiés. Les 19 contrôles EN Xperience passent
+  après relance ; les 19 AIOmetadata passent aussi. Le diagnostic HTTP conserve
+  seulement les hôtes publics lors d’un changement d’origine et masque les hôtes
+  de métadonnées privées. SwiftFlow reste désactivé ; Ibdov est documenté comme
+  inventaire découvert, sans nouvelle intégration ni mise à jour APK/moteur.
 
 - [Maintenance du 4 décembre](investigations/maintenance-2026-12-04.md) : Sources FR
   1.8.34 / FR+ beta34 utilisent le miroir Yablom vérifié `purdav.com`. Les limites

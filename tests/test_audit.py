@@ -272,6 +272,42 @@ class AuditTests(unittest.TestCase):
                 self.assertIn('upstream-http-failure', issues)
                 self.assertEqual(limited, 'test-client-redirect-limit' in issues)
 
+    def test_origin_change_facts_omit_capabilities_and_redact_private_metadata(self):
+        with patch.object(sys, 'path', [str(ROOT / 'scripts'), *sys.path]):
+            import quickjs_check
+        before = 'https://media.example:443/private-capability?token=private-token'
+        after = 'https://target.example/other-capability?token=other-token'
+        facts = quickjs_check.origin_change(before, after, 200)
+        self.assertEqual('media.example', facts['from_host'])
+        self.assertEqual('target.example', facts['to_host'])
+        self.assertEqual(443, facts['from_port'])
+        self.assertNotIn('capability', json.dumps(facts))
+        self.assertNotIn('token', json.dumps(facts))
+        hidden = quickjs_check.origin_change(before, after, 200, private=True)
+        self.assertEqual('[configured-metadata]', hidden['from_host'])
+        self.assertEqual('[configured-metadata]', hidden['to_host'])
+        self.assertIsNone(hidden['from_port'])
+        self.assertIsNone(quickjs_check.origin_change(before, before, 200))
+        self.assertIsNone(quickjs_check.origin_change(before, '/relative', 200))
+
+    def test_live_origin_facts_keep_en_origin_rejection_on_both_bridges(self):
+        with patch.object(sys, 'path', [str(ROOT / 'scripts'), *sys.path]):
+            import quickjs_check
+        from urllib.response import addinfourl
+        def redirected(request, **kwargs):
+            response = addinfourl(io.BytesIO(b'{}'), {}, 'https://foreign.example/private?token=not-for-report', 200)
+            response.reason = 'OK'
+            return response
+        for runtime in ['tv', 'mobile']:
+            with self.subTest(runtime=runtime), patch.object(quickjs_check.urllib.request, 'urlopen', side_effect=redirected), contextlib_redirect():
+                streams, summary = quickjs_check.check(ROOT / 'plugins/sources-en/providers/sources-en.js', ['372058', 'movie', None, None],
+                                                      metadata_key='fixture', live=True, allow_empty=True, runtime=runtime,
+                                                      scraper_id='repo:sources-en-anipm', provider_settings={'diagnostics': True})
+            self.assertFalse(streams, 'Reporting must not accept an untrusted final origin')
+            self.assertEqual(1, summary['requests'], 'Reporting adds no requests')
+            self.assertEqual('foreign.example', summary['http_origin_changes'][0]['to_host'])
+            self.assertNotIn('not-for-report', json.dumps(audit.safe(summary)))
+
     def test_anime_benchmark_runs_both_real_wrappers_with_fixture_transport(self):
         with patch.object(sys, 'path', [str(ROOT / 'scripts'), *sys.path]):
             import benchmark_anime

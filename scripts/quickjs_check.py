@@ -554,11 +554,27 @@ def transport_failure(status, body):
     return 'cloud-tunnel' if status == 503 and 'upstream connect error' in body and 'envoy://cloudflare_https_tunnel/' in body else ''
 
 
+def origin_change(requested, final, status, private=False):
+    """Record native response-origin facts, never capability paths or queries."""
+    try:
+        before, after = urllib.parse.urlsplit(requested), urllib.parse.urlsplit(final)
+        if not before.hostname or not after.hostname or (before.scheme.lower(), before.netloc.lower()) == (after.scheme.lower(), after.netloc.lower()):
+            return None
+        return dict(status=status,
+                    from_host='[configured-metadata]' if private else before.hostname,
+                    to_host='[configured-metadata]' if private else after.hostname,
+                    from_port=None if private else before.port,
+                    to_port=None if private else after.port)
+    except ValueError:
+        return None  # Diagnostics must not change transport behaviour.
+
+
 def check(provider, args, live=False, scenario='direct', metadata_key='', provider_settings=None, allow_empty=False, runtime='tv', concurrent_http=None, scraper_id=None, log_sink=None):
     bundle_bytes = provider.read_bytes()
     context = quickjs.Context()
     context.set_memory_limit(32 * 1024 * 1024)
     calls, captured, native_sleeps, http_failures, hls_metadata, resolver_events = [], [], [], [], [], []
+    http_origin_changes = []
     started_all = time.monotonic()
     name = provider.stem
     private_locations=[]
@@ -598,6 +614,9 @@ def check(provider, args, live=False, scenario='direct', metadata_key='', provid
                     raw_bytes = response.read(1024 * 1024)
                     data['body'] = raw_bytes.decode('utf-8', errors='replace')
                 parsed = urllib.parse.urlsplit(url)
+                changed = origin_change(url, data['url'], data['status'], private_request(url) or private_request(data['url']))
+                if changed:
+                    http_origin_changes.append(changed)
                 display = '[configured-metadata]' if private_request(url) else parsed.netloc+parsed.path
                 emit(f"HTTP {data['status']} {display} ({time.monotonic()-started:.1f}s)", flush=True)
             except Exception as error:
@@ -747,7 +766,7 @@ def check(provider, args, live=False, scenario='direct', metadata_key='', provid
         assert manifest['scrapers'][0]['supportedTypes'] == []
         assert len(result)<=8 and all(r.get('type')=='diagnostic' and r.get('url','').startswith('diagnostic:') for r in result)
         return result, dict(provider='diagnostics',runtime=runtime,sources=0,report_rows=len(result),requests=len(calls),
-            bundle_sha256=hashlib.sha256(bundle_bytes).hexdigest(),resolver_events=resolver_events,http_failures=http_failures,pending_native_timers=0,seconds=round(time.monotonic()-started_all,2))
+            bundle_sha256=hashlib.sha256(bundle_bytes).hexdigest(),resolver_events=resolver_events,http_failures=http_failures,http_origin_changes=http_origin_changes,pending_native_timers=0,seconds=round(time.monotonic()-started_all,2))
     if name == 'sources-en' and effective_id.rsplit(':', 1)[-1] == 'sources-en-diagnostic':
         manifest=json.loads((ROOT / 'plugins/sources-en/manifest.json').read_text())
         assert next(s for s in manifest['scrapers'] if s['id']=='sources-en-diagnostic')['supportedTypes']==[]
@@ -908,6 +927,7 @@ def check(provider, args, live=False, scenario='direct', metadata_key='', provid
     summary = dict(provider=name, entry_id=effective_id, bundle_sha256=hashlib.sha256(bundle_bytes).hexdigest(), runtime=runtime, native_http_mode='concurrent' if concurrent_http else 'synchronous', args=args, sources=len(result), filtered_sources=filtered_sources, languages=[item.get('audioLanguage', item.get('language', '')) for item in result], subtitles=sum(len(item.get('subtitles', [])) for item in result), hls_metadata=hls_metadata, resolver_events=resolver_events, requests=len(calls), http_failures=http_failures, pending_native_timers=len(native_sleeps), seconds=round(time.monotonic()-started_all, 2))
     if name=='sources-en':
         summary['sources']=len(result)-len(warning_codes);summary['warning_codes']=warning_codes
+    summary['http_origin_changes'] = http_origin_changes
     return result, summary
 
 

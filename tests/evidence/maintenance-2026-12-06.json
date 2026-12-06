@@ -1,0 +1,319 @@
+{
+  "date": "2026-12-06",
+  "run": 47671298846,
+  "deep_audited_revision": "1f3f90e8084cb1647a4e688a1a41a85f8a04866f",
+  "scope": "Deep installed-entry/owned-recovery audit on literal TV1.0.0 and Mobile wrappers; independent native/input/EN controls. HTTP verification is not physical playback.",
+  "production_changes": false,
+  "changes": [
+    "Reviewed deployed website inventory and hashes without executing downloaded code or monitoring the Movix repository",
+    "Tool-only HTTP origin-change facts omit paths, query strings, tokens and bodies; private metadata hosts are redacted; origin rejection remains unchanged"
+  ],
+  "checks": {
+    "node_tests": 532,
+    "python_tests": 124,
+    "literal_runtimes": [
+      "tv",
+      "mobile"
+    ],
+    "preflight_tests": 6
+  },
+  "daily_mapping": {
+    "status": "pass",
+    "issues": [],
+    "last_scheduled": {
+      "id": 47661197709,
+      "event": "schedule",
+      "created_at": "2026-12-06T14:30:06Z",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    "last_success": {
+      "id": 47661197709,
+      "event": "schedule",
+      "created_at": "2026-12-06T14:30:06Z",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    "successful_age_hours": 1.66,
+    "missing_steps": []
+  },
+  "engine": {
+    "sequence": 13,
+    "api": 2,
+    "minApp": 10,
+    "revision": "3a56c0b3cbb73803bc4ee1d72d5479e4a17f2788",
+    "signature_ok": true,
+    "files_verified": 9,
+    "files_expected": 9
+  },
+  "apk": {
+    "version": "0.3.2",
+    "bytes": 5832436,
+    "sha256": "47b91d2201e3009c78f8dc52cc8ca44a5251309aaec26d0c6d2ea9023a6e633f",
+    "matches_recorded_release": true
+  },
+  "frontend_review": {
+    "changed_modules": [
+      "changed-module:HLSPlayer",
+      "changed-module:WatchMovie",
+      "changed-module:WatchTv",
+      "changed-module:animeSamaService",
+      "changed-module:downloadLinksService",
+      "changed-module:index",
+      "changed-module:referralService",
+      "changed-module:registry",
+      "changed-module:vipDonationsService",
+      "changed-module:vodixService",
+      "new-api-prefix:ibdov",
+      "new-service:swiftfluxService",
+      "unreviewed-module:swiftfluxService"
+    ],
+    "findings": [
+      "Swiftflux service is a client for existing /api/swiftflow/mp4/resolve; disabled production route remains disabled.",
+      "Ibdov movie route is new upstream player discovery, not an installed provider or verified extraction.",
+      "Vodix moves embedded caption registry into a shared frontend module; discovery/challenge/exchange schema unchanged.",
+      "Anime-Sama service retains TMDB lookup/episode APIs and adds catalogue/home presentation fields; its ID hint remains unshipped in our plugin."
+    ],
+    "downloaded_code_executed": false,
+    "movix_repository_monitored": false
+  },
+  "followups": {
+    "en_initial": {
+      "run": 47671298846,
+      "aiometadata": "19/19 pass",
+      "xperience": "5 pass / 14 attention: Standard EN_ORIGIN_CHANGED; all episode mappings confirmed"
+    },
+    "en_fresh_xperience": {
+      "run": 47672101183,
+      "result": "19/19 pass; no production origin changes"
+    },
+    "en_focused_private": {
+      "runs": [
+        47671944246,
+        47671946702
+      ],
+      "result": "Hunter S1E1 passes with each adapter"
+    },
+    "en_local_live": "Hunter S1E1, Hunter S2E72 and Apothecary S1E1 pass public controls; fresh telemetry controls pass Hunter Standard and Beta without origin changes",
+    "native_controls": {
+      "probes": 64,
+      "statuses": {
+        "pass": 26,
+        "attention": 24,
+        "not-tested": 14
+      }
+    },
+    "vodix_retry": {
+      "run": 47672367562,
+      "result": "7/8 native checks pass; HP7 Mobile helper remains unavailable; initial preferred-audio failure retained"
+    },
+    "vodix_input": "12/12 metadata eligibility proofs pass; separate from actual playback",
+    "coflix_input": "12/12 metadata eligibility proofs pass; separate from actual playback",
+    "generic_batch": "21 checks; known missing official TVDB episode identity leaves 15 backup-proof rows unavailable; six pass. Do not infer failed primary playback."
+  },
+  "remaining": [
+    "Host challenges, HTTP429/503 and source/network availability remain visible",
+    "VOE test-client redirect bound is distinct from a resolver or mapping failure",
+    "SwiftFlow remains disabled; Swiftflux and new Ibdov inventory are not enabled integrations",
+    "No shipped Movix TMDB/Anime-Sama ID-hint prototype or forced audio preference",
+    "No physical Pixel/Xiaomi playback, ngrok, power/reboot or battery acceptance claimed"
+  ],
+  "workflow_conclusion": "failure: strict attention rows, initial EN origin failures and initially unreviewed website hashes remain recorded; full 13-shard coverage merge succeeded",
+  "probes": 584,
+  "shards": 13,
+  "statuses": {
+    "pass": 141,
+    "attention": 300,
+    "not-tested": 143
+  },
+  "with_sources": 326,
+  "entries": {
+    "vodix": {
+      "probes": 10,
+      "statuses": {
+        "pass": 8,
+        "attention": 2
+      },
+      "with_sources": 9,
+      "issues": {
+        "preferred-audio-unverified": 1,
+        "empty-result": 1,
+        "unavailable-or-gated-source": 1,
+        "upstream-http-failure": 1
+      }
+    },
+    "frembed-hosts": {
+      "probes": 32,
+      "statuses": {
+        "attention": 32
+      },
+      "with_sources": 20,
+      "issues": {
+        "candidate-failure": 26,
+        "resolver-returned-no-media": 20,
+        "filtered-only": 6,
+        "upstream-http-failure": 12,
+        "unavailable-or-gated-source": 4,
+        "empty-result": 6
+      }
+    },
+    "movix": {
+      "probes": 68,
+      "statuses": {
+        "pass": 38,
+        "attention": 30
+      },
+      "with_sources": 53,
+      "issues": {
+        "candidate-failure": 18,
+        "empty-result": 15,
+        "upstream-http-failure": 27,
+        "resolver-returned-no-media": 12,
+        "lookup-budget": 2,
+        "subtitle-check-failed": 1
+      }
+    },
+    "movix-catalogues": {
+      "probes": 62,
+      "statuses": {
+        "attention": 40,
+        "not-tested": 16,
+        "pass": 6
+      },
+      "with_sources": 32,
+      "issues": {
+        "candidate-failure": 32,
+        "resolver-returned-no-media": 30,
+        "unavailable-or-gated-source": 28,
+        "upstream-http-failure": 26,
+        "filtered-only": 6,
+        "empty-result": 8,
+        "host-not-advertised": 16
+      }
+    },
+    "movix-extra": {
+      "probes": 44,
+      "statuses": {
+        "attention": 44
+      },
+      "with_sources": 38,
+      "issues": {
+        "candidate-failure": 18,
+        "empty-result": 6,
+        "upstream-http-failure": 36,
+        "unsupported-host-advertised": 22,
+        "resolver-returned-no-media": 10,
+        "unavailable-or-gated-source": 12
+      }
+    },
+    "nakios": {
+      "probes": 38,
+      "statuses": {
+        "attention": 34,
+        "pass": 4
+      },
+      "with_sources": 4,
+      "issues": {
+        "candidate-failure": 18,
+        "filtered-only": 34,
+        "resolver-returned-no-media": 16,
+        "unavailable-or-gated-source": 14,
+        "upstream-http-failure": 8,
+        "lookup-budget": 4
+      }
+    },
+    "yablom": {
+      "probes": 18,
+      "statuses": {
+        "pass": 18
+      },
+      "with_sources": 18,
+      "issues": {}
+    },
+    "anime-sama": {
+      "probes": 52,
+      "statuses": {
+        "attention": 29,
+        "pass": 23
+      },
+      "with_sources": 50,
+      "issues": {
+        "upstream-http-failure": 29,
+        "candidate-failure": 1,
+        "empty-result": 2,
+        "episode-mapping-differs": 1
+      }
+    },
+    "anime-sama-smoothpre": {
+      "probes": 52,
+      "statuses": {
+        "attention": 1,
+        "not-tested": 41,
+        "pass": 10
+      },
+      "with_sources": 10,
+      "issues": {
+        "empty-result": 1,
+        "episode-mapping-differs": 1,
+        "upstream-http-failure": 27,
+        "host-not-advertised": 41
+      }
+    },
+    "anime-sama-voe": {
+      "probes": 52,
+      "statuses": {
+        "attention": 34,
+        "not-tested": 14,
+        "pass": 4
+      },
+      "with_sources": 14,
+      "issues": {
+        "empty-result": 24,
+        "test-client-redirect-limit": 20,
+        "upstream-http-failure": 44,
+        "host-not-advertised": 14,
+        "candidate-failure": 8
+      }
+    },
+    "anime-sama-uqload": {
+      "probes": 52,
+      "statuses": {
+        "pass": 24,
+        "attention": 22,
+        "not-tested": 6
+      },
+      "with_sources": 46,
+      "issues": {
+        "upstream-http-failure": 26,
+        "host-not-advertised": 6
+      }
+    },
+    "anime-sama-vidmoly": {
+      "probes": 52,
+      "statuses": {
+        "not-tested": 52
+      },
+      "with_sources": 0,
+      "issues": {
+        "host-not-advertised": 52,
+        "upstream-http-failure": 26
+      }
+    },
+    "anime-sama-other": {
+      "probes": 52,
+      "statuses": {
+        "attention": 32,
+        "not-tested": 14,
+        "pass": 6
+      },
+      "with_sources": 32,
+      "issues": {
+        "candidate-failure": 12,
+        "host-not-advertised": 14,
+        "upstream-http-failure": 26,
+        "empty-result": 6,
+        "unavailable-or-gated-source": 6
+      }
+    }
+  }
+}
