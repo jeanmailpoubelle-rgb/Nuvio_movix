@@ -94,9 +94,9 @@ Voir le [guide Pixel](docs/pixel-integrated-host.md) et les
 
 ## Développement et maintenance
 
-- [Maintenance du 6 décembre 2026](docs/investigations/maintenance-2026-12-06.md) :
-  contrôles des sources, mapping quotidien et moteur signé ; inventaire du site
-  revu et diagnostic des changements d’origine, sans mise à jour APK nécessaire.
+- [Maintenance du 10 décembre 2026](docs/investigations/maintenance-2026-12-10.md) :
+  réparation des nouvelles pages Yablom, migration du miroir, état Ani.pm Beta
+  et vérification des sources/mappings ; livraison du moteur sans nouvel APK.
 - [Architecture et distributions](docs/architecture.md) : code partagé, frontières et chemins publiés.
 - [Handoff](docs/handoff.md) : état actuel, commandes de validation, publication et travail restant.
 - [Documentation](docs/README.md) : guides par composant.

@@ -1,0 +1,343 @@
+{
+  "date": "2026-12-10",
+  "run": 48666496846,
+  "deep_audited_revision": "42183326b164468dfdf0158e3ce3bbdf074671ba",
+  "repaired_source_revision": "9b853b4adb0f7afc7c6bfcd70b06abbefff34891",
+  "workflow_conclusion": "failure: actual source/API/candidate failures and initial website baseline changes remain recorded; full coverage merge succeeds",
+  "scope": "584 deep installed-entry/owned-recovery probes across 13 shards, literal TV1.0.0/Mobile. Repair followups are separate; no physical playback claim.",
+  "probes": 584,
+  "shards": 13,
+  "statuses": {
+    "attention": 378,
+    "pass": 48,
+    "not-tested": 158
+  },
+  "with_sources": 178,
+  "entries": {
+    "vodix": {
+      "probes": 10,
+      "statuses": {
+        "attention": 10
+      },
+      "with_sources": 0,
+      "issues": {
+        "empty-result": 10,
+        "upstream-http-failure": 10
+      }
+    },
+    "frembed-hosts": {
+      "probes": 32,
+      "statuses": {
+        "attention": 29,
+        "pass": 3
+      },
+      "with_sources": 17,
+      "issues": {
+        "candidate-failure": 18,
+        "resolver-returned-no-media": 14,
+        "filtered-only": 4,
+        "upstream-http-failure": 13,
+        "empty-result": 11
+      }
+    },
+    "movix": {
+      "probes": 68,
+      "statuses": {
+        "attention": 66,
+        "pass": 2
+      },
+      "with_sources": 38,
+      "issues": {
+        "upstream-http-failure": 66,
+        "candidate-failure": 2,
+        "empty-result": 30,
+        "identity-or-match": 4,
+        "episode-mapping-differs": 4
+      }
+    },
+    "movix-catalogues": {
+      "probes": 62,
+      "statuses": {
+        "attention": 32,
+        "not-tested": 30
+      },
+      "with_sources": 0,
+      "issues": {
+        "empty-result": 32,
+        "upstream-http-failure": 60,
+        "host-not-advertised": 30
+      }
+    },
+    "movix-extra": {
+      "probes": 44,
+      "statuses": {
+        "attention": 44
+      },
+      "with_sources": 0,
+      "issues": {
+        "empty-result": 44,
+        "unavailable-or-gated-source": 44,
+        "upstream-http-failure": 44,
+        "episode-mapping-differs": 6
+      }
+    },
+    "nakios": {
+      "probes": 38,
+      "statuses": {
+        "attention": 38
+      },
+      "with_sources": 4,
+      "issues": {
+        "candidate-failure": 18,
+        "empty-result": 32,
+        "resolver-returned-no-media": 14,
+        "unavailable-or-gated-source": 14,
+        "upstream-http-failure": 38,
+        "filtered-only": 2,
+        "episode-mapping-differs": 2
+      }
+    },
+    "yablom": {
+      "probes": 18,
+      "statuses": {
+        "attention": 18
+      },
+      "with_sources": 0,
+      "issues": {
+        "empty-result": 18,
+        "upstream-http-failure": 2
+      }
+    },
+    "anime-sama": {
+      "probes": 52,
+      "statuses": {
+        "attention": 38,
+        "pass": 14
+      },
+      "with_sources": 46,
+      "issues": {
+        "unavailable-or-gated-source": 18,
+        "upstream-http-failure": 38,
+        "empty-result": 6,
+        "media-unreachable": 12
+      }
+    },
+    "anime-sama-smoothpre": {
+      "probes": 52,
+      "statuses": {
+        "not-tested": 42,
+        "attention": 8,
+        "pass": 2
+      },
+      "with_sources": 10,
+      "issues": {
+        "host-not-advertised": 42,
+        "resolver-returned-no-media": 8,
+        "upstream-http-failure": 26
+      }
+    },
+    "anime-sama-voe": {
+      "probes": 52,
+      "statuses": {
+        "attention": 34,
+        "not-tested": 14,
+        "pass": 4
+      },
+      "with_sources": 14,
+      "issues": {
+        "empty-result": 24,
+        "test-client-redirect-limit": 20,
+        "upstream-http-failure": 44,
+        "host-not-advertised": 14,
+        "candidate-failure": 8
+      }
+    },
+    "anime-sama-uqload": {
+      "probes": 52,
+      "statuses": {
+        "pass": 23,
+        "attention": 23,
+        "not-tested": 6
+      },
+      "with_sources": 45,
+      "issues": {
+        "empty-result": 1,
+        "upstream-http-failure": 27,
+        "host-not-advertised": 6
+      }
+    },
+    "anime-sama-vidmoly": {
+      "probes": 52,
+      "statuses": {
+        "not-tested": 52
+      },
+      "with_sources": 0,
+      "issues": {
+        "host-not-advertised": 52,
+        "upstream-http-failure": 26
+      }
+    },
+    "anime-sama-other": {
+      "probes": 52,
+      "statuses": {
+        "attention": 38,
+        "not-tested": 14
+      },
+      "with_sources": 4,
+      "issues": {
+        "candidate-failure": 12,
+        "empty-result": 34,
+        "resolver-returned-no-media": 18,
+        "test-client-redirect-limit": 22,
+        "upstream-http-failure": 40,
+        "host-not-advertised": 14,
+        "unavailable-or-gated-source": 6
+      }
+    }
+  },
+  "changes": [
+    "FR1.8.35 / FR+beta35 parse redesigned Yablom cards/detail/player markup and preserve legacy pages",
+    "Refresh independently announced backup Purdav to Zagziv and published POST route; no extra healthy request",
+    "Reviewed deployed website changes; new watch-heat telemetry is not a source; no Movix repository monitoring"
+  ],
+  "checks": {
+    "node_tests": 535,
+    "python_tests": 124,
+    "literal_runtimes": [
+      "tv",
+      "mobile"
+    ],
+    "preflight_tests": 6,
+    "modern_native_plus_controls": "4/4 pass, each five requests",
+    "android_workflow": 48669155348,
+    "android_build": "core/lint/assembly pass; first TV attempt9/10, failed-job rerun10/10 pass"
+  },
+  "daily_mapping": {
+    "status": "pass",
+    "issues": [],
+    "last_scheduled": {
+      "id": 48646050969,
+      "event": "schedule",
+      "created_at": "2026-12-10T20:58:37Z",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    "last_success": {
+      "id": 48646050969,
+      "event": "schedule",
+      "created_at": "2026-12-10T20:58:37Z",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    "successful_age_hours": 1.88,
+    "missing_steps": []
+  },
+  "engine_before": {
+    "sequence": 13,
+    "api": 2,
+    "minApp": 10,
+    "revision": "3a56c0b3cbb73803bc4ee1d72d5479e4a17f2788",
+    "signature_ok": true,
+    "files_verified": 9,
+    "files_expected": 9
+  },
+  "engine_release": {
+    "sequence": 14,
+    "api": 2,
+    "minApp": 10,
+    "revision": "9b853b4adb0f7afc7c6bfcd70b06abbefff34891",
+    "signature_ok": true,
+    "files_verified": 9,
+    "files_expected": 9
+  },
+  "apk": {
+    "version": "0.3.2",
+    "bytes": 5832436,
+    "sha256": "47b91d2201e3009c78f8dc52cc8ca44a5251309aaec26d0c6d2ea9023a6e633f",
+    "matches_recorded_release": true
+  },
+  "frontend_review": {
+    "changed_modules": [
+      "changed-module:HLSPlayer",
+      "changed-module:WatchMovie",
+      "changed-module:WatchTv",
+      "changed-module:animeSamaService",
+      "changed-module:downloadLinksService",
+      "changed-module:index",
+      "changed-module:referralService",
+      "changed-module:registry",
+      "changed-module:swiftfluxService",
+      "changed-module:vodixService",
+      "missing-module:vipDonationsService",
+      "new-api-prefix:watch-heat"
+    ],
+    "findings": [
+      "Website API origin moved from api.movix.paris to api.movix.ninja; existing configured dog/cash origins and public ninja/paris return expected Vodix JSON locally. Dynamic discovery already finds ninja; no default-origin change justified by runner403s.",
+      "New watch-heat API prefix is playback heatmap/telemetry, not a stream source.",
+      "Vodix service adds image/bitmap subtitle registration and preferences; discovery/challenge/exchange paths unchanged. Existing text-only sidecar support retained, bitmap browser renderer not claimed as native support.",
+      "animeSamaService is unchanged after asset-name normalization; no new mapping/search route shipped.",
+      "Swiftflux retains the disabled SwiftFlow MP4 resolve protocol; Ibdov movie route remains optional discovery, not an installed integration.",
+      "VIP donations service no longer appears in the bounded entry dependency graph; optional service removal does not imply source failure.",
+      "Player/watch/registry changes add browser subtitle/player/heatmap behaviour without new installed source API."
+    ],
+    "downloaded_code_executed": false,
+    "movix_repository_monitored": false
+  },
+  "followups": {
+    "native_controls": {
+      "probes": 64,
+      "statuses": {
+        "pass": 12,
+        "attention": 38,
+        "not-tested": 14
+      }
+    },
+    "yablom_repaired": {
+      "run": 48669153742,
+      "revision": "9b853b4adb0f7afc7c6bfcd70b06abbefff34891",
+      "native": "18/18 pass",
+      "plus": "18/18 pass",
+      "healthy_requests": 5
+    },
+    "en": "19/19 mappings confirmed with each adapter; 14/14 Standard cases pass on each; all five Beta cases unavailable upstream. No Standard origin changes observed in these runs.",
+    "en_beta_api": {
+      "samples": 6,
+      "origins": [
+        "ani.pm",
+        "anipm.pk"
+      ],
+      "anilist_ids": [
+        11061,
+        176301,
+        113415
+      ],
+      "status": 200,
+      "available": false,
+      "off": true,
+      "advertised_beta_origin": "beta.cno.to"
+    },
+    "vodix_cloud_retry": {
+      "run": 48667081617,
+      "result": "8/8 attention: API403 on dog/cash/dynamically discovered ninja; no media discovery"
+    },
+    "vodix_local": "7/8 pass; all six production movie/episode checks pass, one helper pass, one preferred-audio helper unverified",
+    "fr_local": "Matrix and Office pass TV/Mobile; Dark Knight unavailable in this sample",
+    "smoothpre_local": "Jujutsu reference S1E25 returns one VF stream on each literal runtime; other edition yields no media and keeps attention status",
+    "vodix_input": "12/12 metadata eligibility proofs pass",
+    "coflix_input": "12/12 metadata eligibility proofs pass",
+    "generic_batch": "21 attention rows: known missing official TVDB episode ID in Cinemeta fallback plus current runner API denial; no new same-coordinate mapping shortcut",
+    "android_tv": {
+      "run": 48669155348,
+      "initial": "9/10; focus assertion failure",
+      "rerun": "10/10 pass",
+      "physical_device": false
+    }
+  },
+  "remaining": [
+    "Movix API403 on independent GitHub runners while local expected JSON/protocol works; changing default API origin not justified",
+    "Ani.pm Beta explicitly off upstream on both known website domains; no guessed route/grant reuse",
+    "ANSEmbed CDN403, unavailable VidHigh edition, VOE Python redirect limit, Uqload network failures remain separate from mapping",
+    "FR floor720p and unknown-quality policy unchanged; SwiftFlow disabled, Ibdov discovery-only",
+    "No physical Pixel/Xiaomi playback, ngrok, power/reboot or battery acceptance claimed"
+  ]
+}

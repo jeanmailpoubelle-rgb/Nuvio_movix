@@ -1,6 +1,6 @@
 # Documentation map
 
-Start with the root [installation overview](../README.md). `main` contains both native and + distributions generated from shared source. Reviewed 6 December 2026.
+Start with the root [installation overview](../README.md). `main` contains both native and + distributions generated from shared source. Reviewed 10 December 2026.
 Current versions and copyable install URLs live in the root README; current limitations and
 historical observations have separate homes.
 
@@ -80,3 +80,6 @@ coverage in the same change; follow the [addition checklist](maintenance.md#addi
 
 - [6 December maintenance](investigations/maintenance-2026-12-06.md): full source
   audit, EN origin retries, daily mapping and reviewed website inventory.
+
+- [10 December maintenance](investigations/maintenance-2026-12-10.md): Yablom
+  redesign/backup repair, Ani.pm Beta shutdown and runner-specific API403 limits.
