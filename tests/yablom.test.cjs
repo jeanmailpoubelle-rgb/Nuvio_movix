@@ -5,7 +5,7 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const vm = require('node:vm');
 const path = require('node:path');
-const primary = 'https://xatobam.com', secondary = 'https://purdav.com';
+const primary = 'https://xatobam.com', secondary = 'https://zagziv.com';
 const search = primary + '/1564e60/home/xatobam';
 const movie = primary + '/1564e60/b/xatobam/12';
 const player = 'https://sharecloudy.com/iframe/fixture';
@@ -22,7 +22,7 @@ function routes(options={}) {
         {url:player,body:options.player ?? `globalThis.executed = true; jwplayer('v').setup({playlist:[{sources:[{file:'${media}',label:'HD'}]}]});`},
         {url:media,body:options.playlist ?? playlist}];
 }
-function load(entries, settings={}) {
+function load(entries, settings={}, track="plus") {
     const calls=[], logs=[];
     const context=vm.createContext({module:{exports:{}},TMDB_API_KEY:'fixture',SCRAPER_SETTINGS:{episodeMetadataSource:"native",...settings},
         console:{warn:value=>logs.push(value)}, setTimeout(){throw Error('No timers');},
@@ -35,7 +35,7 @@ function load(entries, settings={}) {
             return {url:route.final || url,status:route.status || 200,ok:!route.status || route.status<400,
                 text:async()=>typeof body==='string'?body:JSON.stringify(body)};
         }});
-    vm.runInContext(fs.readFileSync(path.join(__dirname,'../plugins/sources-fr-plus/providers/yablom.js'),'utf8'),context);
+    vm.runInContext(fs.readFileSync(path.join(__dirname,track==='native'?'../providers/yablom.js':'../plugins/sources-fr-plus/providers/yablom.js'),'utf8'),context);
     return {calls,logs,context,run:(...args)=>context.module.exports.getStreams(...args)};
 }
 test('Yablom healthy path is five requests with POST search, verified audio and signed bytes intact',async()=>{
@@ -146,7 +146,7 @@ test('Yablom branded address and scoped FMHY directory recover only after mirror
     for(const directory of ['brand','fmhy']) {
         const root='https://recovered.example',route=root+'/live/home/current',detail=root+'/live/b/current/12';
         const h=load([{url:search,status:503},{url:primary+'/',status:503},
-            {url:secondary+'/1ac2060/home/purdav',status:503},{url:secondary+'/',status:503},
+            {url:secondary+'/65b2ee4/home/zagziv',status:503},{url:secondary+'/',status:503},
             {url:'https://yablom.com/',body:directory==='brand'?`<main><a class="nom" href="${root}/">Current site</a></main>`:'<main>Unavailable</main>'},
             {url:'https://fmhy.net/non-english',body:`<h2 id="other"><a href="https://wrong.example/">yablom</a></h2><h2 id="french-francais">French<a href="${root}/">yablom</a><h2 id="next">`},
             {url:root+'/',body:form(route,'')},{url:route,body:form(route)+card(detail)}, {url:detail,body:page()},...routes()]);
@@ -155,7 +155,7 @@ test('Yablom branded address and scoped FMHY directory recover only after mirror
     }
 });
 test('Yablom remembers a healthy secondary search address after the primary fails',async()=>{
-    const route=secondary+'/1ac2060/home/purdav',detail=secondary+'/1ac2060/b/purdav/12';
+    const route=secondary+'/65b2ee4/home/zagziv',detail=secondary+'/65b2ee4/b/zagziv/12';
     const h=load([{url:search,status:503},{url:primary+'/',status:503},
         {url:route,body:form(route)+card(detail)},{url:detail,body:page()},...routes()]);
     assert.equal((await h.run('603','movie')).length,1);const count=h.calls.length;
@@ -163,12 +163,12 @@ test('Yablom remembers a healthy secondary search address after the primary fail
     assert.equal(h.calls.filter(c=>c.url===search).length,1);
 });
 test('Yablom default backup skips the retired announcement and uses its verified POST shortcut',async()=>{
-    const route=secondary+'/1ac2060/home/purdav',detail=secondary+'/1ac2060/b/purdav/12';
+    const route=secondary+'/65b2ee4/home/zagziv',detail=secondary+'/65b2ee4/b/zagziv/12';
     const h=load([{url:search,status:410},{url:primary+'/',status:503},
         {url:'https://yadlov.com/e04fae1/home/yadlov',status:404},
-        {url:'https://yadlov.com/',body:'<h1>NOTRE NOUVELLE ADRESSE</h1><p>purdav.com</p>'},
-        {url:secondary+'/',body:'<a href="1ac2060">Enter</a>'},
-        {url:secondary+'/1ac2060',final:route,body:form(route,'')},
+        {url:'https://yadlov.com/',body:'<h1>NOTRE NOUVELLE ADRESSE</h1><p>zagziv.com</p>'},
+        {url:secondary+'/',body:'<a href="65b2ee4">Enter</a>'},
+        {url:secondary+'/65b2ee4',final:route,body:form(route,'')},
         {url:route,body:form(route)+card(detail)}, {url:detail,body:page()},...routes()]);
     const [item]=await h.run('603','movie');
     assert.ok(item, 'A failed primary must reach the current backup');
@@ -180,9 +180,42 @@ test('Yablom default backup skips the retired announcement and uses its verified
 });
 test('Yablom loops, parked pages and cross-origin forms cannot produce media',async()=>{
     const h=load([{url:search,body:form('https://ads.example/x/home/ads')}, {url:primary+'/',body:'<p>Buy this domain</p>'},
-        {url:secondary+'/1ac2060/home/purdav',status:404},{url:secondary+'/',body:'Nouvelle adresse: xatobam.com'},
+        {url:secondary+'/65b2ee4/home/zagziv',status:404},{url:secondary+'/',body:'Nouvelle adresse: xatobam.com'},
         {url:'https://yablom.com/',body:'<main><a class="nom" href="https://pirvab.com/">pirvab</a></main>'},
         {url:'https://fmhy.net/non-english',body:'<h2 id="french-francais"><a href="https://xatobam.com/">yablom</a>'},...routes()]);
     assert.equal((await h.run('603','movie')).length,0);assert.ok(h.calls.length<12);
     assert.ok(!h.calls.some(c=>c.url.startsWith('https://ads.example/')));
+});
+
+const modernCard=(url=movie,title='Matrix',year=1999,poster='/fixture.jpg',badge='')=>`<div class="c c1"><div class="c__cadre"><a class="aff" href="${url}"><img src="https://image.tmdb.org/t/p/w342${poster}"></a>${badge}</div><a class="c__titre" href="${url}">${title}</a>${year===null?'':`<span class="note"><span>${year}</span><span>Genre</span></span>`}</div>`;
+const modernPage=(title='Matrix',year=1999,poster='/fixture.jpg')=>`<div class="lecteur"><iframe class="lecteur__film" src="${player}"></iframe><iframe src="https://sharecloudy.com/iframe/advert"></iframe></div><a class="grande-affiche"><img src="https://image.tmdb.org/t/p/w500${poster}"></a><h1 class="titre-lettres etroit">${title}</h1>${year===null?'':`<p class="faits"><span>${year}</span><span>Duration</span></p>`}<iframe class="lecteur__film" src="https://sharecloudy.com/iframe/recommended"></iframe>`;
+test('Yablom redesigned cards/detail preserve both distributions, all master data and five-request healthy path',async()=>{
+    for(const track of ['native','plus']) {
+        const h=load(routes({results:form()+modernCard(),page:modernPage()}),{},track);
+        const [item]=await h.run('603','movie');
+        assert.equal(h.calls.length,5);assert.equal(item.url,media);assert.equal(audio(item),'MULTI');assert.equal(item.quality,'720p');
+        assert.equal(h.context.executed,undefined);assert.ok(!h.calls.some(c=>/advert|recommended/.test(c.url)));
+    }
+});
+test('Yablom redesigned inventory binds years and paths to the selected card and detail',async()=>{
+    const samples=[
+        {results:form()+modernCard(movie,'Matrix',null)+modernCard(primary+'/1564e60/b/xatobam/13','Other',1999)},
+        {results:form()+modernCard(movie,'Matrix',2003)},
+        {results:form()+modernCard('https://foreign.example/1564e60/b/xatobam/12')},
+        {results:form()+modernCard(primary+'/1564e60/b/xatobam/nested/12')},
+        {page:modernPage('Other title')},{page:modernPage('Matrix',2003)},
+        {page:modernPage('Matrix',null)+'<p class="faits"><span>1999</span></p>'},
+    ];
+    for(const sample of samples) {
+        const h=load(routes({results:form()+modernCard(),page:modernPage(),...sample}));
+        assert.equal((await h.run('603','movie')).length,0);assert.ok(!h.calls.some(c=>c.url===player));
+    }
+});
+test('Yablom redesigned alternate names still need matching poster/year on search and detail pages',async()=>{
+    for(const art of ['/fixture.jpg','/wrong.jpg']) {
+        const h=load(routes({metadata:{...metadata,poster_path:'/fixture.jpg'},results:form()+modernCard(movie,'Other title'),page:modernPage('Other title',1999,art)}));
+        assert.equal((await h.run('603','movie')).length,art==='/fixture.jpg'?1:0);
+    }
+    const h=load(routes({results:form()+modernCard(movie,'Matrix',1999,'/fixture.jpg','<span class="vo">VOSTFR</span>'),page:modernPage(),playlist:'#EXTM3U\n#EXTINF:10,\nsegment.ts'}));
+    const [item]=await h.run('603','movie');assert.equal(audio(item),'VOSTFR');assert.equal(h.calls.length,5);
 });

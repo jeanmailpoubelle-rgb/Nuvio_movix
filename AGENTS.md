@@ -91,7 +91,7 @@ stop at a proposed plan. Read that guide before domain/resolver work.
 ## Phone-preview milestone
 
 Main now contains both native and + distributions. Read docs/architecture.md and
-config/distributions.json. Stable root URLs remain native (Sources FR1.8.34 /
+config/distributions.json. Stable root URLs remain native (Sources FR1.8.35 /
 Anime-Sama1.2.23), with INPUT_METADATA_ENABLED=false enforced by the common build.
 The + manifests live in plugins/sources-fr-plus/ and plugins/anime-sama-plus/.
 Keep both tracks. Never overwrite native root URLs with + artifacts. Existing
@@ -599,3 +599,12 @@ metadata, token/SSH/access and other addons intact. EN aniPmBaseUrl is lookup-lo
 never mutate global config or rewrite Settlar/media origins. Native FR source gears
 must not expose private metadata controls. Test source-domains, literal wrappers,
 core/reset and10-test Android TV instrumentation before publishing the APK.
+
+Yablom FR1.8.35/+beta35 accepts redesigned c__titre cards only with adjacent note
+years and same folder/brand/movie URLs. Poster/badge evidence must belong to that
+URL. Modern titre-lettres h1 needs adjacent faits year; only lecteur__film iframes
+before that identity heading are primary players. Keep legacy markup support,
+poster/year alternate-title corroboration and five healthy requests. Never borrow
+another card/detail year or recommended/ad player. The independently announced
+backup is Zagziv /65b2ee4/home/zagziv. Exercise yablom-modern on literal native/+
+TV/Mobile and all normal/backup/directory live routes after parser changes.

@@ -1,5 +1,16 @@
 # Changes
 
+## 10 December 2026 — Yablom page redesign and backup migration
+
+- Sources FR1.8.35 / FR+ beta35 recognize the redesigned Yablom result cards,
+  movie identity and primary player markup while retaining the legacy parser.
+  Title/year, same-origin paths and alternate-title poster checks stay strict.
+- The verified backup now uses Zagziv and its published POST form, replacing
+  Purdav. Healthy searches retain five requests; signed masters and audio remain
+  intact. Recommendation/ad iframes are excluded.
+- Review deployed Movix heatmap/bitmap-subtitle changes separately from source
+  support. Ani.pm Standard works in this check; Beta reports upstream off.
+
 ## 4 December 2026 — Yablom backup migration and maintenance diagnostics
 
 - Sources FR1.8.34 / FR+ beta34 replace the retired Yadlov backup shortcut with
