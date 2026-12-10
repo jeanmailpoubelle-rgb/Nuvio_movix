@@ -3,10 +3,10 @@
  */
 (function () {
 'use strict';
-var PROVIDER_NAME = "Yablom / Films", PROVIDER_ID = "french-yablom", VERSION = "1.8.34";
+var PROVIDER_NAME = "Yablom / Films", PROVIDER_ID = "french-yablom", VERSION = "1.8.35";
 var INPUT_METADATA_ENABLED = false;
 var PREVIEW_INPUT_REQUIRED = false;
-var ENDPOINTS = {"catalogue":{"vidzy":"https://vidzy.org","lulu":["https://livavid.sbs","https://lulustream.com","https://luluvdo.com","https://luluvdoo.com","https://luluvid.com"],"mirrors":["https://nakios.live","https://purestream.cc","https://movix.free"],"directories":[{"url":"https://nakios.org/","brand":"nakios","parser":"labelled-table"}]},"purstream":{"wrapperApi":"https://api.movix.dog","wrapperSite":"https://movix.dog","directApi":"https://api.purstream.id/api/v1","playbackSite":"https://purstream.club","status":"https://purstream.wiki/api/status"},"frembed":{"base":"https://frembed.rest"},"hosts":{"vidzy":["vidzy.org","vidzy.cc","vidzy.live","vidzy.lol"],"voe":["voe.*","tubeless.*","simpulum.*","urochs.*","nathanfromsubject.*","yip.su","metagnath.*","donaldlineelse.*","charlestoughrace.*","jeremyparticipantanything.*","magasavor.net","susanexpectcare.com","derricknationtop.com","caseyseemavoid.com"],"dood":["dood.*","d000d.*","d0000d.*","ds2play.*","ds2video.*","dsvplay.*","vide0.net","myvidplay.*","playmogo.*","dooodster.com","doodstream.com"],"uqload":["uqload.*"],"vidmoly":["vidmoly.*"],"streamwish":["streamwish.*","wish.*","strwish.*","swdyu.*","swhoi.*","streamhls.*","hgcloud.*","kswplayer.*","uqloads.*","embedwish.*","wishfast.*","sfastwish.*","playerwish.*","hlswish.*"],"mixdrop":["mixdrop.*","mxdrop.*","mdy48tn97.*"],"vidara":["vidara.to","vidara.so"],"seek":["embed4me.com","embedseek.com","embedseek.online","embedseek.xyz","seekplayer.me"],"dropload":["dropload.*","dr0pstream.*"],"sharecloudy":["sharecloudy.com"],"ansembed":["ansembed.*"],"smoothpre":["smoothpre.*"],"sendvid":["sendvid.com"]},"streams":{"minimumResolution":720},"limits":{"requests":24,"elapsedMs":45000,"hostConcurrency":3},"movix":{"directory":"https://movix.online/","mirrors":[{"api":"https://api.movix.cash","site":"https://movix.cash"}],"catalogues":["wiflix","fstream","coflix"],"sites":["https://movix.miami"],"extra":["custom","omega"]},"selection":{"targetSources":3,"hostPriority":["seek","sharecloudy","vidzy","vidara","uqload","voe","lulu","mixdrop","vidmoly","streamwish","dood","dropload"]},"yablom":{"defaultLanguage":"VF","mirrors":[{"site":"https://xatobam.com","search":"https://xatobam.com/1564e60/home/xatobam"},{"site":"https://purdav.com","search":"https://purdav.com/1ac2060/home/purdav"}],"directories":[{"url":"https://yablom.com/","parser":"brand-address"},{"url":"https://fmhy.net/non-english","parser":"fmhy"}]},"episodeMapping":{"tmdbApi":"https://api.themoviedb.org/3","inputCatalog":"auto","catalog":"https://catalog.nuvio.tv","cinemeta":"https://v3-cinemeta.strem.io","targets":{"custom":"nuvio-catalog","primary":"nuvio-catalog","direct":"nuvio-catalog","backup":"cinemeta","vidzy":"cinemeta","catalogue":"native","frembed":"nuvio-catalog","premium":"native","wiflix":"native","fstream":"native","coflix":"native","omega":"native","swiftflow":"nuvio-catalog","vodix":"native"}},"seek":{"redirectHosts":["turboembed.com"]},"vodix":{"origins":["https://vodix.top"],"maxBits":16,"maxAttempts":524288,"proofMs":8000}};
+var ENDPOINTS = {"catalogue":{"vidzy":"https://vidzy.org","lulu":["https://livavid.sbs","https://lulustream.com","https://luluvdo.com","https://luluvdoo.com","https://luluvid.com"],"mirrors":["https://nakios.live","https://purestream.cc","https://movix.free"],"directories":[{"url":"https://nakios.org/","brand":"nakios","parser":"labelled-table"}]},"purstream":{"wrapperApi":"https://api.movix.dog","wrapperSite":"https://movix.dog","directApi":"https://api.purstream.id/api/v1","playbackSite":"https://purstream.club","status":"https://purstream.wiki/api/status"},"frembed":{"base":"https://frembed.rest"},"hosts":{"vidzy":["vidzy.org","vidzy.cc","vidzy.live","vidzy.lol"],"voe":["voe.*","tubeless.*","simpulum.*","urochs.*","nathanfromsubject.*","yip.su","metagnath.*","donaldlineelse.*","charlestoughrace.*","jeremyparticipantanything.*","magasavor.net","susanexpectcare.com","derricknationtop.com","caseyseemavoid.com"],"dood":["dood.*","d000d.*","d0000d.*","ds2play.*","ds2video.*","dsvplay.*","vide0.net","myvidplay.*","playmogo.*","dooodster.com","doodstream.com"],"uqload":["uqload.*"],"vidmoly":["vidmoly.*"],"streamwish":["streamwish.*","wish.*","strwish.*","swdyu.*","swhoi.*","streamhls.*","hgcloud.*","kswplayer.*","uqloads.*","embedwish.*","wishfast.*","sfastwish.*","playerwish.*","hlswish.*"],"mixdrop":["mixdrop.*","mxdrop.*","mdy48tn97.*"],"vidara":["vidara.to","vidara.so"],"seek":["embed4me.com","embedseek.com","embedseek.online","embedseek.xyz","seekplayer.me"],"dropload":["dropload.*","dr0pstream.*"],"sharecloudy":["sharecloudy.com"],"ansembed":["ansembed.*"],"smoothpre":["smoothpre.*"],"sendvid":["sendvid.com"]},"streams":{"minimumResolution":720},"limits":{"requests":24,"elapsedMs":45000,"hostConcurrency":3},"movix":{"directory":"https://movix.online/","mirrors":[{"api":"https://api.movix.cash","site":"https://movix.cash"}],"catalogues":["wiflix","fstream","coflix"],"sites":["https://movix.miami"],"extra":["custom","omega"]},"selection":{"targetSources":3,"hostPriority":["seek","sharecloudy","vidzy","vidara","uqload","voe","lulu","mixdrop","vidmoly","streamwish","dood","dropload"]},"yablom":{"defaultLanguage":"VF","mirrors":[{"site":"https://xatobam.com","search":"https://xatobam.com/1564e60/home/xatobam"},{"site":"https://zagziv.com","search":"https://zagziv.com/65b2ee4/home/zagziv"}],"directories":[{"url":"https://yablom.com/","parser":"brand-address"},{"url":"https://fmhy.net/non-english","parser":"fmhy"}]},"episodeMapping":{"tmdbApi":"https://api.themoviedb.org/3","inputCatalog":"auto","catalog":"https://catalog.nuvio.tv","cinemeta":"https://v3-cinemeta.strem.io","targets":{"custom":"nuvio-catalog","primary":"nuvio-catalog","direct":"nuvio-catalog","backup":"cinemeta","vidzy":"cinemeta","catalogue":"native","frembed":"nuvio-catalog","premium":"native","wiflix":"native","fstream":"native","coflix":"native","omega":"native","swiftflow":"nuvio-catalog","vodix":"native"}},"seek":{"redirectHosts":["turboembed.com"]},"vodix":{"origins":["https://vodix.top"],"maxBits":16,"maxAttempts":524288,"proofMs":8000}};
 var SourceDomains=(function(){var modules={"src/source-domains.js":function(require,module,exports){
 // User-selected public source addresses only. Never read/write metadata credentials.
 const schema=require("config/source-domains.json");
@@ -2074,40 +2074,57 @@ function yablomFetch(url, referer, stage, ctx, transport) {
     });
 }
 function yablomCards(html, endpoint) {
-    var cards = [], seen = {}, pattern = /<a\b([^>]*)>([\s\S]*?)<\/a>/gi, match;
+    var cards = [], seen = {}, posters = {}, pattern = /<a\b([^>]*)>([\s\S]*?)<\/a>/gi, match;
     while ((match = pattern.exec(html))) {
-        var attrs = yablomAttrs(match[1]);
-        if (!/\bfilm-card\b/.test(attrs['class'] || '')) continue;
+        var attrs = yablomAttrs(match[1]), classes = attrs['class'] || '';
+        if (!/\b(?:film-card|c__titre|aff)\b/.test(classes)) continue;
         var url = asUrl(attrs.href, endpoint.url), path = url && url.slice(endpoint.root.length), prefix = '/' + endpoint.folder + '/b/' + endpoint.brand + '/';
         if (!url || origin(url) !== endpoint.root || seen[url] || !path || path.indexOf(prefix) !== 0 || !/^\d+\/?$/.test(path.slice(prefix.length))) continue;
         var image = match[2].match(/<img\b[^>]*>/i), img = image ? yablomAttrs(image[0]) : {};
-        var title = match[2].match(/\bclass=["'][^"']*\bfilm-card-title\b[^"']*["'][^>]*>([\s\S]*?)<\/[^>]+>/i);
-        var date = match[2].match(/\bclass=["'][^"']*\btrend-card-date\b[^"']*["'][^>]*>([\s\S]*?)<\/[^>]+>/i);
-        var name = title ? yablomText(title[1]) : img.alt || '';
+        if (/\baff\b/.test(classes)) {
+            posters[url] = { image: img, end: pattern.lastIndex };
+            continue;
+        }
+        var modern = /\bc__titre\b/.test(classes), title = match[2].match(/\bclass=["'][^"']*\bfilm-card-title\b[^"']*["'][^>]*>([\s\S]*?)<\/[^>]+>/i);
+        var date = modern ? html.slice(pattern.lastIndex, pattern.lastIndex + 512).match(/^\s*<span\b[^>]*\bclass=["'][^"']*\bnote\b[^"']*["'][^>]*>\s*<span\b[^>]*>\s*((?:18|19|20)\d{2})\s*<\/span>/i) : match[2].match(/\bclass=["'][^"']*\btrend-card-date\b[^"']*["'][^>]*>([\s\S]*?)<\/[^>]+>/i);
+        if (modern && !date) continue; // Never borrow a year from the next card.
+        var art = modern && posters[url], badges = art && match.index - art.end <= 4096 ? html.slice(art.end, match.index) : '';
+        if (art) img = art.image;
+        var name = modern ? yablomText(match[2]) : title ? yablomText(title[1]) : img.alt || '';
         if (!name) continue;
         seen[url] = true;
         cards.push({ url: url, type: 'movie', title: name, year: yearOf(date ? yablomText(date[1]) : yablomText(match[2])), poster: img.src || img['data-src'] || '',
-            lang: /\bfilm-card-vostfr\b/.test(match[2]) ? 'VOSTFR' : '', referer: endpoint.url, root: endpoint.root });
+            lang: /\bfilm-card-vostfr\b/.test(match[2]) || /<span\b[^>]*\bclass=["'][^"']*\bvo\b[^"']*["'][^>]*>\s*VOSTFR\s*<\/span>/i.test(badges) ? 'VOSTFR' : '', referer: endpoint.url, root: endpoint.root });
     }
     return cards;
 }
 function yablomMovie(page, match, meta, ctx) {
-    var heading = page.body.match(/\bclass=["'][^"']*\bfilm-detail-title\b[^"']*["'][^>]*>([\s\S]*?)<\/[^>]+>/i);
+    var heading = page.body.match(/\bclass=["'][^"']*\bfilm-detail-title\b[^"']*["'][^>]*>([\s\S]*?)<\/[^>]+>/i), modern = false;
+    if (!heading) {
+        heading = page.body.match(/<h1\b[^>]*\bclass=["'][^"']*\btitre-lettres\b[^"']*["'][^>]*>([\s\S]*?)<\/h1>/i);
+        modern = !!heading;
+    }
     if (!heading || origin(page.url) !== match.root) throw yablomAddressError('movie page schema changed', page);
-    var title = yablomText(heading[1]), year = title.match(/\(((?:18|19|20)\d{2})\)\s*$/);
-    var posterBlock = page.body.match(/<a\b[^>]*\bclass=["'][^"']*\bfilm-detail-poster\b[^"']*["'][^>]*>([\s\S]*?)<\/a>/i);
+    var title = yablomText(heading[1]), year = title.match(/\(((?:18|19|20)\d{2})\)\s*$/), before = page.body.slice(0, heading.index);
+    if (modern) {
+        year = page.body.slice(heading.index + heading[0].length, heading.index + heading[0].length + 512).match(/^\s*<p\b[^>]*\bclass=["'][^"']*\bfaits\b[^"']*["'][^>]*>\s*<span\b[^>]*>\s*((?:18|19|20)\d{2})\s*<\/span>/i);
+        if (!year) throw yablomAddressError('movie year missing', page);
+    }
+    var posterBlock = (modern ? before : page.body).match(/<a\b[^>]*\bclass=["'][^"']*\b(?:film-detail-poster|grande-affiche)\b[^"']*["'][^>]*>([\s\S]*?)<\/a>/i);
     var posterTag = posterBlock && posterBlock[1].match(/<img\b[^>]*>/i), poster = posterTag ? yablomAttrs(posterTag[0]) : {};
-    var candidate = { title: year ? title.slice(0, year.index).trim() : title, year: year ? Number(year[1]) : null, type: 'movie', poster: poster.src || poster['data-src'] || '' };
+    var candidate = { title: !modern && year ? title.slice(0, year.index).trim() : title, year: year ? Number(year[1]) : null, type: 'movie', poster: poster.src || poster['data-src'] || '' };
     if (!chooseMatch([candidate], meta, 'movie')) throw new Error('Yablom: movie page does not match the requested title/year');
-    var marker = page.body.search(/\bid=["']film-player["']/i);
-    if (marker < 0) { event('yablom-inventory', { advertised: 0, supported: 0 }); return Promise.resolve([]); }
-    var block = page.body.slice(marker, marker + 32000).split(/<div\b[^>]*\bclass=["'][^"']*\bfilm-detail-header\b/i)[0];
-    var tags = block.match(/<iframe\b[^>]*>/gi) || [], links = [];
+    var marker = modern ? -1 : page.body.search(/\bid=["']film-player["']/i);
+    var block = modern ? before.slice(-32000) : marker < 0 ? '' : page.body.slice(marker, marker + 32000).split(/<div\b[^>]*\bclass=["'][^"']*\bfilm-detail-header\b/i)[0];
+    var tags = block.match(/<iframe\b[^>]*>/gi) || [], links = [], advertised = 0;
     tags.forEach(function (tag) {
-        var attrs = yablomAttrs(tag), url = asUrl(attrs.src || attrs['data-src'], page.url);
+        var attrs = yablomAttrs(tag);
+        if (modern && !/\blecteur__film\b/.test(attrs['class'] || '')) return;
+        advertised++;
+        var url = asUrl(attrs.src || attrs['data-src'], page.url);
         if (url && /^https:\/\//.test(url) && supportsHost(url)) links.push({ url: url, lang: match.lang });
     });
-    event('yablom-inventory', { advertised: tags.length, supported: links.length });
+    event('yablom-inventory', { advertised: advertised, supported: links.length });
     // Apply the weak site default only after player metadata and HLS inspection.
     // It must not mask an explicit VOSTFR/MULTI release or measured audio.
     return resolveLinks(links, page.url, ctx, 'Yablom').then(function (items) {

@@ -149,13 +149,12 @@ actual host inventories and ordinary grants; an HTTP 200 home page is
 insufficient. No permanent Frembed current-address status API is verified.
 The `frembed-domain` fixture covers this boundary on both literal runtimes.
 
-Yablom's secondary catalogue moved from `yadlov.com` to `purdav.com` on 4 December.
-The retired homepage and the Yablom directory both name the replacement; the new
-root publishes an entry whose actual POST action is `/1ac2060/home/purdav`. Its
-configured shortcut avoids the old404 and discovery round trips. Do not infer future entry tokens or
-movie IDs. The existing normal announcement/directory recovery stays in place;
-`yablom-backup-default` covers the shortcut, while explicit custom overrides remain
-the caller's choice.
+Yablom's secondary catalogue moved again from `purdav.com` to `zagziv.com` on
+10 December. The old origin announces the successor; its published entry exposes
+POST `/65b2ee4/home/zagziv`. Keep the site/search pair together. The new card/detail
+markup is parsed alongside legacy pages; explicit title/year and per-card poster
+binding remain required. This refresh does not add a healthy-path discovery read.
+
 
 VOE's rotating aliases can also be identified from the final player page's host
 branding (`VOE | ...` or `Watch filename - VOE | ...`) and decoded with the same

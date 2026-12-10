@@ -1,6 +1,14 @@
-# Handoff — mis à jour le 6 décembre 2026
+# Handoff — mis à jour le 10 décembre 2026
 
 ## État et décisions
+
+- [Maintenance du 10 décembre](investigations/maintenance-2026-12-10.md) : FR1.8.35 /
+  FR+ beta35 réparent les nouvelles pages Yablom et utilisent le miroir Zagziv.
+  36 contrôles réels natif/+ passent ; cinq requêtes sur le chemin sain.
+  Le moteur signé14 (source `9b853b4`, API2/minApp10) livre la réparation sans
+  nouvel APK. Les mappings EN sont confirmés ; Standard passe14/14 par addon,
+  mais Ani.pm annonce Beta désactivé (`off:true`) sur les deux domaines.
+  Les API403 Movix des runners restent distincts des contrôles locaux réussis.
 
 - [Maintenance du 6 décembre](investigations/maintenance-2026-12-06.md) : domaines,
   mapping quotidien et moteur 13 vérifiés. Les 19 contrôles EN Xperience passent

@@ -57,13 +57,13 @@ releases and unsigned CI artifacts are different; never publish signing keys.
 Phone/TV installation, foreground recovery and playback need device acceptance;
 a passing JVM test is not physical TV evidence. Sources Host0.3.1 now includes FR and EN; keep the historical prototype evidence separate.
 
-## Current maintenance scope — 6 December 2026
+## Current maintenance scope — 10 December 2026
 
-Latest [dated maintenance findings](investigations/maintenance-2026-12-06.md)
+Latest [dated maintenance findings](investigations/maintenance-2026-12-10.md)
 separate live failures, successful retries and the reviewed website baseline.
-The Yablom backup shortcut is refreshed in FR1.8.34 / FR+ beta34; Android runtime
-requirements are unchanged. The 6 December review changes development tooling
-only; no plugin, engine or APK release is needed.
+FR1.8.35 / FR+ beta35 repair Yablom’s redesigned cards/detail/player markup and
+refresh its backup to Zagziv. Legacy markup and five healthy requests remain
+supported; the repair ships through a signed engine without a new APK.
 
 For `EN_ORIGIN_CHANGED`, retain the failed run and compare a fresh independent
 Standard/Beta check before inferring a domain migration. Live QuickJS summaries
@@ -74,8 +74,8 @@ response bodies, or relax the production origin guard to make a probe pass.
 
 | Scope | Installed code / tooling | What must stay separate |
 | --- | --- | --- |
-| Native FR1.8.34 / Anime-Sama1.2.23 | `main`; shared resolvers/source discovery | Native metadata; no private manifest requirement |
-| Sources FR+1.9.0-beta.34 / Anime-Sama+1.3.0-beta.30 | Canonical + manifests; `audit.py`, configured-input workflow | Per-backend reference mapping and per-entry settings |
+| Native FR1.8.35 / Anime-Sama1.2.23 | `main`; shared resolvers/source discovery | Native metadata; no private manifest requirement |
+| Sources FR+1.9.0-beta.35 / Anime-Sama+1.3.0-beta.30 | Canonical + manifests; `audit.py`, configured-input workflow | Per-backend reference mapping and per-entry settings |
 | Sources EN+0.1.0-beta.23 | Own manifest, `sources-en-maintenance.json`, `verify_sources_en.py` | AniBridge mapping, ani.zip veto, independent Standard/Beta playback |
 | Settings diagnostics | Episode diagnostic and EN diagnostic manifests/entries | Informational rows, never successful media |
 
@@ -1136,3 +1136,12 @@ protocol work; do not misclassify them as existing hosts to hide audit attention
 The [29 November maintenance report](investigations/maintenance-2026-11-29.md)
 records the completed584-probe scope, strict attention/coverage outcomes, resolved
 findings and separate EN/private/native controls.
+
+## Yablom redesigned pages — 10 December2026
+
+Use ordinary lookup plus each mirror/directory helper on both runtimes. Modern
+cards require per-card year and same published path; alternate names retain
+poster/year proof. The movie’s heading and adjacent year must agree before
+primary player extraction. Never take a year from a neighbouring result or an
+ad/recommended iframe. Run `yablom-modern` through native/+ TV/Mobile alongside
+legacy fixtures. See the [dated repair and evidence](investigations/maintenance-2026-12-10.md).

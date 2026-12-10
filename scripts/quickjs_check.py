@@ -317,9 +317,9 @@ def fixture_response(provider, url, scenario):
         raise AssertionError('Unexpected Anime-Sama fixture request')
     if provider == 'yablom':
         backup_domain = scenario == 'yablom-backup-domain'
-        brand = 'purdav' if backup_domain else 'xatobam'
+        brand = 'zagziv' if backup_domain else 'xatobam'
         root = 'https://' + brand + '.com'
-        folder = '1ac2060' if backup_domain else 'newentry' if scenario == 'yablom-recovery' else '1564e60'
+        folder = '65b2ee4' if backup_domain else 'newentry' if scenario == 'yablom-recovery' else '1564e60'
         search = root + '/' + folder + '/home/' + brand
         if 'api.themoviedb.org' in url: return {'title':'Matrix','original_title':'Matrix','release_date':'1999-03-31'}
         if backup_domain:
@@ -327,12 +327,16 @@ def fixture_response(provider, url, scenario):
             if url == 'https://xatobam.com/': return {'__fixture_response':{'status':503,'body':'Site unavailable'}}
             if url == 'https://pirvab.com/f91ba98/home/pirvab': return {'__fixture_response':{'status':404,'body':'Entry removed'}}
             if url == 'https://pirvab.com/': return '<h1>NOTRE NOUVELLE ADRESSE</h1><p>purdav.com</p>'
-            if url == root + '/': return '<a href="1ac2060">Enter</a>'
-            if url == root + '/1ac2060': return {'__fixture_response':{'url':search,'body':'<form method="post" action="'+search+'"><input name="searchword" value=""></form>'}}
+            if url == root + '/': return '<a href="65b2ee4">Enter</a>'
+            if url == root + '/65b2ee4': return {'__fixture_response':{'url':search,'body':'<form method="post" action="'+search+'"><input name="searchword" value=""></form>'}}
         if scenario == 'yablom-recovery':
             if url == root + '/1564e60/home/xatobam': return {'__fixture_response':{'status':410,'body':'Entry moved'}}
             if url == root + '/': return '<a href="/newentry">Enter</a>'
             if url == root + '/newentry': return {'__fixture_response':{'url':search,'body':'<form method="post" action="'+search+'"><input name="searchword" value=""></form>'}}
+        if url == search and scenario == 'yablom-modern':
+            return '<form method="post" action="'+search+'"><input name="searchword" value="Matrix"></form><div class="c c1"><a class="aff" href="/'+folder+'/b/'+brand+'/12"><img src="https://image.tmdb.org/t/p/w342/fixture.jpg"></a><a class="c__titre" href="/'+folder+'/b/'+brand+'/12">Matrix</a><span class="note"><span>1999</span></span></div>'
+        if url == root + '/'+folder+'/b/'+brand+'/12' and scenario == 'yablom-modern':
+            return '<iframe class="lecteur__film" src="https://sharecloudy.com/iframe/fixture"></iframe><h1 class="titre-lettres etroit">Matrix</h1><p class="faits"><span>1999</span><span>Duration</span></p><iframe class="lecteur__film" src="https://sharecloudy.com/iframe/other"></iframe>'
         if url == search:
             return '<form method="post" action="'+search+'"><input name="searchword" value="Matrix"></form><a class="film-card" href="/'+folder+'/b/'+brand+'/12"><div class="film-card-title">Matrix</div><span class="trend-card-date">1999</span></a>'
         if url == root + '/'+folder+'/b/'+brand+'/12':
@@ -845,8 +849,8 @@ def check(provider, args, live=False, scenario='direct', metadata_key='', provid
         assert len(calls) == (7 if scenario == 'yablom-backup-domain' else 8 if scenario == 'yablom-recovery' else 5 if args[1] == 'movie' else 0)
         assert context.eval('typeof globalThis.playerExecuted') == 'undefined'
         if scenario == 'yablom-backup-domain':
-            assert calls[3] == 'https://purdav.com/1ac2060/home/purdav'
-            assert not any('pirvab.com' in url or url == 'https://purdav.com/' for url in calls)
+            assert calls[3] == 'https://zagziv.com/65b2ee4/home/zagziv'
+            assert not any('pirvab.com' in url or 'purdav.com' in url or url == 'https://zagziv.com/' for url in calls)
             assert len(result) == 1 and result[0]['quality'] == '720p' and result[0].get('audioLanguage', result[0].get('language', '')) == 'MULTI'
             assert result[0]['url'] == 'https://share123.sharecloudy.com/master.m3u8?token=fixture'
             assert result[0]['subtitles'][0]['name'] == 'Français'
@@ -1099,6 +1103,8 @@ def main():
                 result, _ = check(provider, cases[0], scenario='recovery-denied', runtime=runtime, allow_empty=True)
                 assert not result
             if not options.live and provider.stem == 'yablom':
+                result, _ = check(provider,cases[0],scenario='yablom-modern',runtime=runtime)
+                assert result[0]['quality']=='720p' and result[0]['url']=='https://share123.sharecloudy.com/master.m3u8?token=fixture'
                 result, _ = check(provider,cases[0],runtime=runtime)
                 assert result[0]['quality']=='720p' and result[0].get('audioLanguage', result[0].get('language', ''))=='MULTI'
                 assert result[0]['subtitles'][0]['name']=='Français'

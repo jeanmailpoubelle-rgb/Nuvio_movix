@@ -128,3 +128,11 @@ Host0.3.2/code11 adds the source-domain editor and reset UI; those Android contr
 require the new APK. Both use the [same schema and reset contract](source-domains.md).
 The signing certificate remains the original certificate; no keys/manifests are in
 engine metadata or APKs.
+
+## 10 December2026 — engine14
+
+Authenticated engine14 packages FR+beta35's Yablom markup repair and Zagziv
+backup shortcut from tested source `9b853b4`. API2/minApp10 and the pinned
+release key remain unchanged. Signature and all9 immutable remote files verify;
+Host0.3.2 can receive the fix through its engine update check without another
+APK. Native phone plugins use FR1.8.35; mapped phone entries use FR+beta35.
