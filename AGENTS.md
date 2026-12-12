@@ -92,7 +92,7 @@ stop at a proposed plan. Read that guide before domain/resolver work.
 
 Main now contains both native and + distributions. Read docs/architecture.md and
 config/distributions.json. Stable root URLs remain native (Sources FR1.8.35 /
-Anime-Sama1.2.23), with INPUT_METADATA_ENABLED=false enforced by the common build.
+Anime-Sama1.2.24), with INPUT_METADATA_ENABLED=false enforced by the common build.
 The + manifests live in plugins/sources-fr-plus/ and plugins/anime-sama-plus/.
 Keep both tracks. Never overwrite native root URLs with + artifacts. Existing
 aiometadata-input URLs are generated compatibility artifacts, not editable source.

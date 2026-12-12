@@ -5,7 +5,7 @@ const fs=require('node:fs');
 const vm=require('node:vm');
 const bundle=fs.readFileSync(__dirname+'/../plugins/anime-sama-plus/providers/anime-sama.js','utf8');
 function load(options={}){
-  const calls=[],logs=[],base='https://anime.example';
+  const calls=[],logs=[],base=options.base||'https://anime.example';
   let lookup=0;
   const sourceMap=JSON.stringify({'tv:95479':{seasons:{1:{path:'/catalogue/example/saison1/',languages:['vostfr','vf']}}}});
   const context=vm.createContext({module:{exports:{}},SCRAPER_SETTINGS:{episodeMetadataSource:"native",animeSamaBaseUrl:base,sourceMap,...options.settings},
@@ -392,4 +392,16 @@ test('inline mirror handoffs never cross host families or promote an unknown hin
   const h=load({inlineLinks:true,nativeAsync:true,discovery:true,hosts:[hint],resolvedHost:resolved,settings:{sourceMap:''}});
   assert.equal((await h.run()).length,0);assert.ok(!h.calls.some(c=>c.url.startsWith('https://'+resolved+'/')));
  }
+});
+
+
+test('Anime-Sama TV-domain and alternate overrides bind edition/API requests and Referer',async()=>{
+  for(const base of ['https://anime-sama.tv','https://alternate.anime.example']) {
+    const h=load({base,inlineLinks:true,removedScript:true,hosts:['uqload.to'],scraperId:'repo:anime-sama-uqload',settings:{sourceDomainsDefault:false}});
+    const rows=await h.run();assert.ok(rows.length);
+    const calls=h.calls.filter(c=>c.url.includes('/catalogue/')||c.url.includes('/api/lien.php?'));
+    assert.ok(calls.some(c=>c.url.includes('/api/lien.php?')));
+    for(const c of calls){assert.equal(new URL(c.url).origin,base);if(c.url.includes('/api/lien.php?'))assert.ok(c.request.headers.Referer.startsWith(base+'/catalogue/'));}
+    assert.ok(!h.calls.some(c=>c.url.startsWith('https://anime-sama.to/')));
+  }
 });
