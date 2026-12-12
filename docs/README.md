@@ -83,3 +83,6 @@ coverage in the same change; follow the [addition checklist](maintenance.md#addi
 
 - [10 December maintenance](investigations/maintenance-2026-12-10.md): Yablom
   redesign/backup repair, Ani.pm Beta shutdown and runner-specific API403 limits.
+
+- [12 December Anime-Sama domain refresh](investigations/anime-sama-tv-2026-12-12.md):
+  `.tv` default, override routing, engine15 and Cloudflare-blocked live checks.
