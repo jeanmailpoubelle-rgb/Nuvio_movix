@@ -136,3 +136,10 @@ backup shortcut from tested source `9b853b4`. API2/minApp10 and the pinned
 release key remain unchanged. Signature and all9 immutable remote files verify;
 Host0.3.2 can receive the fix through its engine update check without another
 APK. Native phone plugins use FR1.8.35; mapped phone entries use FR+beta35.
+
+## 12 December2026 — engine15
+
+Authenticated engine15 changes Anime-Sama+'s maintained source origin to `.tv`,
+from tested source `c9afe52`. API2/minApp10 and the pinned key remain unchanged;
+all9 immutable file hashes verify. No new APK. This update cannot solve an
+upstream Cloudflare challenge; see the [scoped findings](investigations/anime-sama-tv-2026-12-12.md).

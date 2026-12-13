@@ -451,3 +451,16 @@ Maintenance case `apothecary-voe-inline-source-9` uses a validated direct source
 S3E9, zero-based index8; it deliberately bypasses input metadata. In this investigation Earnvids reached its media stage
 but its CDN playlists returned503/502; no resolution minimum or metadata order
 change was used to suppress or repair that availability failure.
+
+## 12 December2026 — maintained origin `.tv`
+
+Anime-Sama1.2.24 / +beta31 use `https://anime-sama.tv`. The optional
+`animeSamaBaseUrl` override still binds catalogue, selected-episode `/api/lien.php`
+and Referer to one origin. Each of the six entries has independent settings.
+The default-domain switch must be off to use an override; leaving the field empty
+or enabling defaults follows the maintained origin without erasing metadata.
+
+The local migration check receives Cloudflare403 challenges on both old/new
+origins, including Apothecary S3 pages. Do not equate this response with bad
+metadata or claim playback is restored by the address change. No browser/challenge
+execution or private-cookie workaround is added to the providers.

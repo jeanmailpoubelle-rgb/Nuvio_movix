@@ -13,13 +13,13 @@ function load(file=diagnostic,conf={},change={}) {
   else if(url.startsWith('https://catalog.nuvio.tv/'))body={meta:reference(f)};
   else if(url.startsWith('https://v3-cinemeta.strem.io/'))body={meta:cinemeta(f)};
   else if(url.includes('/api/purstream/')) {if(change.empty)body={sources:[]};else body={sources:[{url:change.hls?'https://cdn.example/master.m3u8':'https://cdn.example/correct.mp4',quality:'720p',lang:'vf'}]};}
-  else if(f.name==='aot'&&url.includes('anime-sama.to/catalogue/attack-on-titan/')){
+  else if(f.name==='aot'&&url.includes('anime-sama.tv/catalogue/attack-on-titan/')){
    const group=Number((/saison(\d+)/.exec(url)||[])[1] || 1);
    if(url.includes('episodes.js'))body='var eps1='+JSON.stringify(Array.from({length:f.sourceGroups[group-1]},(_,i)=>'https://ansembed.net/embed-'+group+'-'+(i+1)+'.html'))+';';
    else if(url.endsWith('/vf/')||url.endsWith('/vostfr/'))body='<script src="episodes.js"></script><script>resetListe();finirListe(1);</script>';
    else body='<h1>Attack on Titan</h1><script>'+[1,2,3,4].flatMap(n=>['vf','vostfr'].map(l=>'panneauAnime("Saison '+n+'","saison'+n+'/'+l+'/");')).join('')+'</script>';
   }
-  else if(url.includes('anime-sama.to/catalogue/hunter-x-hunter/')){
+  else if(url.includes('anime-sama.tv/catalogue/hunter-x-hunter/')){
    if(url.includes('episodes.js'))body='var eps1='+JSON.stringify(Array.from({length:148},(_,i)=>'https://ansembed.net/embed-episode-'+(i+1)+'.html'))+';';
    else if(url.endsWith('/vf/')||url.endsWith('/vostfr/'))body='<script src="episodes.js"></script><script>resetListe();finirListe(1);</script>';
    else body='<h1>Hunter x Hunter</h1><script>panneauAnime("Version 2011","saison1/vf/");panneauAnime("Version 2011","saison1/vostfr/");</script>';
@@ -103,7 +103,7 @@ test('anime preview and phone report detect an AIO response using the wrong meta
  assert.match(JSON.stringify(report),/INPUT_METADATA_PROVIDER_MISMATCH/);
  const anime=load('plugins/anime-sama-plus/providers/anime-sama.js',settings,{tmdbProvider:true});
  assert.equal((await anime.api.getStreams('46298','tv',2,72)).length,0);
- assert.ok(!anime.calls.some(v=>v.url.includes('/find/')||v.url.includes('anime-sama.to/')));
+ assert.ok(!anime.calls.some(v=>v.url.includes('/find/')||v.url.includes('anime-sama.tv/')));
  assert.match(anime.logs.join(' '),/INPUT_METADATA_PROVIDER_MISMATCH/);
 });
 

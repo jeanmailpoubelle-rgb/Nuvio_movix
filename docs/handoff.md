@@ -1,6 +1,13 @@
-# Handoff — mis à jour le 10 décembre 2026
+# Handoff — mis à jour le 12 décembre 2026
 
 ## État et décisions
+
+- [Correctif Anime-Sama du 12 décembre](investigations/anime-sama-tv-2026-12-12.md) :
+  natif1.2.24 / +beta31 utilisent `.tv`. Les overrides restent respectés ; le cas
+  Apothicaire S3E1 concorde avec la référence S1E49 dans les deux addons metadata.
+  Les contrôles source reçoivent un challenge Cloudflare403 ; aucun succès de
+  lecture physique n'est revendiqué. Moteur signé15 (`c9afe52`, API2/minApp10),
+  sans nouvel APK. 536 tests Node /124 Python et les deux runtimes passent.
 
 - [Maintenance du 10 décembre](investigations/maintenance-2026-12-10.md) : FR1.8.35 /
   FR+ beta35 réparent les nouvelles pages Yablom et utilisent le miroir Zagziv.

@@ -29,7 +29,7 @@ class SourceDomainsRuntimeTests(unittest.TestCase):
         identifier='as:ep:'+base64.urlsafe_b64encode(json.dumps(payload).encode()).decode().rstrip('=')
         for runtime in ['mobile','tv']:
             for reset in [False,True]:
-                base='https://anime-sama.to' if reset else 'https://replacement.example';calls=[]
+                base='https://anime-sama.tv' if reset else 'https://replacement.example';calls=[]
                 def fetch(req,*args,**kwargs):
                     url=req.full_url;calls.append(url)
                     if url.startswith(base+'/catalogue/'):

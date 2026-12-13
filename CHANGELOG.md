@@ -1,5 +1,16 @@
 # Changes
 
+## 12 December2026 — Anime-Sama domain refresh
+
+- Anime-Sama1.2.24 / Anime-Sama+beta31 use `https://anime-sama.tv` as the
+  maintained website/API origin. All six entries keep their IDs and settings.
+- Explicit domain overrides remain supported; the default-domain switch ignores
+  them only while enabled. Catalogue/API requests and Referer stay on the selected
+  origin. No new requests, mapping changes, host aliases or challenge solver.
+- Local live checks currently receive Cloudflare403 challenges on both `.to` and
+  `.tv`, including Apothecary season3 pages; a domain refresh alone cannot prove
+  restored access. Wrapper/fixture success is reported separately from this block.
+
 ## 10 December 2026 — Yablom page redesign and backup migration
 
 - Sources FR1.8.35 / FR+ beta35 recognize the redesigned Yablom result cards,

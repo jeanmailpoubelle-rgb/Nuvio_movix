@@ -125,7 +125,7 @@ def fixture_response(provider, url, scenario):
         if '/api/purstream/' in url:
             assert '/tv/1429/' in url and 'season=4&episode=1' in url
             return {'sources':[{'url':'https://cdn.example/aot-4-1.mp4','quality':'1080p','lang':'vf'}]}
-        if 'anime-sama.to/catalogue/attack-on-titan/' in url:
+        if 'anime-sama.tv/catalogue/attack-on-titan/' in url:
             if 'episodes.js' in url:return 'var eps1='+json.dumps(['https://ansembed.net/embed-aot-4-'+str(e)+'.html' for e in range(1,31)])+';'
             if url.endswith(('/vf/','/vostfr/')):return '<script src="episodes.js"></script><script>resetListe();finirListe(1);</script>'
             return '<h1>Attack on Titan</h1><script>'+''.join('panneauAnime("Season '+str(s)+'","saison'+str(s)+'/'+l+'/");' for s in range(1,5) for l in ['vf','vostfr'])+'</script>'
@@ -174,7 +174,7 @@ def fixture_response(provider, url, scenario):
         if 'api.themoviedb.org/3/' in url: return {'name':fixture['name'], 'external_ids':{'imdb_id':fixture['imdbId']}}
         if '/api/imdb/' in url: return {'series':[]}
         if url == direct_media: return {'__fixture_response':{'body':'', 'headers':{'content-type':'video/mp4'}}}
-        if 'anime-sama.to/catalogue/hunter-x-hunter/' in url:
+        if 'anime-sama.tv/catalogue/hunter-x-hunter/' in url:
             if 'episodes.js' in url:
                 return 'var eps1='+json.dumps(['https://ansembed.net/embed-episode-'+str(e)+'.html' for e in range(1,149)])+';'
             if url.endswith(('/vf/','/vostfr/')): return '<script src="episodes.js"></script><script>resetListe();finirListe(1);</script>'
@@ -266,20 +266,20 @@ def fixture_response(provider, url, scenario):
         if alias_case and url == 'https://v3-cinemeta.strem.io/meta/series/tt12343534.json':
             return {'meta':{'id':'tt12343534','name':'Jujutsu Kaisen','genres':['Animation'], 'released':'2020-01-01',
                             'videos':[{'season':1,'episode':99}]}}
-        if alias_case and url == 'https://anime-sama.to/catalogue/jujutsu-kaisen-original-label/':
+        if alias_case and url == 'https://anime-sama.tv/catalogue/jujutsu-kaisen-original-label/':
             return {'__fixture_response':{'status':404,'body':''}}
-        if alias_case and url.startswith('https://anime-sama.to/catalogue/?'):
+        if alias_case and url.startswith('https://anime-sama.tv/catalogue/?'):
             return '<a href="/catalogue/jujutsu-kaisen/"><img class="card-image" src="poster.webp"><h2 class="card-title">Jujutsu Kaisen</h2></a>'
         if layout_case and url == 'https://v3-cinemeta.strem.io/meta/series/tt12343534.json':
             return {'meta':{'id':'tt12343534','name':'Jujutsu Kaisen','genres':['Animation'],'released':'2020-01-01',
                             'videos':[{'season':s+1,'episode':e+1} for s,n in enumerate([24,23,12]) for e in range(n)]}}
-        if url == 'https://anime-sama.to/catalogue/jujutsu-kaisen/':
+        if url == 'https://anime-sama.tv/catalogue/jujutsu-kaisen/':
             if layout_case:
                 return '<h1>Jujutsu Kaisen</h1><script>'+''.join('panneauAnime("Saison '+str(s)+'","saison'+str(s)+'/vostfr/");' for s in [1,2,3])+'panneauAnime("Film","film/vostfr/");</script>'
             return ('<ul class="oe-liens"><li><a href="https://www.themoviedb.org/tv/95479">TMDB</a></li></ul>' if scenario=='anime-identity' else '')+'<h1>Jujutsu Kaisen</h1><script>panneauAnime("Saison 1","saison1/vostfr/");panneauAnime("Saison 1","saison1/vf/");</script>'
-        if url == 'https://anime-sama.to/catalogue/your-name/':
+        if url == 'https://anime-sama.tv/catalogue/your-name/':
             return '<h1>Your Name</h1><script>panneauAnime("Film","film/vostfr/");panneauAnime("Film","film/vf/");</script>'
-        if url.startswith('https://anime-sama.to/catalogue/') and 'episodes.js' in url:
+        if url.startswith('https://anime-sama.tv/catalogue/') and 'episodes.js' in url:
             edition='vostfr' if '/vostfr/' in url else 'vf'
             hosts=['ansembed.net','smoothpre.com','vidmoly.biz','uqload.to','sendvid.com']
             if scenario=='anime-voe':hosts.append('rotation-entry.example')
@@ -287,13 +287,13 @@ def fixture_response(provider, url, scenario):
                 season=int(re.search(r'/saison(\d+)/',url)[1])
                 return '\n'.join('var eps'+str(i+1)+'='+json.dumps(['https://'+host+'/embed-'+edition+'-s'+str(season)+'-e'+str(e+1)+'.html' for e in range([24,23,12][season-1])])+';' for i,host in enumerate(hosts))
             return '\n'.join('var eps'+str(i+1)+'=["https://'+host+'/embed-'+edition+'.html"];' for i,host in enumerate(hosts))
-        if url.startswith('https://anime-sama.to/catalogue/') and url.endswith(('/vostfr/','/vf/')):
+        if url.startswith('https://anime-sama.tv/catalogue/') and url.endswith(('/vostfr/','/vf/')):
             if scenario=='anime-inline':
                 edition='vostfr' if '/vostfr/' in url else 'vf'
                 hosts=['ansembed.net','smoothpre.com','vidmoly.biz','uqload.to','sendvid.com']
                 return '<script data-source="bdd">'+''.join('var eps'+str(i+1)+'=["lien:'+str(i+1)+'"];' for i in range(len(hosts)))+'var epsMeta='+json.dumps({str(i+1):[h] for i,h in enumerate(hosts)})+';var epsJeton="fixture.'+edition+'";</script><script>resetListe();finirListe(1);</script>'
             return '<script src="episodes.js"></script><script>resetListe();finirListe(1);</script>'
-        if scenario=='anime-inline' and url.startswith('https://anime-sama.to/api/lien.php?'):
+        if scenario=='anime-inline' and url.startswith('https://anime-sama.tv/api/lien.php?'):
             q=urllib.parse.parse_qs(urllib.parse.urlsplit(url).query)
             edition=q['j'][0].split('.')[1]
             host=['ansembed.net','smoothpre.com','vidmoly.biz','uqload.to','sendvid.com'][int(q['l'][0])-1]
