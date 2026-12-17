@@ -33,7 +33,7 @@ function fr(settings){
 test('installed native Frembed override changes API and Referer together; scoped reset restores maintained domain',async()=>{
  const saved={...credentials,frembedBaseUrl:'https://replacement.example'};
  for(const reset of [false,true]){
-  const h=fr({...saved,sourceDomainsDefault:reset}),base=reset?'https://frembed.rest':'https://replacement.example';
+  const h=fr({...saved,sourceDomainsDefault:reset}),base=reset?'https://frembed.cv':'https://replacement.example';
   assert.equal((await h.run()).length,1);assert.equal(h.calls.length,1);assert.ok(h.calls[0].url.startsWith(base+'/api/films?'));assert.ok(h.calls[0].options.headers.Referer.startsWith(base+'/films?'));
   assert.ok(h.fields().some(f=>f.key==='frembedBaseUrl'));assert.equal(saved.xperienceManifestUrl,credentials.xperienceManifestUrl);
  }

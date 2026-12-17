@@ -17,7 +17,7 @@
       ]
     },
     "sources-fr": {
-      "version": "1.9.0-beta.35",
+      "version": "1.9.0-beta.36",
       "entries": [
         {
           "id": "french-vodix",
@@ -101,35 +101,35 @@
   "files": {
     "anime-anime-sama.js": {
       "path": "plugins/anime-sama-plus/providers/anime-sama.js",
-      "sha256": "6e26559c9b2b7bdeac37685fa803b1a87013c1f246c8b3df1868a6eea0ccac09"
+      "sha256": "9c408fb3664311b6fd8c9f332f10e2663b8b67c62046db879f15154ba59a3815"
     },
     "fr-vodix.js": {
       "path": "plugins/sources-fr-plus/providers/vodix.js",
-      "sha256": "f026fcf7ddcc62b91436494ae7f2e6a9b3d2cdab4553d2d0c53bbf037b5cfc7e"
+      "sha256": "c0cc22868e16ed8156b6bee3a38f3ae2eb8fd84701dfb79b6ac5f31dcefe99b6"
     },
     "fr-frembed-hosts.js": {
       "path": "plugins/sources-fr-plus/providers/frembed-hosts.js",
-      "sha256": "feec4531288c8be24a06082f43b3693f55f8797bd0520d1124f230382d29e04d"
+      "sha256": "63e4350bbbafe4630ae441437fe0fc5b0d7a8ebe686bb387229de83d2aeec4bf"
     },
     "fr-movix.js": {
       "path": "plugins/sources-fr-plus/providers/movix.js",
-      "sha256": "cfaf2138e31e17922011ff6f0cd269593c3380cf816b9dcce8766b3e1bb72acc"
+      "sha256": "f0453f6a43d879c2f479876421865f79a2c530c9598931a6599caf82a2726eb8"
     },
     "fr-movix-catalogues.js": {
       "path": "plugins/sources-fr-plus/providers/movix-catalogues.js",
-      "sha256": "3c28ab752272da226249003c7ea8642306dc26dec06b793cb31b36294ef0344e"
+      "sha256": "daf3cb56bd41d6349e072aadc46c761b2a95a26a6b3da721acb15811e68ba739"
     },
     "fr-movix-extra.js": {
       "path": "plugins/sources-fr-plus/providers/movix-extra.js",
-      "sha256": "6cc25bdeecd3c089bec9ea9b0d3b02c95d9fbcad5c8dac471704269d19d92825"
+      "sha256": "fbe32b5d05420db97e7fedd11d5f6943dd56a359020658438b44f52d5e25f564"
     },
     "fr-nakios.js": {
       "path": "plugins/sources-fr-plus/providers/nakios.js",
-      "sha256": "c4cd7d0f3c18860e2e90bd22e83a9411d580de609b3f269e3f9f847b7b6096a9"
+      "sha256": "e42e0a64b640d2901b778b8fc6ba4cd89d1f06856de71be60d3b6cab2bc3e5f7"
     },
     "fr-yablom.js": {
       "path": "plugins/sources-fr-plus/providers/yablom.js",
-      "sha256": "04359638701af5654af9782059c2db96e1499a1124a834eca1d0e1cbd0a7f763"
+      "sha256": "ccf3293d9923444a156aa5c1b0c6d811b68818d9cdf35bd99a2f8e95c4303054"
     },
     "en-sources-en.js": {
       "path": "plugins/sources-en/providers/sources-en.js",

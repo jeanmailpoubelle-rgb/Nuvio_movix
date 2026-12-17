@@ -1,5 +1,14 @@
 # Changes
 
+## 17 December2026 — Frembed canonical origin refresh
+
+- Sources FR1.8.36 / FR+beta36 use `https://frembed.cv` for API discovery,
+  Referer and premium-grant Origin. Retired `.rest` redirects retain the old
+  Referer and fail403; direct current-origin movie/episode inventories succeed.
+- Existing domain/reset fixtures cover the new maintained address without
+  changing metadata credentials, entry IDs, mapping, audio or resolution rules.
+  No extra healthy-path request or new provider.
+
 ## 12 December2026 — Anime-Sama domain refresh
 
 - Anime-Sama1.2.24 / Anime-Sama+beta31 use `https://anime-sama.tv` as the

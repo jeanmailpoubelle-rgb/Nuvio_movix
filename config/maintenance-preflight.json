@@ -51,6 +51,7 @@
     "v10",
     "vip",
     "vodix",
+    "voltaflux",
     "watch-heat",
     "wiflix",
     "wrapped"
@@ -59,23 +60,23 @@
     "vodix"
   ],
   "module_sha256": {
-    "HLSPlayer": "62028c4ca3c476aa4f561596ec45b8559d2495e3e3845e1c7dc62b730bbf70fc",
-    "WatchMovie": "0c82c11c27de2b7a8c34c6df4d9b75fbd3061f1b47a84bf3345a4821a05239c5",
-    "WatchTv": "c49526423a6bb163849829b49b5bef7c8a0ceeafc0ddef2a1e6e9ff94a4f1da9",
+    "HLSPlayer": "76d1914c8e44827abda5f418ae278f6e5280b86f035a7a0d3f3dbcc977cf137d",
+    "WatchMovie": "a55bec374766e03adc57bd66f501eefbb28505336b3d825ebaedec416104f28f",
+    "WatchTv": "3d352922cfd2a5125a5277c44087adc6ac5106658ced38aee6f14ac99db5b1fc",
     "animeSamaService": "6a1f921b944a9aa65fb0449e90ab17f719d9e20ca691fccd61ae5e93031780a8",
     "downloadLinksService": "5965dd6b919094e00dfc30b9244b3e43d668ca7cd0305744ba6f23f5ef3a590c",
-    "index": "301f525eec98b0aba4f8a84b4288ac3b848c12d815bf1facd077c45e048e7f1f",
-    "referralService": "2e5d4db97d166062724d937fcb0da13f5117a89729fd87d7ddc8e637c1bf3863",
-    "registry": "17bbdf0cf121a8eea1e06f1bb52483472258bad4a181577444670e109705b14c",
-    "swiftfluxService": "04737b016a53e33cf1eeff0bdea0ac17d8f62f032a8b9784969c21bf01e6bc61",
+    "index": "b055b17ee3ddc5b6b11de540debab8c5f1ac4c472bf9cfc0155673d0c6b60ede",
+    "referralService": "10cb810fed5df991ff8b5d3c741927cd06b06d1d5f44090f1af64d1907c29d32",
+    "registry": "ba7de81d3d70d9460607f3222dab205dbfe5b4d67f8aa1886d3fba14f13602bb",
+    "swiftfluxService": "b7e06e8dc2ea68cbd492c450c7ce4e29ec43c724c34f38319001f6cf1733972e",
     "tvAiringService": "00a904d3e66965175cd839d1feac33af3f5bf2e2a6d208a06caa7e3ee5dad01a",
     "tvmazeEpisodes": "f10e84e0783046c2de93e44b5ab2301605703e7f0c48883d04fb4a3400411f65",
-    "vodixService": "cfaa3f54431ce2f79b33ce69a7ebedaf2d9a5f023555e709cad90c04e1505a27"
+    "vodixService": "796643fa2e545baad1e4bfb56bee334f7e3b0467ff3dcdd27a5650c710a8fbd8"
   },
   "daily_mapping_repository": "jeanmailpoubelle-rgb/Nuvio_movix",
   "daily_mapping_workflow": "sources-en-mappings.yml",
   "maximum_scheduled_age_hours": 36,
-  "reviewed_date": "2026-12-10",
+  "reviewed_date": "2026-12-17",
   "coverage_notes": [
     "Deployed frontend discovery only; inventory membership is not implemented-provider or playback approval.",
     "Darkiworld and KissKH are visible upstream but not installed Sources FR integrations.",
@@ -85,7 +86,8 @@
     "30 November: reviewed changed HLSPlayer reload-loop diagnostics and deployed chunk/dependency updates; Vodix service byte-identical to previous sample, API/service inventory unchanged. No source repository monitoring.",
     "4 December: reviewed deployed player/subtitle lifecycle, Vodix progress/abort callbacks and forced-caption propagation. Vodix exchange helper and API inventory unchanged; referral/VIP modules remain unrelated to source discovery. No Movix repository monitoring.",
     "6 December: reviewed Swiftflux client for existing disabled SwiftFlow MP4 route and new Ibdov movie inventory; discovery-only, not enabled integrations. Vodix caption registry moved to shared frontend code; API/challenge/exchange contract unchanged. No Movix repository monitoring.",
-    "10 December: reviewed watch-heat playback telemetry, API ninja origin, Vodix bitmap subtitle UI and removal of optional VIP module from deployed dependency graph. Source discovery/challenge/exchange remains compatible; SwiftFlow stays disabled, no Movix repository monitoring."
+    "10 December: reviewed watch-heat playback telemetry, API ninja origin, Vodix bitmap subtitle UI and removal of optional VIP module from deployed dependency graph. Source discovery/challenge/exchange remains compatible; SwiftFlow stays disabled, no Movix repository monitoring.",
+    "17 December: reviewed Voltaflux movie/TV discovery and browser gate routing, Swiftflux gatePass, Vodix fresh-grant bookkeeping and storyboard/image fallback. Existing disabled routes remain disabled; no new source integration, repository monitoring or downloaded-code execution."
   ],
   "required_daily_steps": [
     "Stage and validate immutable mapping data",
