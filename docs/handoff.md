@@ -1,6 +1,14 @@
-# Handoff — mis à jour le 12 décembre 2026
+# Handoff — mis à jour le 17 décembre 2026
 
 ## État et décisions
+
+- [Maintenance du 17 décembre](investigations/maintenance-2026-12-17.md) : FR1.8.36 /
+  +beta36 passent Frembed à `.cv` pour corriger les403 liés au Referer après
+  redirection. Moteur signé16 (`c98d36c`, API2/minApp10), sans nouvel APK.
+  Le contrôle ciblé couvre natif/FR+ séparément ; les erreurs des alternatives
+  restent visibles. Apothicaire S3E1 sélectionne maintenant les bonnes éditions
+  VF/VOSTFR avec les deux addons. EN Standard passe14/14 par addon ; Beta est
+  toujours désactivé en amont. Voltaflux est documenté sans nouvelle intégration.
 
 - [Correctif Anime-Sama du 12 décembre](investigations/anime-sama-tv-2026-12-12.md) :
   natif1.2.24 / +beta31 utilisent `.tv`. Les overrides restent respectés ; le cas

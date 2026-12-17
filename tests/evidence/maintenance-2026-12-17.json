@@ -1,0 +1,471 @@
+{
+  "date": "2026-12-17",
+  "run": 49975232619,
+  "deep_audited_revision": "9ddff903a64cc9cb3b8c82c2e70ab7af15d4cb49",
+  "repaired_source_revision": "c98d36ce1af67f0f4f5e20e6528e7332d990775e",
+  "workflow_conclusion": "failure: actual source/API/candidate failures and the initial website baseline alert stay visible; full13-shard coverage merge succeeds",
+  "scope": "584 deep installed-entry/owned-recovery probes on literal TV1.0.0/Mobile. Native, EN, input and repair checks have separate inventories; no physical playback claim.",
+  "probes": 584,
+  "shards": 13,
+  "statuses": {
+    "attention": 364,
+    "pass": 66,
+    "not-tested": 154
+  },
+  "with_sources": 172,
+  "entries": {
+    "vodix": {
+      "probes": 10,
+      "statuses": {
+        "attention": 10
+      },
+      "with_sources": 0,
+      "issues": {
+        "empty-result": 10,
+        "upstream-http-failure": 10
+      }
+    },
+    "frembed-hosts": {
+      "probes": 32,
+      "statuses": {
+        "attention": 32
+      },
+      "with_sources": 0,
+      "issues": {
+        "empty-result": 32,
+        "upstream-http-failure": 32,
+        "episode-mapping-differs": 2
+      }
+    },
+    "movix": {
+      "probes": 68,
+      "statuses": {
+        "attention": 68
+      },
+      "with_sources": 31,
+      "issues": {
+        "empty-result": 37,
+        "upstream-http-failure": 68,
+        "identity-or-match": 4,
+        "episode-mapping-differs": 4
+      }
+    },
+    "movix-catalogues": {
+      "probes": 62,
+      "statuses": {
+        "attention": 32,
+        "not-tested": 30
+      },
+      "with_sources": 0,
+      "issues": {
+        "empty-result": 32,
+        "upstream-http-failure": 60,
+        "host-not-advertised": 30
+      }
+    },
+    "movix-extra": {
+      "probes": 44,
+      "statuses": {
+        "attention": 44
+      },
+      "with_sources": 0,
+      "issues": {
+        "empty-result": 44,
+        "unavailable-or-gated-source": 44,
+        "upstream-http-failure": 44,
+        "episode-mapping-differs": 6
+      }
+    },
+    "nakios": {
+      "probes": 38,
+      "statuses": {
+        "attention": 38
+      },
+      "with_sources": 4,
+      "issues": {
+        "candidate-failure": 18,
+        "empty-result": 32,
+        "resolver-returned-no-media": 16,
+        "unavailable-or-gated-source": 14,
+        "upstream-http-failure": 32,
+        "filtered-only": 2
+      }
+    },
+    "yablom": {
+      "probes": 18,
+      "statuses": {
+        "attention": 7,
+        "pass": 11
+      },
+      "with_sources": 11,
+      "issues": {
+        "candidate-failure": 7,
+        "empty-result": 7,
+        "upstream-http-failure": 7
+      }
+    },
+    "anime-sama": {
+      "probes": 52,
+      "statuses": {
+        "pass": 26,
+        "attention": 26
+      },
+      "with_sources": 52,
+      "issues": {
+        "upstream-http-failure": 26
+      }
+    },
+    "anime-sama-smoothpre": {
+      "probes": 52,
+      "statuses": {
+        "not-tested": 42,
+        "attention": 9,
+        "pass": 1
+      },
+      "with_sources": 10,
+      "issues": {
+        "host-not-advertised": 42,
+        "resolver-returned-no-media": 8,
+        "upstream-http-failure": 27,
+        "unavailable-or-gated-source": 1
+      }
+    },
+    "anime-sama-voe": {
+      "probes": 52,
+      "statuses": {
+        "attention": 36,
+        "not-tested": 12,
+        "pass": 4
+      },
+      "with_sources": 14,
+      "issues": {
+        "empty-result": 26,
+        "test-client-redirect-limit": 18,
+        "upstream-http-failure": 42,
+        "candidate-failure": 12,
+        "host-not-advertised": 12
+      }
+    },
+    "anime-sama-uqload": {
+      "probes": 52,
+      "statuses": {
+        "pass": 24,
+        "attention": 24,
+        "not-tested": 4
+      },
+      "with_sources": 48,
+      "issues": {
+        "upstream-http-failure": 26,
+        "host-not-advertised": 4
+      }
+    },
+    "anime-sama-vidmoly": {
+      "probes": 52,
+      "statuses": {
+        "not-tested": 52
+      },
+      "with_sources": 0,
+      "issues": {
+        "host-not-advertised": 52,
+        "upstream-http-failure": 26
+      }
+    },
+    "anime-sama-other": {
+      "probes": 52,
+      "statuses": {
+        "attention": 38,
+        "not-tested": 14
+      },
+      "with_sources": 2,
+      "issues": {
+        "candidate-failure": 12,
+        "empty-result": 36,
+        "resolver-returned-no-media": 18,
+        "test-client-redirect-limit": 22,
+        "upstream-http-failure": 40,
+        "host-not-advertised": 14,
+        "unavailable-or-gated-source": 6
+      }
+    }
+  },
+  "changes": [
+    "FR1.8.36 / FR+beta36 use Frembed.cv for API URLs, Referer and ordinary premium-grant Origin; old.rest redirects fail Invalid Referer",
+    "Focused native-health workflow accepts frembed and keeps native/mapped reports separate with configured input available only to mapped step",
+    "Reviewed deployed Voltaflux inventory, Swiftflux gatePass and Vodix grant/storyboard browser changes; no new provider, no Movix repository monitoring"
+  ],
+  "checks": {
+    "node_tests": 536,
+    "python_tests": 124,
+    "literal_runtimes": [
+      "tv",
+      "mobile"
+    ],
+    "preflight_tests": 6,
+    "android_workflow": 49976080370,
+    "android_result": "core/lint/assembly pass; first TV attempt lacks emulator; failed-job rerun passes10 tests",
+    "input_metadata_run": 49976079411,
+    "input_metadata_result": "success: configured translation/public facts; no playback claim"
+  },
+  "daily_mapping": {
+    "status": "pass",
+    "issues": [],
+    "last_scheduled": {
+      "id": 49841091176,
+      "event": "schedule",
+      "created_at": "2026-12-16T16:04:35Z",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    "last_success": {
+      "id": 49841091176,
+      "event": "schedule",
+      "created_at": "2026-12-16T16:04:35Z",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    "successful_age_hours": 12.31,
+    "missing_steps": []
+  },
+  "origins": [
+    {
+      "requested_host": "anime-sama.tv",
+      "final_host": "anime-sama.tv",
+      "status": 200,
+      "bytes": 577325
+    },
+    {
+      "requested_host": "anime-sama.to",
+      "final_host": "anime-sama.to",
+      "status": 200,
+      "bytes": 9856
+    },
+    {
+      "requested_host": "frembed.rest",
+      "final_host": "frembed.cv",
+      "status": 200,
+      "bytes": 787833
+    },
+    {
+      "requested_host": "ani.pm",
+      "final_host": "ani.pm",
+      "status": 200,
+      "bytes": 16995
+    },
+    {
+      "requested_host": "anipm.pk",
+      "final_host": "anipm.pk",
+      "status": 200,
+      "bytes": 23256
+    },
+    {
+      "requested_host": "movix.dog",
+      "final_host": "movix.dog",
+      "status": 200,
+      "bytes": 32035
+    },
+    {
+      "requested_host": "xatobam.com",
+      "final_host": "xatobam.com",
+      "status": 200,
+      "bytes": 19118
+    },
+    {
+      "requested_host": "zagziv.com",
+      "final_host": "zagziv.com",
+      "status": 200,
+      "bytes": 14692
+    }
+  ],
+  "engine_before": {
+    "sequence": 15,
+    "api": 2,
+    "minApp": 10,
+    "revision": "c9afe525d642ba1d64ad3147470520d38dba0eaf",
+    "signature_ok": true,
+    "files_verified": 9,
+    "files_expected": 9
+  },
+  "engine_release": {
+    "sequence": 16,
+    "api": 2,
+    "minApp": 10,
+    "revision": "c98d36ce1af67f0f4f5e20e6528e7332d990775e",
+    "signature_ok": true,
+    "files_verified": 9,
+    "files_expected": 9
+  },
+  "apk": {
+    "version": "0.3.2",
+    "bytes": 5832436,
+    "sha256": "47b91d2201e3009c78f8dc52cc8ca44a5251309aaec26d0c6d2ea9023a6e633f",
+    "matches_recorded_release": true
+  },
+  "frontend_review": {
+    "issues": [
+      "changed-module:HLSPlayer",
+      "changed-module:WatchMovie",
+      "changed-module:WatchTv",
+      "changed-module:index",
+      "changed-module:referralService",
+      "changed-module:registry",
+      "changed-module:swiftfluxService",
+      "changed-module:vodixService",
+      "new-api-prefix:voltaflux"
+    ],
+    "findings": [
+      "Voltaflux is new movie and TV inventory with separate verifying/gated frontend player routing; not an installed Sources FR integration. SwiftFlow stays disabled; no new provider enabled.",
+      "Swiftflux resolve now supplies a browser-stored gatePass and viewer identity; existing disabled route is unchanged in production. No credential/device ID integration added.",
+      "Vodix challenge/exchange request and fresh grant contract unchanged. Frontend adds bounded spent-grant bookkeeping, seek/storyboard path handling and image/CORS fallback; no normal plugin request change required by those UI updates.",
+      "Website API still advertises api.movix.ninja; existing discovery already finds it.",
+      "Anime-Sama service and download-links service unchanged after asset/dependency name normalization. Player/watch/registry changes cover browser controls, gate routing and new inventory.",
+      "Optional API existence and returned inventory do not prove unique upstream coverage or verified media. No Movix repository monitoring or downloaded-code execution."
+    ],
+    "downloaded_code_executed": false,
+    "movix_repository_monitored": false
+  },
+  "followups": {
+    "native_controls": {
+      "probes": 64,
+      "statuses": {
+        "pass": 12,
+        "attention": 38,
+        "not-tested": 14
+      }
+    },
+    "frembed_origin_comparison": [
+      {
+        "host": "frembed.rest",
+        "path": "/api/films?id=603&idType=tmdb",
+        "status": 403,
+        "final_host": "frembed.cv",
+        "json": true,
+        "tmdb": null,
+        "links": 0,
+        "denied_referer": true
+      },
+      {
+        "host": "frembed.rest",
+        "path": "/api/films?id=155&idType=tmdb",
+        "status": 403,
+        "final_host": "frembed.cv",
+        "json": true,
+        "tmdb": null,
+        "links": 0,
+        "denied_referer": true
+      },
+      {
+        "host": "frembed.rest",
+        "path": "/api/series?id=2316&sa=1&epi=1&idType=tmdb",
+        "status": 403,
+        "final_host": "frembed.cv",
+        "json": true,
+        "tmdb": null,
+        "links": 0,
+        "denied_referer": true
+      },
+      {
+        "host": "frembed.cv",
+        "path": "/api/films?id=603&idType=tmdb",
+        "status": 200,
+        "final_host": "frembed.cv",
+        "json": true,
+        "tmdb": "603",
+        "links": 2,
+        "denied_referer": false
+      },
+      {
+        "host": "frembed.cv",
+        "path": "/api/films?id=155&idType=tmdb",
+        "status": 200,
+        "final_host": "frembed.cv",
+        "json": true,
+        "tmdb": "155",
+        "links": 3,
+        "denied_referer": false
+      },
+      {
+        "host": "frembed.cv",
+        "path": "/api/series?id=2316&sa=1&epi=1&idType=tmdb",
+        "status": 200,
+        "final_host": "frembed.cv",
+        "json": true,
+        "tmdb": "2316",
+        "links": 3,
+        "denied_referer": false
+      }
+    ],
+    "frembed_repaired": {
+      "run": 49976373285,
+      "revision": "b844608ad56c041c78fd330e092867000a5baa09",
+      "native": {
+        "probes": 30,
+        "attention": 30,
+        "with_sources": 18,
+        "with_verified_media": 18
+      },
+      "plus": {
+        "probes": 32,
+        "attention": 32,
+        "with_sources": 20,
+        "with_verified_media": 20
+      },
+      "note": "Flags remain for failed/gated siblings and quality filtering; no claim that every advertised source works"
+    },
+    "frembed_local": "Office1 stream /Dark Knight2 streams on each runtime; Matrix filtered-only plus failed candidate; API inventory and media remain distinct",
+    "premium_local": "Owned Matrix helper passes TV/Mobile; additional Office helper returns verified media on both, Dark Knight helper returns no stream. Isolated production helper, not installed-entry dispatch.",
+    "fr_local": "Matrix/Office pass TV/Mobile; Dark Knight unavailable in this separate sample",
+    "en": "Each adapter confirms19/19 mappings and passes14/14 Standard;5 Beta unavailable; no Standard origin changes recorded in these runs",
+    "en_beta_api": {
+      "origins": [
+        "ani.pm",
+        "anipm.pk"
+      ],
+      "anilist_id": 11061,
+      "status": 200,
+      "available": false,
+      "off": true
+    },
+    "apothecary_selection": {
+      "run": 49976381648,
+      "input": [
+        3,
+        1
+      ],
+      "mapped_reference": [
+        1,
+        49
+      ],
+      "adapters": [
+        "aiometadata-auto",
+        "xperience-auto",
+        "xperience-tvdb",
+        "native"
+      ],
+      "source_refs": [
+        {
+          "path": "/catalogue/les-carnets-de-lapothicaire/saison3/vostfr/",
+          "index": 0
+        },
+        {
+          "path": "/catalogue/les-carnets-de-lapothicaire/saison3/vf/",
+          "index": 0
+        }
+      ],
+      "scope": "selection only; no resolver/media/physical-playback claim"
+    },
+    "vodix_initial_local": "8 attention;1 row with stream; actual host403/media/audio/caption failures retained",
+    "vodix_fresh_trace": "Movie/episode: public API +16-bit proof +fresh exchange200, HLS master200 and immediate repeat200; not full media/audio validation",
+    "vodix_retry": "4 rows return streams; Game of Thrones passes both runtimes, HP7 preferred audio remains unverified",
+    "vodix_input": "12/12 metadata eligibility proofs pass",
+    "coflix_input": "12/12 metadata eligibility proofs pass",
+    "generic_batch": "21 attention rows: absent official TVDB episode identity for Cinemeta backup plus current source/API availability; no guessed mapping",
+    "yablom": "11/18 pass; seven ShareCloudy523/network failures after source selection; catalogue parser/backup compatible"
+  },
+  "remaining": [
+    "Movix public API403 on GitHub runner origins dog/cash/ninja; Vodix local host/media/audio denials remain visible despite readable fresh masters",
+    "Ani.pm Beta explicitly off upstream; no old grant reuse or guessed replacement route",
+    "VOE Python redirect limit, VidHigh extraction gap, failed CDN alternatives and unadvertised hosts remain explicit",
+    "Voltaflux resolution/unique coverage and overlap unverified; no new integration; SwiftFlow remains disabled",
+    "No physical Pixel/Xiaomi playback, ngrok, cross-network, power/reboot or battery acceptance claimed"
+  ]
+}

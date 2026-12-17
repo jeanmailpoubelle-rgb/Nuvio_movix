@@ -139,8 +139,8 @@ See [target defaults, protocol and failure map](../docs/episode-mapping.md).
 Changing a domain within a host family uses the same resolver protocol. A new
 host with a different protocol needs its own adapter.
 
-Frembed's default is `https://frembed.rest`, confirmed on29 November2026 by the
-old `.pics` origin's redirect and matching movie/episode API records. Requests
+Frembed's default is `https://frembed.cv`, confirmed on17 December2026 by the
+old `.rest` origin's redirect and matching movie/episode API records. Requests
 through the retired origin retain an old Referer and receive
 `Access denied - Invalid Referer`; direct current-origin requests succeed.
 Update `frembed.base` so the API URL, Referer and premium-grant Origin change

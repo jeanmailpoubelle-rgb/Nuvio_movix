@@ -14,7 +14,7 @@ class SourceDomainsRuntimeTests(unittest.TestCase):
         for runtime in ['mobile','tv']:
             for track in ['providers','plugins/sources-fr-plus/providers']:
                 for reset in [False,True]:
-                    base='https://frembed.rest' if reset else 'https://replacement.example';calls=[]
+                    base='https://frembed.cv' if reset else 'https://replacement.example';calls=[]
                     def fetch(req,*args,**kwargs):
                         calls.append(req.full_url);self.assertTrue(req.full_url.startswith(base+'/api/films?'))
                         self.assertEqual(req.get_header('Referer'),base+'/films?id=603')

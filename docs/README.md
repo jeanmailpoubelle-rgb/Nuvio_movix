@@ -1,6 +1,6 @@
 # Documentation map
 
-Start with the root [installation overview](../README.md). `main` contains both native and + distributions generated from shared source. Reviewed 10 December 2026.
+Start with the root [installation overview](../README.md). `main` contains both native and + distributions generated from shared source. Reviewed 17 December 2026.
 Current versions and copyable install URLs live in the root README; current limitations and
 historical observations have separate homes.
 
@@ -86,3 +86,6 @@ coverage in the same change; follow the [addition checklist](maintenance.md#addi
 
 - [12 December Anime-Sama domain refresh](investigations/anime-sama-tv-2026-12-12.md):
   `.tv` default, override routing, engine15 and Cloudflare-blocked live checks.
+
+- [17 December maintenance](investigations/maintenance-2026-12-17.md): Frembed `.cv`
+  migration, exact Apothecary selection retry, engine16 and live-source limits.

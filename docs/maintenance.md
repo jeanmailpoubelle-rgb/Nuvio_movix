@@ -57,13 +57,13 @@ releases and unsigned CI artifacts are different; never publish signing keys.
 Phone/TV installation, foreground recovery and playback need device acceptance;
 a passing JVM test is not physical TV evidence. Sources Host0.3.1 now includes FR and EN; keep the historical prototype evidence separate.
 
-## Current maintenance scope — 10 December 2026
+## Current maintenance scope — 17 December 2026
 
-Latest [dated maintenance findings](investigations/maintenance-2026-12-10.md)
+Latest [dated maintenance findings](investigations/maintenance-2026-12-17.md)
 separate live failures, successful retries and the reviewed website baseline.
-FR1.8.35 / FR+ beta35 repair Yablom’s redesigned cards/detail/player markup and
-refresh its backup to Zagziv. Legacy markup and five healthy requests remain
-supported; the repair ships through a signed engine without a new APK.
+FR1.8.36 / FR+ beta36 move Frembed to `.cv`, updating API URLs and Referer/Origin
+together. The existing Yablom repair and Anime-Sama `.tv` default remain current.
+Engine16 delivers the fix without a new APK.
 
 For `EN_ORIGIN_CHANGED`, retain the failed run and compare a fresh independent
 Standard/Beta check before inferring a domain migration. Live QuickJS summaries
@@ -74,8 +74,8 @@ response bodies, or relax the production origin guard to make a probe pass.
 
 | Scope | Installed code / tooling | What must stay separate |
 | --- | --- | --- |
-| Native FR1.8.35 / Anime-Sama1.2.23 | `main`; shared resolvers/source discovery | Native metadata; no private manifest requirement |
-| Sources FR+1.9.0-beta.35 / Anime-Sama+1.3.0-beta.30 | Canonical + manifests; `audit.py`, configured-input workflow | Per-backend reference mapping and per-entry settings |
+| Native FR1.8.36 / Anime-Sama1.2.24 | `main`; shared resolvers/source discovery | Native metadata; no private manifest requirement |
+| Sources FR+1.9.0-beta.36 / Anime-Sama+1.3.0-beta.31 | Canonical + manifests; `audit.py`, configured-input workflow | Per-backend reference mapping and per-entry settings |
 | Sources EN+0.1.0-beta.23 | Own manifest, `sources-en-maintenance.json`, `verify_sources_en.py` | AniBridge mapping, ani.zip veto, independent Standard/Beta playback |
 | Settings diagnostics | Episode diagnostic and EN diagnostic manifests/entries | Informational rows, never successful media |
 
@@ -1145,3 +1145,14 @@ poster/year proof. The movie’s heading and adjacent year must agree before
 primary player extraction. Never take a year from a neighbouring result or an
 ad/recommended iframe. Run `yablom-modern` through native/+ TV/Mobile alongside
 legacy fixtures. See the [dated repair and evidence](investigations/maintenance-2026-12-10.md).
+
+## Focused Frembed address checks —17 December2026
+
+`native-health.yml` accepts `provider=frembed`. It runs native and FR+ inventories
+independently, supplying the saved AIOmetadata configuration only to the mapped
+step, and emits separate sanitized reports. Use it after an API-origin migration
+instead of repeating every provider. A readable homepage or successful summary
+upload does not establish media success; inspect each failed/gated sibling.
+Exercise ordinary premium recovery separately, retaining its own Origin/Referer.
+The [.rest→.cv findings](investigations/maintenance-2026-12-17.md) keep API identity,
+media observations and physical-device acceptance distinct.
