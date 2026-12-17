@@ -143,3 +143,11 @@ Authenticated engine15 changes Anime-Sama+'s maintained source origin to `.tv`,
 from tested source `c9afe52`. API2/minApp10 and the pinned key remain unchanged;
 all9 immutable file hashes verify. No new APK. This update cannot solve an
 upstream Cloudflare challenge; see the [scoped findings](investigations/anime-sama-tv-2026-12-12.md).
+
+## 17 December2026 — engine16
+
+Authenticated engine16 packages FR+beta36's Frembed `.cv` default from tested
+source `c98d36c`. API2/minApp10 and the pinned key remain unchanged; signature
+and all9 immutable remote file hashes verify. Host0.3.2 can receive this repair
+through its engine check without another APK. Source overrides remain explicit;
+an old manually saved address must be edited or ignored with domain defaults.

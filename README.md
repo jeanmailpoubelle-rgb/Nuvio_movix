@@ -94,9 +94,9 @@ Voir le [guide Pixel](docs/pixel-integrated-host.md) et les
 
 ## Développement et maintenance
 
-- [Maintenance du 10 décembre 2026](docs/investigations/maintenance-2026-12-10.md) :
-  réparation des nouvelles pages Yablom, migration du miroir, état Ani.pm Beta
-  et vérification des sources/mappings ; livraison du moteur sans nouvel APK.
+- [Maintenance du 17 décembre 2026](docs/investigations/maintenance-2026-12-17.md) :
+  migration Frembed vers `.cv`, contrôles Anime-Sama/EN et mises à jour du
+  mapping ; correctif livré par moteur sans nouvel APK.
 - [Architecture et distributions](docs/architecture.md) : code partagé, frontières et chemins publiés.
 - [Handoff](docs/handoff.md) : état actuel, commandes de validation, publication et travail restant.
 - [Documentation](docs/README.md) : guides par composant.
