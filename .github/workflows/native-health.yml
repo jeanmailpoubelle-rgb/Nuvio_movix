@@ -55,6 +55,7 @@ jobs:
         if: ${{ always() && (inputs.provider == 'yablom' || inputs.provider == 'frembed') }}
         env:
           NUVIO_TMDB_API_KEY: ${{ secrets.NUVIO_TMDB_API_KEY }}
+          NUVIO_AIOMETADATA_MANIFEST_URL: ${{ secrets.NUVIO_AIOMETADATA_MANIFEST_URL }}
           MAINTENANCE_PROVIDER: ${{ inputs.provider }}
         run: |
           if [ "$MAINTENANCE_PROVIDER" = frembed ]; then
