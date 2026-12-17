@@ -3,9 +3,9 @@ on:
   workflow_dispatch:
     inputs:
       provider:
-        description: Native smoke controls or focused Vodix/Yablom recheck
+        description: Native smoke controls or focused Vodix/Yablom/Frembed recheck
         type: choice
-        options: [all, vodix, yablom]
+        options: [all, vodix, yablom, frembed]
         default: all
   workflow_call:
     inputs:
@@ -37,6 +37,8 @@ jobs:
             python scripts/audit.py --skip-offline --track native --provider vodix --profile deep --runtime both --max-seconds 900 --output reports/native-health
           elif [ "$MAINTENANCE_PROVIDER" = yablom ]; then
             python scripts/audit.py --skip-offline --track native --provider yablom --profile deep --runtime both --max-seconds 900 --output reports/native-health
+          elif [ "$MAINTENANCE_PROVIDER" = frembed ]; then
+            python scripts/audit.py --skip-offline --track native --provider frembed-hosts --profile deep --runtime both --max-seconds 900 --output reports/native-health
           else
             python scripts/audit.py --skip-offline --track native --profile smoke --runtime both --max-seconds 1500 --output reports/native-health
           fi
@@ -49,15 +51,21 @@ jobs:
             reports/native-health/report.md
           if-no-files-found: warn
           retention-days: 14
-      - name: Mapped Yablom distribution on both literal runtimes
-        if: ${{ always() && inputs.provider == 'yablom' }}
+      - name: Mapped catalogue distribution on both literal runtimes
+        if: ${{ always() && (inputs.provider == 'yablom' || inputs.provider == 'frembed') }}
         env:
           NUVIO_TMDB_API_KEY: ${{ secrets.NUVIO_TMDB_API_KEY }}
-        run: python scripts/audit.py --skip-offline --track plus --provider yablom --profile deep --runtime both --max-seconds 900 --output reports/plus-health
+          MAINTENANCE_PROVIDER: ${{ inputs.provider }}
+        run: |
+          if [ "$MAINTENANCE_PROVIDER" = frembed ]; then
+            python scripts/audit.py --skip-offline --track plus --provider frembed-hosts --profile deep --runtime both --max-seconds 900 --output reports/plus-health
+          else
+            python scripts/audit.py --skip-offline --track plus --provider yablom --profile deep --runtime both --max-seconds 900 --output reports/plus-health
+          fi
       - uses: actions/upload-artifact@v4
-        if: ${{ always() && inputs.provider == 'yablom' }}
+        if: ${{ always() && (inputs.provider == 'yablom' || inputs.provider == 'frembed') }}
         with:
-          name: mapped-yablom-health
+          name: mapped-${{ inputs.provider }}-health
           path: |
             reports/plus-health/report.json
             reports/plus-health/report.md
