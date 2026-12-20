@@ -60,14 +60,14 @@
     "vodix"
   ],
   "module_sha256": {
-    "HLSPlayer": "76d1914c8e44827abda5f418ae278f6e5280b86f035a7a0d3f3dbcc977cf137d",
-    "WatchMovie": "a55bec374766e03adc57bd66f501eefbb28505336b3d825ebaedec416104f28f",
-    "WatchTv": "3d352922cfd2a5125a5277c44087adc6ac5106658ced38aee6f14ac99db5b1fc",
+    "HLSPlayer": "550cfb40adc592c86879ed3917dc01896a69971b70df89dceefe1355b3090e35",
+    "WatchMovie": "ed35ae736e0302a992f1d1b220a6f632a0c736ad5b1c260cdd71ce23fd3998ff",
+    "WatchTv": "99a3af7e8d7e879ca2dd6aa73d950f14e65471f7bfcb33a74a795e73c0272a83",
     "animeSamaService": "6a1f921b944a9aa65fb0449e90ab17f719d9e20ca691fccd61ae5e93031780a8",
     "downloadLinksService": "5965dd6b919094e00dfc30b9244b3e43d668ca7cd0305744ba6f23f5ef3a590c",
-    "index": "b055b17ee3ddc5b6b11de540debab8c5f1ac4c472bf9cfc0155673d0c6b60ede",
+    "index": "b900aafe7dd4473215d51481307ed7f40ae9d06c8937bd54380caaedd06ddc96",
     "referralService": "10cb810fed5df991ff8b5d3c741927cd06b06d1d5f44090f1af64d1907c29d32",
-    "registry": "ba7de81d3d70d9460607f3222dab205dbfe5b4d67f8aa1886d3fba14f13602bb",
+    "registry": "34334d8199fdea9e74fa6dc51c5231318da14daaa4f376695fcfe7a3142995cd",
     "swiftfluxService": "b7e06e8dc2ea68cbd492c450c7ce4e29ec43c724c34f38319001f6cf1733972e",
     "tvAiringService": "00a904d3e66965175cd839d1feac33af3f5bf2e2a6d208a06caa7e3ee5dad01a",
     "tvmazeEpisodes": "f10e84e0783046c2de93e44b5ab2301605703e7f0c48883d04fb4a3400411f65",
@@ -76,7 +76,7 @@
   "daily_mapping_repository": "jeanmailpoubelle-rgb/Nuvio_movix",
   "daily_mapping_workflow": "sources-en-mappings.yml",
   "maximum_scheduled_age_hours": 36,
-  "reviewed_date": "2026-12-17",
+  "reviewed_date": "2026-12-20",
   "coverage_notes": [
     "Deployed frontend discovery only; inventory membership is not implemented-provider or playback approval.",
     "Darkiworld and KissKH are visible upstream but not installed Sources FR integrations.",
@@ -87,7 +87,8 @@
     "4 December: reviewed deployed player/subtitle lifecycle, Vodix progress/abort callbacks and forced-caption propagation. Vodix exchange helper and API inventory unchanged; referral/VIP modules remain unrelated to source discovery. No Movix repository monitoring.",
     "6 December: reviewed Swiftflux client for existing disabled SwiftFlow MP4 route and new Ibdov movie inventory; discovery-only, not enabled integrations. Vodix caption registry moved to shared frontend code; API/challenge/exchange contract unchanged. No Movix repository monitoring.",
     "10 December: reviewed watch-heat playback telemetry, API ninja origin, Vodix bitmap subtitle UI and removal of optional VIP module from deployed dependency graph. Source discovery/challenge/exchange remains compatible; SwiftFlow stays disabled, no Movix repository monitoring.",
-    "17 December: reviewed Voltaflux movie/TV discovery and browser gate routing, Swiftflux gatePass, Vodix fresh-grant bookkeeping and storyboard/image fallback. Existing disabled routes remain disabled; no new source integration, repository monitoring or downloaded-code execution."
+    "17 December: reviewed Voltaflux movie/TV discovery and browser gate routing, Swiftflux gatePass, Vodix fresh-grant bookkeeping and storyboard/image fallback. Existing disabled routes remain disabled; no new source integration, repository monitoring or downloaded-code execution.",
+    "20 December: reviewed deployed chunk references, build metadata and HLS player changes including Android wake handling. The service and API-prefix inventories and the Vodix service fingerprint are unchanged. No Movix repository monitoring."
   ],
   "required_daily_steps": [
     "Stage and validate immutable mapping data",
