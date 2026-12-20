@@ -2,7 +2,10 @@
 
 The [deep audit](https://github.com/jeanmailpoubelle-rgb/Nuvio_movix/actions/runs/50590708040)
 checks stable and configured plugin paths with Nuvio's Mobile and TV runtimes.
-The audited revision is `bf0d879`.
+The audited revision is `bf0d879`. The FR+/Anime-Sama+ matrix completed all 13
+shards and merged 584 probes: 76 pass, 354 attention and 154 not tested.
+206 probes returned sources. Attention includes rows with playable candidates
+and failed siblings. The workflow recorded a failure for flagged live checks.
 
 - **Daily mappings.** The [December 19 scheduled run](https://github.com/jeanmailpoubelle-rgb/Nuvio_movix/actions/runs/50478369266)
   passed validation, regression gates, publication and legacy URL refresh.
@@ -19,7 +22,9 @@ The audited revision is `bf0d879`.
 - **Anime-Sama+.** All 52 main-entry probes returned verified media. Half had
   separate upstream HTTP issues. The VOE entry returned verified media in 14
   probes, with test-client redirect limits affecting some of the other probes.
-  Smoothpre returned links in all 10 probes where the host was advertised.
+  Smoothpre and Uqload returned links in all 10 and 48 probes respectively
+  where the hosts were advertised. Other returned links in two probes. Vidmoly
+  had no matching advertised candidate in this sample.
 - **Yablom.** All 18 live probes passed. The previous sweep had seven
   ShareCloudy failures.
 - **Nakios.** Four of 38 probes returned sources. The same Vidzy and
