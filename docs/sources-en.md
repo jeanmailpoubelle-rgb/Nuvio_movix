@@ -43,10 +43,11 @@ installation/playback evidence.
 
 ### Beta multi-audio setup and behaviour
 
-Availability check (18 December 2026): Beta's public status API reports
-`available: false, off: true` on both lookup domains, and the user confirmed
-website playback also fails. See the [Beta investigation](investigations/anipm-beta-2026-12-18.md).
-This is an upstream outage; changing the manifest or lookup domain does not restore it.
+Availability check (20 December 2026): Beta has partly recovered since the
+[18 December outage](investigations/anipm-beta-2026-12-18.md). The installed
+entry again returns Beta video and Japanese and English audio for Apothecary
+Diaries S2E1 and Your Name. Other titles, including Hunter × Hunter, still
+report unavailable on both domains. See the [20 December maintenance report](investigations/maintenance-2026-12-20.md).
 
 Refresh to beta.21 and enable the new playback entry whose description starts
 **Ani.pm · Beta · MULTI**. Both playback entries keep the name Sources EN+
