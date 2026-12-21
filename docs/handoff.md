@@ -11,9 +11,10 @@
   passe aussi directement sur le bundle Beta Mobile et TV ; JJK S1 reste `off:true`).
   `movix.rest` est validé via `catalogueFallback` (Dark Knight 1080p, Chihiro
   720p) ; `purstream.club` est conservé en Referer ; `purestream.cc` renvoie 502
-  (22 échecs, 0 inventaire). Le rerun `tv-navigation` (`49978174100`) passe la
-  résolution Kotlin `2.4.21` (9/10 tests ; 1 race focus connue à
-  `TvNavigationTest.kt:41`).
+  (22 échecs, 0 inventaire). Le rerun `tv-navigation` (`49978174100`) ne
+  reproduit pas l'erreur Kotlin `2.4.21` (9/10 tests réussis ; un échec
+  null-view dans `focused()` à `TvNavigationTest.kt:41`, timing probable, sans
+  preuve dans les journaux qu'il soit spécifique à l'émulateur).
 
 - [Maintenance du 17 décembre](investigations/maintenance-2026-12-17.md) : FR1.8.36 /
   +beta36 passent Frembed à `.cv` pour corriger les403 liés au Referer après

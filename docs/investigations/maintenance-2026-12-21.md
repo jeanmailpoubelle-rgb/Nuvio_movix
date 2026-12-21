@@ -19,8 +19,9 @@ remains separate and unmerged as reference.
 - **Android TV CI rerun:**
   [Anime-Sama Android host (`49978174100`)](https://github.com/jeanmailpoubelle-rgb/Nuvio_movix/actions/runs/49978174100)
   reran the failed `tv-navigation` job once (job `157147398581`). The Dec 17
-  Kotlin `2.4.21` resolution error did not reproduce; **9/10** instrumentation
-  tests passed and **1** failed at a known null-view focus race (see below).
+  Kotlin `2.4.21` resolution error did not reproduce; **9/10 tests passed**,
+  with one null-view failure in `focused()` at `TvNavigationTest.kt:41` (timing
+  is a likely cause; the logs do not establish that it is emulator-specific).
 
 ## Workflow & job summary
 
@@ -29,14 +30,14 @@ remains separate and unmerged as reference.
 | `Sources EN daily mappings` (`50807940603`) | **pass** | Validation, gates, publish (`3a2dd3f`), legacy URL refresh all succeeded |
 | `health.yml` / `plan` | **pass** | Offline Node/Python/QuickJS checks and 13-shard matrix plan |
 | `health.yml` / `preflight` | **pass** | Deployed `https://movix.dog` unchanged vs. Dec 20 baseline (12 assets); daily job verified |
-| `health.yml` / `sources-en (aiometadata)` | **attention** (job exit 1) | **16/19 pass** (14/14 Standard, 2/5 Beta); `apothecary-2-1-beta` & `your-name-beta` playable without FR audio; `jjk-1-1-beta` 0 sources (`off: true`) |
-| `health.yml` / `sources-en (xperience)` | **attention** (job exit 1) | **16/19 pass** — identical outcomes to AIOmetadata; zero media/caption/audio failures on returned streams |
+| `health.yml` / `sources-en (aiometadata)` | **attention** (job exit 1) | **16/19 pass** (14/14 Standard, 2/5 Beta; compiled baseline `ad47b6255671b76f`, used revision `ff15f33f77033759` on all 19 cases); `apothecary-2-1-beta` & `your-name-beta` playable without FR audio; `jjk-1-1-beta` 0 sources (`off: true`) |
+| `health.yml` / `sources-en (xperience)` | **attention** (job exit 1) | **16/19 pass** — identical outcomes and used revision (`ff15f33f77033759`) to AIOmetadata; zero media/caption/audio failures on returned streams |
 | `health.yml` / `vodix-input` | **partial** (job exit 1) | Vodix **12/12 pass**, Coflix **12/12 pass**; batch-release **12/12** `nuvio-catalog` mappings pass (`0/12` Cinemeta: missing TVDB episode ID; live discovery 0 sources on runner 403s) |
 | `health.yml` / `native-controls / native` | **attention** (job exit 1) | **14 pass, 36 attention, 14 not-tested** (64 probes, **24** with sources) |
 | `health.yml` / `audit (yablom, french-yablom)` | **pass** | **18/18** live probes passed |
 | `health.yml` / remaining 12 `audit` shards | **attention** (job exit 1) | Details below; `summary` merged all 13 shards cleanly (**pass**) |
 | `anime-host-android.yml` (`49978174100`) / `apk` | **pass** | Built, linted, and tested cleanly on Dec 17 (`Configured hosted Hunter IMDb control` skipped) |
-| `anime-host-android.yml` (`49978174100`) / `tv-navigation` rerun (`157147398581`) | **fail** | Kotlin `2.4.21` resolved cleanly; **9/10** TV tests passed, **1** null-view focus race (`TvNavigationTest.kt:41`) |
+| `anime-host-android.yml` (`49978174100`) / `tv-navigation` rerun (`157147398581`) | **fail** | Kotlin `2.4.21` resolved cleanly; **9/10 tests passed**, with one null-view failure in `focused()` at `TvNavigationTest.kt:41` |
 
 ### Per-entry deep audit breakdown (`50908670887`, 584 probes)
 
@@ -145,12 +146,13 @@ The single rerun of `tv-navigation` (job `157147398581`) resolved
 `org.jetbrains.kotlin.jvm:2.4.21` cleanly without any dependency change, built
 and installed the APK + test APK, and executed all 10 instrumentation tests:
 
-- **9/10 passed.**
+- **9/10 tests passed.**
 - **1/10 failed:** `TvNavigationTest.remoteCanCreateEnAddonChooseManifestAndSaveWithoutRotatingAnimeUrl`
-  at `TvNavigationTest.kt:41` (`NullPointerException: Attempt to invoke virtual
-  method 'boolean android.view.View.hasFocus()' on a null object reference` in
-  `focused$lambda$0`). This is the same intermittent software-emulator focus
-  timing race previously noted in `docs/handoff.md` (not a dependency failure).
+  had a null-view failure in `focused()` at `TvNavigationTest.kt:41`
+  (`NullPointerException: Attempt to invoke virtual method 'boolean
+  android.view.View.hasFocus()' on a null object reference`). Timing is a
+  likely cause; the logs do not establish that it is emulator-specific. The
+  Dec 17 Kotlin `2.4.21` resolution error did not reproduce.
 
 ## Local offline checks & engine integrity
 
@@ -159,12 +161,19 @@ and `npm test` re-run after edits):
 
 - `npm test` (`build.cjs --check`, `check-docs.cjs`, `node --test tests/*.test.cjs`): **536/536 pass**.
 - `python3 -m unittest discover -s tests -p 'test_*.py'`: **124/124 pass**.
-- `python3 scripts/quickjs_check.py --all --runtime both`: **10/10 pass**.
+- `python3 scripts/quickjs_check.py --all --runtime both`: **passed on both Mobile and TV**.
 - `./gradlew :core:test --console=plain`: **57/57 pass** (2 non-blocking
   `ResponseBody.create` deprecation warnings in `HostedEnginesTest.kt:203,255`).
 - `hosted-engines/stable.json`: **engine 16** (`api: 2`, `minApp: 10`,
   `revision: c98d36ce1af6`) RSA-SHA256 signature `Verified OK` and **9/9**
   immutable file SHA-256 hashes match local `main`.
+
+## Tracked separate follow-ups
+
+- Add a permanent Apothecary S3E1 Beta case to `config/sources-en-maintenance.json`
+  (outside PR #14).
+- Investigate and harden the null-view failure in `focused()` at
+  `TvNavigationTest.kt:41` (outside PR #14).
 
 ## Still needs a real device or user network
 

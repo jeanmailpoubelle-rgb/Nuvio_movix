@@ -50,10 +50,11 @@ Both `ani.pm` and `anipm.pk` now report `available: true` for Hunter × Hunter
 CI (`50908670887`, both AIOmetadata and Xperience) passes `hunter-72-beta` and
 `from-far-away-1-1-beta`; `apothecary-2-1-beta` and `your-name-beta` return
 playable streams with Japanese/English audio and EN/FR captions (FR audio
-absent). Direct compiled Beta checks for Apothecary S3E1 (AniList `195516`, ep
-1) also pass on both Mobile and TV (`1080p`, `ja`/`en` audio, `en`/`fr` sidecar
-captions, HTTP 206). Jujutsu Kaisen S1 (`113415`) still reports `off: true`.
-See the [21 December maintenance report](investigations/maintenance-2026-12-21.md).
+absent). A live Beta media probe using public metadata fixtures for
+Apothecary S3E1 (AniList `195516`, ep 1) also passes on both Mobile and TV
+(`1080p`, `ja`/`en` audio, `en`/`fr` sidecar captions, HTTP 206). Jujutsu
+Kaisen S1 (`113415`) still reports `off: true`. See the
+[21 December maintenance report](investigations/maintenance-2026-12-21.md).
 
 Refresh to beta.21 and enable the new playback entry whose description starts
 **Ani.pm · Beta · MULTI**. Both playback entries keep the name Sources EN+

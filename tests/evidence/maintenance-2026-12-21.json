@@ -29,7 +29,8 @@
       "with_sources": 24
     },
     "sources_en": {
-      "mapping_revision": "ad47b6255671b76f",
+      "compiled_baseline_revision": "ad47b6255671b76f",
+      "mapping_revisions_used": ["ff15f33f77033759"],
       "aiometadata": {
         "pass": 16,
         "total": 19,
@@ -78,7 +79,8 @@
     "tests_run": 10,
     "tests_passed": 9,
     "failed_test": "TvNavigationTest.remoteCanCreateEnAddonChooseManifestAndSaveWithoutRotatingAnimeUrl",
-    "location": "TvNavigationTest.kt:41"
+    "location": "TvNavigationTest.kt:41",
+    "failure_summary": "null-view failure in focused() at TvNavigationTest.kt:41; timing is a likely cause (logs do not establish it is emulator-specific)"
   },
   "engine_16": {
     "sequence": 16,
@@ -91,7 +93,7 @@
   "offline_checks": {
     "node": "536/536",
     "python": "124/124",
-    "quickjs": "10/10",
+    "quickjs": "passed on both Mobile and TV",
     "android_core": "57/57"
   },
   "physical_android_tested": false
