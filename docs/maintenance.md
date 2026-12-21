@@ -57,15 +57,22 @@ releases and unsigned CI artifacts are different; never publish signing keys.
 Phone/TV installation, foreground recovery and playback need device acceptance;
 a passing JVM test is not physical TV evidence. Sources Host0.3.1 now includes FR and EN; keep the historical prototype evidence separate.
 
-## Current maintenance scope — 17 December 2026
+## Current maintenance scope — 21 December 2026
 
-Latest [dated maintenance findings](investigations/maintenance-2026-12-17.md)
+Latest [dated maintenance findings](investigations/maintenance-2026-12-21.md)
 separate live failures, successful retries and the reviewed website baseline.
-FR1.8.37 / FR+ beta37 remove failing `purestream.cc` (Cloudflare 502) from
-`catalogue.mirrors`, keeping `nakios.live`, `movix.free`, and `purstream.club`
-Referer unchanged (FR1.8.36 / +beta36 moved Frembed to `.cv`). The existing
-Yablom repair and Anime-Sama `.tv` default remain current. Engine16 still runs
-on Hosts until a signed engine17 update is published.
+FR1.8.37 / FR+ beta37 (PR #15, source `8ee5a97`) remove failing `purestream.cc`
+(Cloudflare 502) from `catalogue.mirrors`, keeping `nakios.live`, `movix.free`,
+and `purstream.club` Referer unchanged (FR1.8.36 / +beta36 moved Frembed to
+`.cv`). The existing Yablom repair and Anime-Sama `.tv` default remain current.
+Signed **engine 17** is live on `main` (release commit `8950759`, source
+`8ee5a97`, `api: 2` / `minApp: 10`; RSA-SHA256 `Verified OK` and 9/9 remote
+immutable hashes matched; no new APK). GitHub returned HTTP `403` on the Actions
+secrets public-key endpoint, so `HOST_ENGINE_SIGNING_KEY` was not enrolled and
+signing completed locally. Users can tap **Check engine updates**; automatic
+checks run at startup or on use after the six-hour cooldown, so waiting alone
+won't trigger an update. Permanent Apothecary S3E1 Beta case coverage and the
+`TvNavigationTest.kt:41` focus fix remain tracked as separate follow-ups.
 
 For `EN_ORIGIN_CHANGED`, retain the failed run and compare a fresh independent
 Standard/Beta check before inferring a domain migration. Live QuickJS summaries
