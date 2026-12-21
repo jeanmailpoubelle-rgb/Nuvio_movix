@@ -151,3 +151,22 @@ source `c98d36c`. API2/minApp10 and the pinned key remain unchanged; signature
 and all9 immutable remote file hashes verify. Host0.3.2 can receive this repair
 through its engine check without another APK. Source overrides remain explicit;
 an old manually saved address must be edited or ignored with domain defaults.
+
+## 21 December 2026 — engine 17
+
+Authenticated engine 17 is live on `main` (release commit `8950759`, changing
+only `hosted-engines/stable.json`), packaging Sources FR+ `1.9.0-beta.37`'s
+removal of failing `purestream.cc` from tested source revision `8ee5a97`
+(PR #15; Anime-Sama+ `1.3.0-beta.31`, Sources EN+ `0.1.0-beta.23`).
+`api: 2`, `minApp: 10`, and the pinned release key remain unchanged; no new APK
+is required.
+
+The published manifest verifies cleanly against `hosted-engines/release-public.pem`
+(RSA-SHA256 `Verified OK`), and all 9/9 immutable remote file SHA-256 hashes
+match. GitHub returned HTTP `403` on the Actions secrets public-key endpoint,
+so `HOST_ENGINE_SIGNING_KEY` was not enrolled and signing completed locally.
+
+Users can tap **Check for engine updates** in Sources Host to check for and
+download engine 17 without waiting for the automatic check. Automatic checks
+run at startup or on use after the six-hour cooldown, so waiting alone won't
+trigger an update.

@@ -2,6 +2,19 @@
 
 ## État et décisions
 
+- **Sources Host — moteur signé 17 en ligne** (`8950759`, modifie uniquement
+  `hosted-engines/stable.json`, source testée `8ee5a97` / PR #15 : FR `1.8.37` /
+  FR+ `1.9.0-beta.37` retirent `purestream.cc` en HTTP `502`, `movix.free` et le
+  Referer `purstream.club` restent inchangés). `api: 2`, `minApp: 10`, sans
+  nouvel APK : signature RSA-SHA256 `Verified OK` contre `release-public.pem` et
+  9/9 hashes distants vérifiés. GitHub a renvoyé HTTP `403` sur l'endpoint de
+  clé publique des secrets Actions, donc `HOST_ENGINE_SIGNING_KEY` n'a pas été
+  enregistré et la signature a été faite localement. Les utilisateurs peuvent
+  appuyer sur **Check for engine updates** ; les vérifications automatiques ont lieu
+  au démarrage ou à l'utilisation après le délai de six heures, donc attendre
+  seul ne déclenche pas de mise à jour. Le cas permanent Apothicaire S3E1 Beta
+  et le correctif de focus `TvNavigationTest.kt:41` restent des suivis séparés.
+
 - [Maintenance du 21 décembre](investigations/maintenance-2026-12-21.md) : passe
   sans changement de code ni de version sur `3a2dd3f` (moteur signé16 vérifié
   9/9 hashes). Le job quotidien `50807940603` et le preflight `movix.dog` passent.
