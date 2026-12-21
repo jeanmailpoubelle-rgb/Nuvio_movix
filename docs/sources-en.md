@@ -43,11 +43,18 @@ installation/playback evidence.
 
 ### Beta multi-audio setup and behaviour
 
-Availability check (20 December 2026): Beta has partly recovered since the
-[18 December outage](investigations/anipm-beta-2026-12-18.md). The installed
-entry again returns Beta video and Japanese and English audio for Apothecary
-Diaries S2E1 and Your Name. Other titles, including Hunter × Hunter, still
-report unavailable on both domains. See the [20 December maintenance report](investigations/maintenance-2026-12-20.md).
+Availability check (21 December 2026): Beta has further recovered since the
+[18 December outage](investigations/anipm-beta-2026-12-18.md) (kept as history).
+Both `ani.pm` and `anipm.pk` now report `available: true` for Hunter × Hunter
+(148 episodes), Apothecary Diaries S2 (24 episodes) and S3 (11 episodes).
+CI (`50908670887`, both AIOmetadata and Xperience) passes `hunter-72-beta` and
+`from-far-away-1-1-beta`; `apothecary-2-1-beta` and `your-name-beta` return
+playable streams with Japanese/English audio and EN/FR captions (FR audio
+absent). A live Beta media probe using public metadata fixtures for
+Apothecary S3E1 (AniList `195516`, ep 1) also passes on both Mobile and TV
+(`1080p`, `ja`/`en` audio, `en`/`fr` sidecar captions, HTTP 206). Jujutsu
+Kaisen S1 (`113415`) still reports `off: true`. See the
+[21 December maintenance report](investigations/maintenance-2026-12-21.md).
 
 Refresh to beta.21 and enable the new playback entry whose description starts
 **Ani.pm · Beta · MULTI**. Both playback entries keep the name Sources EN+

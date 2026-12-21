@@ -89,3 +89,7 @@ coverage in the same change; follow the [addition checklist](maintenance.md#addi
 
 - [17 December maintenance](investigations/maintenance-2026-12-17.md): Frembed `.cv`
   migration, exact Apothecary selection retry, engine16 and live-source limits.
+
+- [21 December maintenance](investigations/maintenance-2026-12-21.md): full deep
+  audit (`50908670887`), Ani.pm Beta recovery incl. Apothecary S3E1 plugin test,
+  `movix.rest` fallback check, `purestream.cc` 502 assessment and TV CI rerun.

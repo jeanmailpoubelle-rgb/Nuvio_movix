@@ -1,0 +1,100 @@
+{
+  "date": "2026-12-21",
+  "commit": "3a2dd3f50e5e8878b7a365d26c534909e6fbb40f",
+  "branch": "maintenance/2026-12-21",
+  "production_code_changed": false,
+  "daily_mapping": {
+    "run_id": 50807940603,
+    "conclusion": "success",
+    "created_at": "2026-12-21T13:10:28Z",
+    "age_hours_at_preflight": 8.77
+  },
+  "deep_audit": {
+    "run_id": 50908670887,
+    "profile": "deep",
+    "runtime": "both",
+    "combined": {
+      "total": 584,
+      "pass": 76,
+      "attention": 355,
+      "not_tested": 153,
+      "with_sources": 206
+    },
+    "preflight": "pass",
+    "native_controls": {
+      "total": 64,
+      "pass": 14,
+      "attention": 36,
+      "not_tested": 14,
+      "with_sources": 24
+    },
+    "sources_en": {
+      "compiled_baseline_revision": "ad47b6255671b76f",
+      "mapping_revisions_used": ["ff15f33f77033759"],
+      "aiometadata": {
+        "pass": 16,
+        "total": 19,
+        "non_pass": ["apothecary-2-1-beta", "your-name-beta", "jjk-1-1-beta"]
+      },
+      "xperience": {
+        "pass": 16,
+        "total": 19,
+        "non_pass": ["apothecary-2-1-beta", "your-name-beta", "jjk-1-1-beta"]
+      }
+    },
+    "vodix_input": {
+      "vodix_passed": 12,
+      "vodix_total": 12,
+      "coflix_passed": 12,
+      "coflix_total": 12,
+      "fr_batch_nuvio_catalog_passed": 12,
+      "fr_batch_nuvio_catalog_total": 12,
+      "fr_batch_cinemeta_passed": 0
+    },
+    "catalogue_mirrors": {
+      "purestream.cc": { "inventories": 0, "match_none": 0, "http_failures": 22 },
+      "movix.free": { "inventories": 12, "match_none": 0, "http_failures": 0 },
+      "nakios.live": { "inventories": 18, "match_none": 0, "http_failures": 0 }
+    }
+  },
+  "apothecary_s3e1_beta_plugin_check": {
+    "tmdb_id": 220542,
+    "season": 3,
+    "episode": 1,
+    "anilist_id": 195516,
+    "mapping_revision": "ff15f33f77033759",
+    "mobile": { "sources": 1, "quality": "1080p", "type": "hls", "audio": ["ja", "en"], "subtitles": ["en", "fr"], "media_status": 206, "requests": 9, "http_failures": 0 },
+    "tv": { "sources": 1, "quality": "1080p", "type": "hls", "audio": ["ja", "en"], "subtitles": ["en", "fr"], "media_status": 206, "requests": 9, "http_failures": 0 }
+  },
+  "movix_rest_fallback_check": {
+    "dark_knight_155": { "sources": 1, "quality": "1080p", "media_ok": 1, "requests": 6, "advertised": 8, "supported": 3, "unsupported": 5 },
+    "chihiro_129": { "sources": 1, "quality": "720p", "media_ok": 1, "requests": 7, "advertised": 8, "supported": 3, "unsupported": 5 },
+    "matrix_603": { "sources": 0, "advertised": 8, "supported": 3, "unsupported": 5, "matches_movix_free": true },
+    "flash_60735_s1e1": { "sources": 0, "advertised": 4, "supported": 2, "unsupported": 2, "matches_nakios_live": true }
+  },
+  "android_tv_ci_rerun": {
+    "run_id": 49978174100,
+    "job_id": 157147398581,
+    "kotlin_resolution_reproduced": false,
+    "tests_run": 10,
+    "tests_passed": 9,
+    "failed_test": "TvNavigationTest.remoteCanCreateEnAddonChooseManifestAndSaveWithoutRotatingAnimeUrl",
+    "location": "TvNavigationTest.kt:41",
+    "failure_summary": "null-view failure in focused() at TvNavigationTest.kt:41; timing is a likely cause (logs do not establish it is emulator-specific)"
+  },
+  "engine_16": {
+    "sequence": 16,
+    "api": 2,
+    "min_app": 10,
+    "revision": "c98d36ce1af6",
+    "signature_verified": true,
+    "files_matched": 9
+  },
+  "offline_checks": {
+    "node": "536/536",
+    "python": "124/124",
+    "quickjs": "passed on both Mobile and TV",
+    "android_core": "57/57"
+  },
+  "physical_android_tested": false
+}
