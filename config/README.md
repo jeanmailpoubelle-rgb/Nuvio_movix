@@ -267,6 +267,14 @@ membership is not source implementation, episode-order or playback approval.
 `catalogue.directories`; direct `purestream.cc` and the working `nakios.org`
 labelled-table directory remain. No unverified substitute address is configured.
 
+21 December: `purestream.cc` is removed from `catalogue.mirrors` after fresh
+checks and deep audit `50908670887` confirmed Cloudflare HTTP `502` on all
+routes (`0` inventories, `22` failures), absent from `nakios.org/`. Remaining
+mirrors (`nakios.live`, `movix.free`) preserve coverage. `movix.rest` matches
+`movix.free` on movies (`Dark Knight` `1080p`, `Chihiro` `720p`) and TV
+inventories, but `movix.free` is retained until a playable TV episode can be
+confirmed live. `purstream.playbackSite` (`purstream.club`) stays unchanged.
+
 Coflix's episode target stays `native`: FR+beta29 may execute its standard query
 only for a separately proven same-coordinate TMDB input. No target change to
 `nuvio-catalog` or guessed TVDB alternate numbering is introduced.

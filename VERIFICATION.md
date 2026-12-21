@@ -1,5 +1,31 @@
 # Verification
 
+## 2026-12-21 — Sources FR 1.8.37 / FR+ 1.9.0-beta.37 catalogue mirror cleanup
+
+- Removed `https://purestream.cc` from `config/endpoints.json:catalogue.mirrors`
+  (Cloudflare `502` on `/`, `/search/Dark%20Knight`, `/search/Breaking%20Bad`,
+  absent from `nakios.org/`, `0` inventories / `22` failures in deep audit
+  `50908670887`). Remaining mirrors (`nakios.live`, `movix.free`) preserve
+  coverage without wasted fallback requests.
+- `movix.rest` vs. `movix.free` comparison:
+  - Playable movies pass identically on both: **The Dark Knight (`155`)** `1080p`
+    VF (`media_ok: 1/1`, `6` reqs), **Le Voyage de Chihiro (`129`)** `720p` VF
+    (`media_ok: 1/1`, `7` reqs); `Matrix` (`603`) returns identical inventories.
+  - TV episodes (17+ series tested, incl. `Breaking Bad`, `Game of Thrones`,
+    `Stranger Things`, `Reacher` S1E1/S4E1, `Flash` S1E1/S1E2, `Wednesday`,
+    `The Last of Us`, `House of the Dragon`, `Dexter`, `Prison Break`,
+    `Peaky Blinders`, `Vikings`, `Squid Game`) return identical inventories on
+    both mirrors but `0` playable streams here (`uqload.cx`/`uqload.net` read
+    timeouts, `vidzy.org` `404`). Therefore `movix.free` remains default until a
+    playable TV episode is verified live on `movix.rest`.
+- `purstream.playbackSite` (`https://purstream.club`) stays unchanged.
+- Offline checks pass: `npm test` (536/536 Node, build + docs check), Python
+  `unittest` (124/124), QuickJS (`passed on both Mobile and TV`), and Android
+  `:core:test` (57/57).
+- Sources Host note: an authenticated engine-only update (sequence `17`, API
+  `2`, `minApp: 10`) is needed after merge to ship the rebuilt bundles; no new
+  APK is required. Signing and publishing remain pending separate instruction.
+
 ## 2026-11-22 — Android Host 0.1.4 setup errors
 
 - The user's HTTPS manifest/save failure is not yet diagnosed on their device.

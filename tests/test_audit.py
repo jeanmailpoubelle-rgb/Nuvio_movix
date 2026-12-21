@@ -99,7 +99,7 @@ class AuditTests(unittest.TestCase):
     def test_mirror_and_host_inventory_expands_configuration(self):
         self.endpoints['catalogue']['mirrors'].append('https://new.example')
         jobs = self.jobs(integrations=['catalogue-mirrors', 'shared-hosts'])
-        self.assertEqual(8, sum(j['helper'] == 'catalogue-mirror' for j in jobs))
+        self.assertEqual(2 * len(self.endpoints['catalogue']['mirrors']), sum(j['helper'] == 'catalogue-mirror' for j in jobs))
         self.assertEqual(set(self.endpoints['hosts']) | {'lulu'}, {j['value'] for j in jobs if j['helper'] == 'host'})
 
     def test_custom_mapping_references_are_owned_by_extra_and_have_an_isolated_helper(self):

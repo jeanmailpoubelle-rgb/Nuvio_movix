@@ -1,5 +1,20 @@
 # Changes
 
+## 21 December 2026 — Remove failing `purestream.cc` catalogue mirror
+
+- Sources FR `1.8.37` / FR+ `1.9.0-beta.37` remove `https://purestream.cc` from
+  `catalogue.mirrors` after fresh checks and deep audit `50908670887` confirmed
+  Cloudflare HTTP `502` on all routes (`0` inventories, `22` failures), absent
+  from `nakios.org/`. Remaining mirrors (`nakios.live`, `movix.free`) preserve
+  coverage and avoid wasted fallback requests.
+- `movix.rest` passed live movie checks (`Dark Knight` `1080p`, `Chihiro` `720p`)
+  with identical TV inventories to `movix.free`, but `movix.free` stays default
+  until a playable TV episode can be verified live (all tested TV episodes hit
+  `uqload.cx`/`uqload.net` timeouts and `vidzy.org` `404` on both mirrors).
+- `purstream.playbackSite` (`https://purstream.club`) stays unchanged.
+- An engine-only signed Sources Host update (sequence `17`, API `2`, `minApp: 10`)
+  is needed after merge to deliver these rebuilt bundles; no new APK is required.
+
 ## 17 December2026 — Frembed canonical origin refresh
 
 - Sources FR1.8.36 / FR+beta36 use `https://frembed.cv` for API discovery,
