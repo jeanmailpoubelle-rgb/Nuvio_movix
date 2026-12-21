@@ -61,9 +61,11 @@ a passing JVM test is not physical TV evidence. Sources Host0.3.1 now includes F
 
 Latest [dated maintenance findings](investigations/maintenance-2026-12-17.md)
 separate live failures, successful retries and the reviewed website baseline.
-FR1.8.36 / FR+ beta36 move Frembed to `.cv`, updating API URLs and Referer/Origin
-together. The existing Yablom repair and Anime-Sama `.tv` default remain current.
-Engine16 delivers the fix without a new APK.
+FR1.8.37 / FR+ beta37 remove failing `purestream.cc` (Cloudflare 502) from
+`catalogue.mirrors`, keeping `nakios.live`, `movix.free`, and `purstream.club`
+Referer unchanged (FR1.8.36 / +beta36 moved Frembed to `.cv`). The existing
+Yablom repair and Anime-Sama `.tv` default remain current. Engine16 still runs
+on Hosts until a signed engine17 update is published.
 
 For `EN_ORIGIN_CHANGED`, retain the failed run and compare a fresh independent
 Standard/Beta check before inferring a domain migration. Live QuickJS summaries
@@ -74,8 +76,8 @@ response bodies, or relax the production origin guard to make a probe pass.
 
 | Scope | Installed code / tooling | What must stay separate |
 | --- | --- | --- |
-| Native FR1.8.36 / Anime-Sama1.2.24 | `main`; shared resolvers/source discovery | Native metadata; no private manifest requirement |
-| Sources FR+1.9.0-beta.36 / Anime-Sama+1.3.0-beta.31 | Canonical + manifests; `audit.py`, configured-input workflow | Per-backend reference mapping and per-entry settings |
+| Native FR1.8.37 / Anime-Sama1.2.24 | `main`; shared resolvers/source discovery | Native metadata; no private manifest requirement |
+| Sources FR+1.9.0-beta.37 / Anime-Sama+1.3.0-beta.31 | Canonical + manifests; `audit.py`, configured-input workflow | Per-backend reference mapping and per-entry settings |
 | Sources EN+0.1.0-beta.23 | Own manifest, `sources-en-maintenance.json`, `verify_sources_en.py` | AniBridge mapping, ani.zip veto, independent Standard/Beta playback |
 | Settings diagnostics | Episode diagnostic and EN diagnostic manifests/entries | Informational rows, never successful media |
 

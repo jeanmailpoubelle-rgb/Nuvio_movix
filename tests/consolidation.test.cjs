@@ -68,10 +68,11 @@ test('directory outage and a parked candidate still allow a known mirror to reco
         {path: '/3/', body: metadata}, {path: 'https://nakios.live/search/', status: 503},
         {path: 'https://nakios.org/', body: '<tr><td>Catalogue <a href="https://nakios.parked-example/">Open</a></td></tr>'},
         {path: 'https://nakios.parked-example/search/', body: '<html>Buy this domain</html>'},
-        ...catalogueRoutes('https://purestream.cc'),
+        ...catalogueRoutes('https://movix.free'),
     ], {preferCatalogue: true});
     assert.equal((await h.run('603', 'movie')).length, 1);
     assert.equal(h.calls.length, 6);
+    assert.ok(!h.calls.some(call => call.url.includes('purestream.cc')));
     assert.ok(!h.calls.some(call => call.url.includes('purstream.org')));
 });
 test('healthy catalogue lookups do not consult directories or duplicate mirrors', async () => {
