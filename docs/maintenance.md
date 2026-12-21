@@ -69,7 +69,7 @@ Signed **engine 17** is live on `main` (release commit `8950759`, source
 `8ee5a97`, `api: 2` / `minApp: 10`; RSA-SHA256 `Verified OK` and 9/9 remote
 immutable hashes matched; no new APK). GitHub returned HTTP `403` on the Actions
 secrets public-key endpoint, so `HOST_ENGINE_SIGNING_KEY` was not enrolled and
-signing completed locally. Users can tap **Check engine updates**; automatic
+signing completed locally. Users can tap **Check for engine updates**; automatic
 checks run at startup or on use after the six-hour cooldown, so waiting alone
 won't trigger an update. Permanent Apothecary S3E1 Beta case coverage and the
 `TvNavigationTest.kt:41` focus fix remain tracked as separate follow-ups.

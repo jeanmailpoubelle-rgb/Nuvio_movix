@@ -10,7 +10,7 @@
   9/9 hashes distants vérifiés. GitHub a renvoyé HTTP `403` sur l'endpoint de
   clé publique des secrets Actions, donc `HOST_ENGINE_SIGNING_KEY` n'a pas été
   enregistré et la signature a été faite localement. Les utilisateurs peuvent
-  appuyer sur **Check engine updates** ; les vérifications automatiques ont lieu
+  appuyer sur **Check for engine updates** ; les vérifications automatiques ont lieu
   au démarrage ou à l'utilisation après le délai de six heures, donc attendre
   seul ne déclenche pas de mise à jour. Le cas permanent Apothicaire S3E1 Beta
   et le correctif de focus `TvNavigationTest.kt:41` restent des suivis séparés.

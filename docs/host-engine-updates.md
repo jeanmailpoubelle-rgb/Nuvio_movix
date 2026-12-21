@@ -166,6 +166,7 @@ The published manifest verifies cleanly against `hosted-engines/release-public.p
 match. GitHub returned HTTP `403` on the Actions secrets public-key endpoint,
 so `HOST_ENGINE_SIGNING_KEY` was not enrolled and signing completed locally.
 
-Users can tap **Check engine updates** in Sources Host to install engine 17
-immediately. Automatic checks run at startup or on use after the six-hour
-cooldown, so waiting alone won't trigger an update.
+Users can tap **Check for engine updates** in Sources Host to check for and
+download engine 17 without waiting for the automatic check. Automatic checks
+run at startup or on use after the six-hour cooldown, so waiting alone won't
+trigger an update.
