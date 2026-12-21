@@ -1,6 +1,19 @@
-# Handoff — mis à jour le 17 décembre 2026
+# Handoff — mis à jour le 21 décembre 2026
 
 ## État et décisions
+
+- [Maintenance du 21 décembre](investigations/maintenance-2026-12-21.md) : passe
+  sans changement de code ni de version sur `3a2dd3f` (moteur signé16 vérifié
+  9/9 hashes). Le job quotidien `50807940603` et le preflight `movix.dog` passent.
+  L'audit complet (`50908670887`, 584 sondes : 76 pass, 355 attention, 153 not
+  tested, 206 avec sources) confirme Yablom 18/18, Vodix/Coflix 12/12 et EN
+  16/19 par adaptateur (Hunter Beta et From Far Away passent ; Apothicaire S3E1
+  passe aussi directement sur le bundle Beta Mobile et TV ; JJK S1 reste `off:true`).
+  `movix.rest` est validé via `catalogueFallback` (Dark Knight 1080p, Chihiro
+  720p) ; `purstream.club` est conservé en Referer ; `purestream.cc` renvoie 502
+  (22 échecs, 0 inventaire). Le rerun `tv-navigation` (`49978174100`) passe la
+  résolution Kotlin `2.4.21` (9/10 tests ; 1 race focus connue à
+  `TvNavigationTest.kt:41`).
 
 - [Maintenance du 17 décembre](investigations/maintenance-2026-12-17.md) : FR1.8.36 /
   +beta36 passent Frembed à `.cv` pour corriger les403 liés au Referer après
