@@ -49,7 +49,7 @@ function seekRedirectSources(root, file, ctx) {
                 var keys=['tiktok','hls','direct'];
                 for(var i=0;i<keys.length;i++) {
                     var url=asUrl(decoded.stream[keys[i]],'',false);
-                    if(url) {event('seek-migration',{from:root,to:base,protocol:'public-header-cbc'});return [{url:url,format:'m3u8',headers:headers,subtitles:normalizeSubtitles(info.data.subtitles,target,headers,true)}];}
+                    if(url) {event('seek-migration',{from:root,to:base,protocol:'public-header-cbc'});return [{url:url,format:'m3u8',headers:headers,subtitles:normalizeSubtitles(info.data.subtitles,target,headers,true),seekStartupCheck:true}];}
                 }
                 return [];
             });

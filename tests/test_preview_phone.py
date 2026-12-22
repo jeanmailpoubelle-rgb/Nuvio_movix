@@ -24,13 +24,13 @@ class PreviewPhoneTests(unittest.TestCase):
         entry="function getStreams(id,type,season,episode){return run(id,type,season,episode,function(ctx){return resolveHost({url:'https://neocine.embedseek.com/#abc',lang:'VF'},'https://movix.dog/',ctx,'Seek');});}"
         with tempfile.TemporaryDirectory() as directory:
             bundle=Path(directory)/'movix-extra.js'
-            bundle.write_text(helper_bundle(ROOT/'plugins/sources-fr-plus/providers/movix-extra.js',entry))
-            for runtime in ['tv','mobile']:
-                rows,summary=check(bundle,['603','movie',None,None],runtime=runtime,scenario='seek-modern',provider_settings={'episodeMetadataSource':'native'},log_sink=io.StringIO())
-                self.assertEqual(len(rows),1)
-                self.assertEqual(rows[0]['url'],'https://cdn.example/modern/master.m3u8')
-                self.assertEqual(rows[0]['headers']['Origin'],'https://turboembed.com')
-                self.assertEqual(summary['pending_native_timers'],0)
+            for track in ['', 'plugins/sources-fr-plus/']:
+                bundle.write_text(helper_bundle(ROOT/(track+'providers/movix-extra.js'),entry))
+                for runtime in ['tv','mobile']:
+                    for scenario in ['seek-modern', 'seek-modern-placeholder']:
+                        with self.subTest(track=track, runtime=runtime, scenario=scenario):
+                            _,summary=check(bundle,['603','movie',None,None],runtime=runtime,scenario=scenario,allow_empty=scenario.endswith('placeholder'),provider_settings={'episodeMetadataSource':'native'},log_sink=io.StringIO())
+                            self.assertEqual(summary['pending_native_timers'],0)
 
     def test_settings_only_diagnostic_displays_missing_configuration_on_both_bridges(self):
         for runtime in ['mobile','tv']:

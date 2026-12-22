@@ -70,7 +70,7 @@ def fixture_response(provider, url, scenario):
         if '/hls/grant/master.m3u8?' in url:return '#EXTM3U\n#EXT-X-STREAM-INF:RESOLUTION=3840x2160,BANDWIDTH=22000000\nvideo.m3u8'
         if url.endswith(('/subtitles.json','/external-subtitles')):return []
         raise AssertionError('Unexpected batch-proof request')
-    if scenario == 'seek-modern':
+    if scenario in ('seek-modern', 'seek-modern-placeholder'):
         fixture=json.loads((ROOT/'tests/fixtures/seek-modern.json').read_text())
         if '/api/v1/video?' in url:return {'__fixture_response':{'status':404,'body':''}}
         if '/api/public/resolve?file1=abc' in url:return fixture['mapping']
@@ -79,6 +79,10 @@ def fixture_response(provider, url, scenario):
             assert url.endswith(fixture['token'])
             return {'__fixture_response':{'status':204,'body':'','headers':{'x-tracking':fixture['header']}}}
         if url=='https://cdn.example/modern/master.m3u8':return '#EXTM3U\n#EXT-X-STREAM-INF:BANDWIDTH=1000000,RESOLUTION=1920x1080\nvideo.m3u8'
+        if url=='https://cdn.example/modern/video.m3u8':return '#EXTM3U\n#EXTINF:4,\nsegment.ts'
+        if url=='https://cdn.example/modern/segment.ts':
+            kind, length = ('image/png','70') if scenario.endswith('placeholder') else ('video/mp2t','4096')
+            return {'__fixture_response':{'status':200,'body':'','headers':{'content-type':kind,'content-length':length}}}
         raise AssertionError('Unexpected modern Seek request')
     if scenario.startswith('anime-bridge'):
         f=json.loads((ROOT/'tests/fixtures/anime-bridge.json').read_text())
@@ -653,6 +657,8 @@ def check(provider, args, live=False, scenario='direct', metadata_key='', provid
         if name == 'yablom' and '/home/' in url:
             assert method == 'POST' and body == 'searchword=Matrix'
             assert json.loads(headers_json)['Content-Type'] == 'application/x-www-form-urlencoded'
+        if scenario.startswith('seek-modern') and url.endswith('/segment.ts'):
+            assert method == 'HEAD'
         if not live and (url.endswith('/api/player/resolve') or url == 'https://vidara.to/api/stream'):
             assert method == 'POST'
             payload = json.loads(body)
@@ -792,9 +798,14 @@ def check(provider, args, live=False, scenario='direct', metadata_key='', provid
             assert all(('/api/tmdb/' if scenario.startswith('coflix-batch') else '/api/vodix/') not in url for url in calls) if not accepted else True
         else:
             assert not result
-    elif not live and scenario == 'seek-modern':
-        assert len(result)==1 and result[0]['url']=='https://cdn.example/modern/master.m3u8'
-        assert result[0]['headers']['Origin']=='https://turboembed.com' and len(calls)==5
+    elif not live and scenario in ('seek-modern', 'seek-modern-placeholder'):
+        assert len(calls)==7
+        if scenario.endswith('placeholder'):
+            assert not result
+            assert any(e['stage']=='missing-playlist' and e['data']['reason']=='image-placeholder' for e in resolver_events)
+        else:
+            assert len(result)==1 and result[0]['url']=='https://cdn.example/modern/master.m3u8'
+            assert result[0]['headers']['Origin']=='https://turboembed.com'
     elif not live and scenario == 'aot-input':
         assert result and all(v['url']=='https://cdn.example/aot-4-1.mp4' and '→' not in v.get('size','') for v in result)
     elif not live and scenario == 'input-order-mismatch':
@@ -956,6 +967,7 @@ def probe_media(item):
                 status = response.status
                 body = response.read(65536 if depth < 3 else 1024)
                 final_url = response.url
+                content_range = getattr(response, 'headers', {}).get('Content-Range', '')
             if status not in (200, 206):
                 return dict(ok=False, stage=depth, status=status)
             if body.lstrip().startswith(b'#EXTM3U'):
@@ -973,6 +985,14 @@ def probe_media(item):
                     return dict(ok=False, stage=depth, reason='Not an HLS playlist')
                 if not body or body.lstrip().lower().startswith((b'<!doctype', b'<html')):
                     return dict(ok=False, stage=depth, reason='Empty or HTML body')
+                # Some segment URLs return a complete tiny image with HTTP 206.
+                # An image prefix alone is inconclusive for a larger response.
+                complete = status == 200 or content_range == f'bytes 0-{len(body)-1}/{len(body)}'
+                if complete and len(body) <= 1024:
+                    png = body.startswith(b'\x89PNG\r\n\x1a\n') and body.endswith(b'\x00\x00\x00\x00IEND\xaeB\x60\x82')
+                    webp = body.startswith(b'RIFF') and body[8:12] == b'WEBP' and int.from_bytes(body[4:8], 'little') + 8 == len(body)
+                    if png or webp:
+                        return dict(ok=False, stage=depth, status=status, reason='image-placeholder', sample_bytes=len(body))
                 return dict(ok=True, stage=depth, status=status, sample_bytes=len(body))
         except Exception as error:
             return dict(ok=False, stage=depth, reason=type(error).__name__)

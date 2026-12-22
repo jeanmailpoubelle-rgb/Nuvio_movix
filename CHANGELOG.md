@@ -1,5 +1,14 @@
 # Changes
 
+## 22 December 2026 — SeekStreaming startup and Frembed quality labels
+
+- Sources FR `1.8.38` and FR+ `1.9.0-beta.38` omit migrated SeekStreaming links
+  when the first media segment is a confirmed tiny image placeholder. The
+  check adds at most one variant playlist request and one bodyless HEAD request
+  per candidate, within the existing request budget.
+- Frembed VOE MP4 links no longer advertise an unverified upload resolution.
+  The Interstellar file labeled 1080p was a decodable 1280×720 MP4.
+
 ## 21 December 2026 — Remove failing `purestream.cc` catalogue mirror
 
 - Sources FR `1.8.37` / FR+ `1.9.0-beta.37` remove `https://purestream.cc` from

@@ -226,6 +226,13 @@ function resolveHost(link, referer, ctx, owner) {
                 var output = stream(source, page.url, page.url, prefix);
                 if (output) {
                     Object.defineProperty(output, '_hostFamily', { value: family });
+                    if (family === 'seek' && item.seekStartupCheck) Object.defineProperty(output, '_seekStartupCheck', { value: true });
+                    if (family === 'voe' && owner === 'Frembed' && output.format === 'mp4' && output.quality) {
+                        // Frembed advertises the upload quality; VOE can serve a lower MP4 transcode.
+                        event('quality-hint', { host: origin(page.url), ignored: output.quality, evidence: 'unverified-frembed-voe-mp4' });
+                        delete output.quality;
+                        output.name = streamName(prefix, '', output.language);
+                    }
                     if (family === 'dood' && output.format === 'mp4') {
                         // Upload names/catalogues describe the original release,
                         // not necessarily Dood's served transcode. No MP4 probe.

@@ -1,5 +1,6 @@
 """Deterministic audit coverage, classification, privacy and process-bound checks."""
 import importlib.util
+import base64
 import hashlib
 import io
 import json
@@ -27,6 +28,29 @@ class AuditTests(unittest.TestCase):
 
     def jobs(self, **kwargs):
         return audit.make_jobs(self.registry, self.endpoints, self.manifest, **dict(profile='deep', runtime='both', **kwargs))
+
+    def test_hls_probe_flags_complete_image_even_on_http_206(self):
+        from quickjs_check import probe_media
+
+        png = base64.b64decode('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAACklEQVR4nGNgAAAAAgABSK+kcQAAAABJRU5ErkJggg==')
+
+        def response(body, status, url, content_range=''):
+            stream = io.BytesIO(body)
+            stream.status, stream.url = status, url
+            stream.headers = {'Content-Range': content_range}
+            return stream
+
+        item = {'format': 'm3u8', 'url': 'https://media.example/start.m3u8', 'headers': {}}
+        segment = 'https://media.example/chunk'
+        for total, expected in [(len(png), False), (50000, True)]:
+            with self.subTest(total=total), patch('urllib.request.urlopen', side_effect=[
+                response(b'#EXTM3U\n#EXTINF:4,\nchunk\n', 200, item['url']),
+                response(png, 206, segment, f'bytes 0-{len(png)-1}/{total}'),
+            ]):
+                result = probe_media(item)
+                self.assertEqual(result['ok'], expected)
+                if not expected:
+                    self.assertEqual(result['reason'], 'image-placeholder')
 
     def test_unsupported_hosts_stay_visible_even_when_another_stream_works(self):
         events=[{'stage':'extra-inventory','data':{'unsupported':{'newhost.example':1,'https://bad.example/private?token=x':1,'zero.example':0}}}]

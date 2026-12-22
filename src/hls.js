@@ -65,19 +65,59 @@ function primeHlsMetadata(item, response, ctx) {
     var key = hlsKey(item);
     if (!ctx.hlsMetadata[key]) ctx.hlsMetadata[key] = Promise.resolve(reportHlsTracks(hlsTracks(response.body, response.url, item.headers)));
 }
+function seekStartupPlaceholder(master, headers, ctx) {
+    function uris(playlist) {
+        return playlist.body.split(/\r?\n/).map(function (line) { return line.trim(); }).filter(function (line) {
+            return line && line.charAt(0) !== '#';
+        });
+    }
+    function checkSegment(playlist) {
+        // A byte-range or encrypted segment cannot be inferred from whole-file HEAD.
+        if (!/^\s*#EXTM3U\b/.test(playlist.body) || !/^#EXTINF:/m.test(playlist.body) ||
+            /^#EXT-X-(?:BYTERANGE|KEY):/m.test(playlist.body)) return false;
+        var first = uris(playlist)[0];
+        var url = first && asUrl(first, playlist.url, false);
+        if (!url || !/^https:\/\//.test(url)) return false;
+        return request(url, '', 'Seek startup segment', ctx, headers, {method:'HEAD'}).then(function (response) {
+            var read = response.headers && response.headers.get;
+            if (typeof read !== 'function') return false;
+            var type = String(response.headers.get('content-type') || '').split(';')[0].trim();
+            var length = String(response.headers.get('content-length') || '');
+            return /^image\/(?:png|webp)$/i.test(type) && /^[1-9]\d{0,3}$/.test(length) && Number(length) <= 1024;
+        });
+    }
+    return Promise.resolve().then(function () {
+        if (!/^#EXT-X-STREAM-INF:/m.test(master.body)) return checkSegment(master);
+        var variants = uris(master);
+        // One failed rendition cannot establish that a multi-variant master is bad.
+        var url = variants.length === 1 && asUrl(variants[0], master.url, false);
+        if (!url || !/^https:\/\//.test(url)) return false;
+        return request(url, '', 'Seek startup playlist', ctx, headers).then(checkSegment);
+    }).catch(function () { return false; });
+}
 function enrichHlsStreams(values, ctx) {
-    if (settings().inspectHls === false) return Promise.resolve(values);
+    var inspectTracks = settings().inspectHls !== false;
     var unavailable = [];
     // Request-local only: never cache signed media URLs between lookups. Inspect
     // even when captions already exist; subtitle presence says nothing about audio.
     ctx.hlsMetadata = ctx.hlsMetadata || {};
-    var candidates = values.filter(function (item) { return item && item.format === 'm3u8'; });
+    var candidates = values.filter(function (item) { return item && item.format === 'm3u8' && (inspectTracks || item._seekStartupCheck); });
     return Promise.all(candidates.map(function (item) {
-        var key = hlsKey(item);
+        var key = hlsKey(item) + (item._seekStartupCheck ? ':seek-startup' : '');
         if (!ctx.hlsMetadata[key]) ctx.hlsMetadata[key] = request(item.url, '', 'HLS tracks', ctx, item.headers).then(function (response) {
-            return reportHlsTracks(hlsTracks(response.body, response.url, item.headers));
+            var tracks = hlsTracks(response.body, response.url, item.headers);
+            if (!item._seekStartupCheck) return reportHlsTracks(tracks);
+            return seekStartupPlaceholder(response, item.headers, ctx).then(function (placeholder) {
+                if (placeholder) {
+                    var error = new Error('Seek startup segment is an image placeholder');
+                    error.imagePlaceholder = true;
+                    throw error;
+                }
+                return reportHlsTracks(tracks);
+            });
         });
         return ctx.hlsMetadata[key].then(function (tracks) {
+            if (!inspectTracks) return;
             var suffix = (item.quality ? ' | ' + item.quality : '') + (item.language ? ' | ' + item.language : '');
             var prefix = suffix ? item.name.slice(0, -suffix.length) : item.name;
             var subtitles = normalizeSubtitles((item.subtitles || []).concat(tracks.subtitles), item.url, item.headers);
@@ -102,7 +142,7 @@ function enrichHlsStreams(values, ctx) {
             // A readable playlist with unknown optional metadata still qualifies.
             unavailable.push(item);
             event('missing-playlist', { host: origin(item.url), status: error.invalidPlaylist ? 200 : error.status || 0,
-                reason: error.invalidPlaylist ? 'not-an-hls-playlist' : error.status ? 'unavailable' : 'request-failed' });
+                reason: error.imagePlaceholder ? 'image-placeholder' : error.invalidPlaylist ? 'not-an-hls-playlist' : error.status ? 'unavailable' : 'request-failed' });
             log(message(error));
         });
     })).then(function () { return values.filter(function (item) { return unavailable.indexOf(item) < 0; }); });
