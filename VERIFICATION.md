@@ -1,5 +1,24 @@
 # Verification
 
+## 2026-12-22 — SeekStreaming startup and Frembed VOE MP4 labels
+
+Both released-configuration bundles were rebuilt and exercised through the
+literal Mobile entry points. For Interstellar (TMDB 157336), Movix / Extra
+suppressed the migrated SeekStreaming 1080p VF candidate with
+`image-placeholder`. Its first segment returned a complete 70-byte PNG.
+The Dark Knight control retained its candidate when HEAD returned 405. That
+control confirms the fallback behavior and does not establish playback.
+
+The Interstellar Frembed VOE MP4 that carried a 1080p label yielded two decoded
+frames from a bounded local sample. Its actual resolution was 1280×720. The
+rebuilt stable and FR+ entries both retained the MP4 without the 1080p label.
+Its front metadata box was approximately 7.7 MB, which may contribute to
+startup latency. No new request is made for Frembed.
+
+536 Node tests, 125 Python tests, generated bundles, documentation and both
+literal runtime suites passed. Continuous playback on a device remains
+unverified by these probes.
+
 ## 2026-12-21 — Sources FR 1.8.37 / FR+ 1.9.0-beta.37 catalogue mirror cleanup
 
 - Removed `https://purestream.cc` from `config/endpoints.json:catalogue.mirrors`

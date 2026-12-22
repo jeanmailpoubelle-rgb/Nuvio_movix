@@ -1020,6 +1020,14 @@ ignored ranges and unreadable initialization remain unverified. Encrypted ranges
 are reported without an unearned codec claim; no key fetching is added.
 Vodix's audit also checks its advertised French/English audio renditions through
 the same verifier. Other FR policies and production request counts are unchanged.
+The sampled media probe flags a complete tiny PNG or WebP response as
+`image-placeholder` even if it returns HTTP206. An image prefix in a partial
+range is inconclusive. A passing sample still establishes limited media access
+and does not establish successful player startup or continuous playback.
+For migrated SeekStreaming links, production also suppresses a single-variant
+or direct HLS playlist whose first segment reports a PNG or WebP content type
+and a file size of at most 1 KiB on HEAD. It does not sample the media body,
+reject ambiguous results, or change other source families.
 
 A daily run's success must include completed validation/regression/publication/
 compatibility steps; a green run with skipped updater work does not pass preflight.

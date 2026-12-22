@@ -3,7 +3,7 @@
  */
 (function () {
 'use strict';
-var PROVIDER_NAME = "French Catalogue / Vidzy", PROVIDER_ID = "nakios-tv", VERSION = "1.9.0-beta.37";
+var PROVIDER_NAME = "French Catalogue / Vidzy", PROVIDER_ID = "nakios-tv", VERSION = "1.9.0-beta.38";
 var INPUT_METADATA_ENABLED = true;
 var PREVIEW_INPUT_REQUIRED = false;
 var ENDPOINTS = {"catalogue":{"vidzy":"https://vidzy.org","lulu":["https://livavid.sbs","https://lulustream.com","https://luluvdo.com","https://luluvdoo.com","https://luluvid.com"],"mirrors":["https://nakios.live","https://movix.free"],"directories":[{"url":"https://nakios.org/","brand":"nakios","parser":"labelled-table"}]},"purstream":{"wrapperApi":"https://api.movix.dog","wrapperSite":"https://movix.dog","directApi":"https://api.purstream.id/api/v1","playbackSite":"https://purstream.club","status":"https://purstream.wiki/api/status"},"frembed":{"base":"https://frembed.cv"},"hosts":{"vidzy":["vidzy.org","vidzy.cc","vidzy.live","vidzy.lol"],"voe":["voe.*","tubeless.*","simpulum.*","urochs.*","nathanfromsubject.*","yip.su","metagnath.*","donaldlineelse.*","charlestoughrace.*","jeremyparticipantanything.*","magasavor.net","susanexpectcare.com","derricknationtop.com","caseyseemavoid.com"],"dood":["dood.*","d000d.*","d0000d.*","ds2play.*","ds2video.*","dsvplay.*","vide0.net","myvidplay.*","playmogo.*","dooodster.com","doodstream.com"],"uqload":["uqload.*"],"vidmoly":["vidmoly.*"],"streamwish":["streamwish.*","wish.*","strwish.*","swdyu.*","swhoi.*","streamhls.*","hgcloud.*","kswplayer.*","uqloads.*","embedwish.*","wishfast.*","sfastwish.*","playerwish.*","hlswish.*"],"mixdrop":["mixdrop.*","mxdrop.*","mdy48tn97.*"],"vidara":["vidara.to","vidara.so"],"seek":["embed4me.com","embedseek.com","embedseek.online","embedseek.xyz","seekplayer.me"],"dropload":["dropload.*","dr0pstream.*"],"sharecloudy":["sharecloudy.com"],"ansembed":["ansembed.*"],"smoothpre":["smoothpre.*"],"sendvid":["sendvid.com"]},"streams":{"minimumResolution":720},"limits":{"requests":24,"elapsedMs":45000,"hostConcurrency":3},"movix":{"directory":"https://movix.online/","mirrors":[{"api":"https://api.movix.cash","site":"https://movix.cash"}],"catalogues":["wiflix","fstream","coflix"],"sites":["https://movix.miami"],"extra":["custom","omega"]},"selection":{"targetSources":3,"hostPriority":["seek","sharecloudy","vidzy","vidara","uqload","voe","lulu","mixdrop","vidmoly","streamwish","dood","dropload"]},"yablom":{"defaultLanguage":"VF","mirrors":[{"site":"https://xatobam.com","search":"https://xatobam.com/1564e60/home/xatobam"},{"site":"https://zagziv.com","search":"https://zagziv.com/65b2ee4/home/zagziv"}],"directories":[{"url":"https://yablom.com/","parser":"brand-address"},{"url":"https://fmhy.net/non-english","parser":"fmhy"}]},"episodeMapping":{"tmdbApi":"https://api.themoviedb.org/3","inputCatalog":"auto","catalog":"https://catalog.nuvio.tv","cinemeta":"https://v3-cinemeta.strem.io","targets":{"custom":"nuvio-catalog","primary":"nuvio-catalog","direct":"nuvio-catalog","backup":"cinemeta","vidzy":"cinemeta","catalogue":"native","frembed":"nuvio-catalog","premium":"native","wiflix":"native","fstream":"native","coflix":"native","omega":"native","swiftflow":"nuvio-catalog","vodix":"native"}},"seek":{"redirectHosts":["turboembed.com"]},"vodix":{"origins":["https://vodix.top"],"maxBits":16,"maxAttempts":524288,"proofMs":8000}};
@@ -2037,6 +2037,13 @@ function resolveHost(link, referer, ctx, owner) {
                 var output = stream(source, page.url, page.url, prefix);
                 if (output) {
                     Object.defineProperty(output, '_hostFamily', { value: family });
+                    if (family === 'seek' && item.seekStartupCheck) Object.defineProperty(output, '_seekStartupCheck', { value: true });
+                    if (family === 'voe' && owner === 'Frembed' && output.format === 'mp4' && output.quality) {
+                        // Frembed advertises the upload quality; VOE can serve a lower MP4 transcode.
+                        event('quality-hint', { host: origin(page.url), ignored: output.quality, evidence: 'unverified-frembed-voe-mp4' });
+                        delete output.quality;
+                        output.name = streamName(prefix, '', output.language);
+                    }
                     if (family === 'dood' && output.format === 'mp4') {
                         // Upload names/catalogues describe the original release,
                         // not necessarily Dood's served transcode. No MP4 probe.
@@ -2134,19 +2141,59 @@ function primeHlsMetadata(item, response, ctx) {
     var key = hlsKey(item);
     if (!ctx.hlsMetadata[key]) ctx.hlsMetadata[key] = Promise.resolve(reportHlsTracks(hlsTracks(response.body, response.url, item.headers)));
 }
+function seekStartupPlaceholder(master, headers, ctx) {
+    function uris(playlist) {
+        return playlist.body.split(/\r?\n/).map(function (line) { return line.trim(); }).filter(function (line) {
+            return line && line.charAt(0) !== '#';
+        });
+    }
+    function checkSegment(playlist) {
+        // A byte-range or encrypted segment cannot be inferred from whole-file HEAD.
+        if (!/^\s*#EXTM3U\b/.test(playlist.body) || !/^#EXTINF:/m.test(playlist.body) ||
+            /^#EXT-X-(?:BYTERANGE|KEY):/m.test(playlist.body)) return false;
+        var first = uris(playlist)[0];
+        var url = first && asUrl(first, playlist.url, false);
+        if (!url || !/^https:\/\//.test(url)) return false;
+        return request(url, '', 'Seek startup segment', ctx, headers, {method:'HEAD'}).then(function (response) {
+            var read = response.headers && response.headers.get;
+            if (typeof read !== 'function') return false;
+            var type = String(response.headers.get('content-type') || '').split(';')[0].trim();
+            var length = String(response.headers.get('content-length') || '');
+            return /^image\/(?:png|webp)$/i.test(type) && /^[1-9]\d{0,3}$/.test(length) && Number(length) <= 1024;
+        });
+    }
+    return Promise.resolve().then(function () {
+        if (!/^#EXT-X-STREAM-INF:/m.test(master.body)) return checkSegment(master);
+        var variants = uris(master);
+        // One failed rendition cannot establish that a multi-variant master is bad.
+        var url = variants.length === 1 && asUrl(variants[0], master.url, false);
+        if (!url || !/^https:\/\//.test(url)) return false;
+        return request(url, '', 'Seek startup playlist', ctx, headers).then(checkSegment);
+    }).catch(function () { return false; });
+}
 function enrichHlsStreams(values, ctx) {
-    if (settings().inspectHls === false) return Promise.resolve(values);
+    var inspectTracks = settings().inspectHls !== false;
     var unavailable = [];
     // Request-local only: never cache signed media URLs between lookups. Inspect
     // even when captions already exist; subtitle presence says nothing about audio.
     ctx.hlsMetadata = ctx.hlsMetadata || {};
-    var candidates = values.filter(function (item) { return item && item.format === 'm3u8'; });
+    var candidates = values.filter(function (item) { return item && item.format === 'm3u8' && (inspectTracks || item._seekStartupCheck); });
     return Promise.all(candidates.map(function (item) {
-        var key = hlsKey(item);
+        var key = hlsKey(item) + (item._seekStartupCheck ? ':seek-startup' : '');
         if (!ctx.hlsMetadata[key]) ctx.hlsMetadata[key] = request(item.url, '', 'HLS tracks', ctx, item.headers).then(function (response) {
-            return reportHlsTracks(hlsTracks(response.body, response.url, item.headers));
+            var tracks = hlsTracks(response.body, response.url, item.headers);
+            if (!item._seekStartupCheck) return reportHlsTracks(tracks);
+            return seekStartupPlaceholder(response, item.headers, ctx).then(function (placeholder) {
+                if (placeholder) {
+                    var error = new Error('Seek startup segment is an image placeholder');
+                    error.imagePlaceholder = true;
+                    throw error;
+                }
+                return reportHlsTracks(tracks);
+            });
         });
         return ctx.hlsMetadata[key].then(function (tracks) {
+            if (!inspectTracks) return;
             var suffix = (item.quality ? ' | ' + item.quality : '') + (item.language ? ' | ' + item.language : '');
             var prefix = suffix ? item.name.slice(0, -suffix.length) : item.name;
             var subtitles = normalizeSubtitles((item.subtitles || []).concat(tracks.subtitles), item.url, item.headers);
@@ -2171,7 +2218,7 @@ function enrichHlsStreams(values, ctx) {
             // A readable playlist with unknown optional metadata still qualifies.
             unavailable.push(item);
             event('missing-playlist', { host: origin(item.url), status: error.invalidPlaylist ? 200 : error.status || 0,
-                reason: error.invalidPlaylist ? 'not-an-hls-playlist' : error.status ? 'unavailable' : 'request-failed' });
+                reason: error.imagePlaceholder ? 'image-placeholder' : error.invalidPlaylist ? 'not-an-hls-playlist' : error.status ? 'unavailable' : 'request-failed' });
             log(message(error));
         });
     })).then(function () { return values.filter(function (item) { return unavailable.indexOf(item) < 0; }); });
@@ -2333,7 +2380,7 @@ function seekRedirectSources(root, file, ctx) {
                 var keys=['tiktok','hls','direct'];
                 for(var i=0;i<keys.length;i++) {
                     var url=asUrl(decoded.stream[keys[i]],'',false);
-                    if(url) {event('seek-migration',{from:root,to:base,protocol:'public-header-cbc'});return [{url:url,format:'m3u8',headers:headers,subtitles:normalizeSubtitles(info.data.subtitles,target,headers,true)}];}
+                    if(url) {event('seek-migration',{from:root,to:base,protocol:'public-header-cbc'});return [{url:url,format:'m3u8',headers:headers,subtitles:normalizeSubtitles(info.data.subtitles,target,headers,true),seekStartupCheck:true}];}
                 }
                 return [];
             });
