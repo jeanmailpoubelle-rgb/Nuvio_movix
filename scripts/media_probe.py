@@ -5,10 +5,12 @@ import re
 import shutil
 import subprocess
 import tempfile
+import time
 import urllib.parse
 import urllib.request
 
 LIMIT=262144
+DECODE_LIMIT = 8 * 1024 * 1024
 
 def attrs(line):
     return {k:a or b for k,a,b in re.findall(r'([A-Z0-9-]+)=(?:"([^"]*)"|([^,]*))',line)}
@@ -20,8 +22,8 @@ def byte_range(value):
     if length>2**53 or start>2**53:raise ValueError('byte-range-too-large')
     return start,length
 
-def read_range(url,headers,start,length):
-    size=min(length,LIMIT);end=start+size-1
+def read_range(url,headers,start,length,limit=LIMIT):
+    size=min(length,limit);end=start+size-1
     with urllib.request.urlopen(urllib.request.Request(url,headers={**headers,'Range':f'bytes={start}-{end}'}),timeout=12) as response:
         raw=response.read(size+1);status=response.status
         content=response.headers.get('Content-Range','')
@@ -29,6 +31,112 @@ def read_range(url,headers,start,length):
     if status!=206 or not match or int(match[1])!=start or int(match[2])!=end or len(raw)!=size:
         raise ValueError('byte-range-not-honored')
     return raw
+
+
+def decode_video_sample(data, complete):
+    """Decode only local bytes. Force a media demuxer and disallow network protocols."""
+    executable = shutil.which('ffmpeg')
+    if not executable:
+        return dict(status='unverified', reason='ffmpeg-unavailable')
+    if boxes(data):
+        demuxer = 'mp4'
+    elif len(data) > 376 and data[0] == data[188] == data[376] == 0x47:
+        demuxer = 'mpegts'
+    else:
+        return dict(status='unverified', reason='unrecognized-video-container')
+    try:
+        process = subprocess.run(
+            [executable, '-hide_banner', '-nostdin', '-v', 'error', '-xerror', '-max_alloc', '67108864',
+             '-protocol_whitelist', 'pipe', '-threads', '1', '-f', demuxer,
+             '-i', 'pipe:0', '-map', '0:v:0', '-frames:v', '3',
+             '-progress', 'pipe:1', '-f', 'null', '-'],
+            input=data, stdout=subprocess.PIPE, stderr=subprocess.DEVNULL, timeout=12,
+        )
+    except subprocess.TimeoutExpired:
+        return dict(status='unverified', reason='decoder-timeout')
+    frames = max((int(n) for n in re.findall(rb'^frame=([0-9]+)',process.stdout,re.M)),default=0)
+    if frames >= 3 and process.returncode == 0:
+        return dict(status='decoded', frames=frames)
+    return dict(status='failed' if complete else 'unverified', frames=frames,
+                reason='video-decode-failed' if complete else 'bounded-video-sample-inconclusive')
+
+
+def probe_video_start(item):
+    """Fetch one startup sample for an explicitly selected maintenance case."""
+    started = time.monotonic()
+    stage = 'playlist' if item.get('format') == 'm3u8' else 'media'
+
+    def read(url, limit, ranged=False):
+        if urllib.parse.urlsplit(url).scheme != 'https':
+            raise ValueError('unsupported-media-url')
+        headers = item['headers']
+        if ranged:
+            headers = {**headers, 'Range': f'bytes=0-{limit - 1}'}
+        with urllib.request.urlopen(urllib.request.Request(url,headers=headers),timeout=10) as response:
+            data = response.read(limit + 1)
+            whole_range = response.headers.get('Content-Range') == f'bytes 0-{len(data)-1}/{len(data)}'
+            complete = len(data) <= limit and (response.status == 200 or response.status == 206 and whole_range)
+            return data[:limit], response.url, complete
+
+    def media(url, span, limit):
+        if urllib.parse.urlsplit(url).scheme != 'https':
+            raise ValueError('unsupported-media-url')
+        if span:
+            start,length = byte_range(span)
+            return read_range(url,item['headers'],start,length,limit), length <= limit
+        data,_,complete = read(url,limit)
+        return data,complete
+
+    try:
+        if item['format'] == 'mp4':
+            sample,_,complete = read(item['url'],DECODE_LIMIT,ranged=True)
+        elif item['format'] == 'm3u8':
+            url = item['url']
+            for _ in range(3):
+                raw,base,complete = read(url,LIMIT)
+                lines = [line.strip() for line in raw.decode('utf-8-sig').splitlines() if line.strip()]
+                if not complete or not lines or lines[0] != '#EXTM3U':
+                    return dict(status='unverified',reason='playlist-invalid-or-oversized',stage=stage)
+                if any(line.startswith('#EXT-X-SESSION-KEY:') and attrs(line).get('METHOD') != 'NONE'
+                       for line in lines):
+                    return dict(status='unverified',reason='encrypted-media-not-sampled',stage=stage)
+                variants = [lines[i+1] for i,line in enumerate(lines[:-1])
+                            if line.startswith('#EXT-X-STREAM-INF:') and not lines[i+1].startswith('#')]
+                if not variants:
+                    break
+                url = urllib.parse.urljoin(base,variants[0])
+            else:
+                return dict(status='unverified',reason='playlist-nesting-limit',stage=stage)
+            initialization,span = {},None
+            for line in lines[1:]:
+                if line.startswith('#EXT-X-KEY:') and attrs(line).get('METHOD') != 'NONE':
+                    return dict(status='unverified',reason='encrypted-media-not-sampled',stage=stage)
+                if line.startswith('#EXT-X-MAP:'):
+                    initialization = attrs(line)
+                elif line.startswith('#EXT-X-BYTERANGE:'):
+                    span = line.partition(':')[2]
+                elif not line.startswith('#'):
+                    stage = 'media'
+                    init = b''
+                    if initialization:
+                        init,init_complete = media(urllib.parse.urljoin(base,initialization['URI']),initialization.get('BYTERANGE'),LIMIT)
+                        if not init_complete:
+                            return dict(status='unverified',reason='initialization-inconclusive',stage=stage)
+                    fragment,complete = media(urllib.parse.urljoin(base,line),span,DECODE_LIMIT-len(init))
+                    sample = init + fragment
+                    break
+            else:
+                return dict(status='unverified',reason='empty-media-playlist',stage=stage)
+        else:
+            return dict(status='unverified',reason='format-not-supported',stage=stage)
+        fetched = round(time.monotonic()-started,2)
+        return {**decode_video_sample(sample,complete),'stage':'decode',
+                'sample_bytes':len(sample),'fetch_seconds':fetched}
+    except urllib.error.HTTPError as error:
+        return dict(status='blocked' if error.code in (401,403,429) else 'failed',
+                    reason='media-http-error',http_status=error.code,stage=stage)
+    except (OSError,ValueError,KeyError) as error:
+        return dict(status='unverified',reason=type(error).__name__,stage=stage)
 
 def boxes(data):
     names=[];offset=0
