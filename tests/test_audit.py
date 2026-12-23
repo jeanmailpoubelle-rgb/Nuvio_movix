@@ -5,6 +5,7 @@ import hashlib
 import io
 import json
 import os
+import shutil
 from pathlib import Path
 import subprocess
 import sys
@@ -28,6 +29,36 @@ class AuditTests(unittest.TestCase):
 
     def jobs(self, **kwargs):
         return audit.make_jobs(self.registry, self.endpoints, self.manifest, **dict(profile='deep', runtime='both', **kwargs))
+
+    @unittest.skipUnless(shutil.which('ffmpeg'), 'FFmpeg is optional for offline checks')
+    def test_video_start_decodes_a_local_hls_segment_and_declines_encrypted_media(self):
+        from media_probe import probe_video_start
+
+        video = subprocess.run(
+            ['ffmpeg','-v','error','-f','lavfi','-i','testsrc2=size=64x64:rate=25',
+             '-frames:v','8','-c:v','mpeg2video','-f','mpegts','pipe:1'],
+            check=True,capture_output=True,timeout=10,
+        ).stdout
+        url = 'https://media.example/start.m3u8'
+
+        def response(body, target):
+            stream = io.BytesIO(body)
+            stream.status,stream.url,stream.headers = 200,target,{}
+            return stream
+
+        item = {'format':'m3u8','url':url,'headers':{}}
+        with patch('urllib.request.urlopen',side_effect=[
+            response(b'#EXTM3U\n#EXTINF:4,\nchunk.ts\n',url),
+            response(video,'https://media.example/chunk.ts'),
+        ]):
+            result = probe_video_start(item)
+            self.assertEqual((result['status'],result['frames']),('decoded',3))
+        with patch('urllib.request.urlopen',return_value=response(
+            b'#EXTM3U\n#EXT-X-KEY:METHOD=AES-128,URI="key"\n#EXTINF:4,\nchunk.ts\n',url
+        )) as fetch:
+            result = probe_video_start(item)
+            self.assertEqual(result['reason'],'encrypted-media-not-sampled')
+            self.assertEqual(fetch.call_count,1)
 
     def test_hls_probe_flags_complete_image_even_on_http_206(self):
         from quickjs_check import probe_media

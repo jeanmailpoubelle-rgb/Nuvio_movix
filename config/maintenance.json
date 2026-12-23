@@ -1,6 +1,13 @@
 {
   "cases": [
     {
+      "id": "interstellar-playback",
+      "title": "Interstellar",
+      "args": ["157336", "movie", null, null],
+      "profiles": [],
+      "providers": ["vodix", "frembed-hosts", "movix-extra"]
+    },
+    {
       "id": "hxh-primary-72",
       "title": "Hunter x Hunter S2E72 \u2014 separator identity (primary)",
       "args": [
@@ -1606,6 +1613,7 @@
       "apothecary-voe-inline-source-9"
     ],
     "vodix": [
+      "interstellar-playback",
       "vodix-hp7",
       "vodix-got-1-1",
       "vodix-empty-avengers",

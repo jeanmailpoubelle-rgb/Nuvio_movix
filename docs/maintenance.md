@@ -16,8 +16,9 @@ Codex Cloud can use this repository without the original conversation or sibling
 checkouts. Start with this prompt:
 
 > Check this repository's plugins for broken domains, API endpoints and video resolvers. Follow
-> AGENTS.md and docs/maintenance.md. Run the deep audit on TV 1.0.0 and Mobile,
-> investigate findings and uncovered resolvers, fix demonstrated problems, preserve
+> AGENTS.md and docs/maintenance.md. Run normal maintenance on TV 1.0.0 and Mobile
+> by default, using deep maintenance for release checks or broad regressions.
+> Investigate findings and uncovered resolvers, fix demonstrated problems, preserve
 > speed, and run the required checks. Report blocked or untested paths honestly.
 > Commit and push verified changes to a branch and open a PR.
 
@@ -56,6 +57,42 @@ actual Hunter IMDb request with existing private Actions secrets. Signed GitHub
 releases and unsigned CI artifacts are different; never publish signing keys.
 Phone/TV installation, foreground recovery and playback need device acceptance;
 a passing JVM test is not physical TV evidence. Sources Host0.3.1 now includes FR and EN; keep the historical prototype evidence separate.
+
+## Normal and deep maintenance
+
+Use the **Upstream health audit** workflow for either tier. Select **smoke**
+for normal maintenance and **deep** for release checks, a reported regression
+across titles, or after changing a provider, its domain, or episode mapping.
+Keep both runtimes selected unless a report concerns just one.
+
+| Scope | Normal (smoke) | Deep |
+| --- | --- | --- |
+| Repo and delivery | Generated build, docs, offline tests, both Nuvio wrappers, actual scheduled mapping validation/publication and deployed Movix preflight | Same gates; also compare the affected public manifests and verify signed engine files before a release |
+| Live discovery and mapping | Representative installed entries, native controls, EN Standard/Beta with both saved adapters, and scoped Vodix/Coflix/FR input checks | Full entry matrix with more movie, episode and catalogue arrangements, isolated backends and recovery routes, full configured EN inventory |
+| Media | HLS and bounded media samples, captions, Vodix preferred-audio checks, and a separate video startup sample for representative cases | Same startup controls; add the changed provider, user-reported title and a known-good comparison with `--decode` |
+| Device acceptance | Record matching user observations when available | Check time to first picture, seek/resume, audio/subtitle selection and the affected Nuvio player on a real device when the change touches those paths |
+
+The separate `playback-*` artifacts cover Interstellar via Vodix, Frembed and
+Movix Extra plus a Vodix episode control. For each probe they decode up to two
+visible links, preferring different formats when available. They read at most
+8 MiB of video and initialization bytes per link and attempt three frames
+with local FFmpeg. They report **decoded**, **failed**, **blocked**, or
+**unverified** separately from discovery; missing links and omitted siblings
+stay visible. A Seek link correctly rejected by the plugin is absent from the
+returned links. A decoded sample is not physical playback, full-file validation,
+or an audio decode. Use the existing audio probes separately. Encrypted or
+unsupported layouts remain unverified and the probe never requests keys.
+
+```sh
+.venv/bin/python scripts/audit.py --skip-offline --case interstellar-playback \
+  --provider frembed-hosts --runtime mobile --decode
+```
+
+In the report, lead with video-start findings, then list discovery, mapping and
+infrastructure failures. Cloud fetch time excludes Android player work, so
+compare it with observed startup time rather than reporting it as playback
+latency. Keep the wide audit for coverage without performing downloads during
+production link discovery.
 
 ## Current maintenance scope — 21 December 2026
 

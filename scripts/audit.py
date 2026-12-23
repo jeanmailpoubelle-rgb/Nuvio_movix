@@ -290,6 +290,24 @@ def worker(job, result_path):
                     streams, summary = check(bundle, job['args'], live=True, allow_empty=True, runtime=job['runtime'],
                                              metadata_key=os.environ.get('NUVIO_TMDB_API_KEY', ''), provider_settings=settings, scraper_id=job.get('scraper_id'))
                     media = [probe_media(s) for s in streams]
+                    video_start = []
+                    if job.get('decode'):
+                        from media_probe import probe_video_start
+                        indices = list(range(min(2,len(streams))))
+                        if len(indices) == 2:
+                            indices[1] = next((i for i in range(1,len(streams))
+                                               if streams[i]['format'] != streams[0]['format']),1)
+                        for index in indices:
+                            stream,sample = streams[index],media[index]
+                            if sample['ok']:
+                                result = probe_video_start(stream)
+                            else:
+                                code = sample.get('status')
+                                result = dict(status='blocked' if code in (401,403,429) else
+                                              'failed' if sample.get('reason') == 'image-placeholder' else 'unverified',
+                                              stage='media-sample', reason=sample.get('reason', 'media-unreachable'),
+                                              http_status=code)
+                            video_start.append(dict(link=index+1, **result))
                     captions = [probe_subtitles(s) for s in streams]
                     audio=[]
                     if job['provider']=='vodix':
@@ -297,11 +315,26 @@ def worker(job, result_path):
                         audio=[probe_audio(s,preferred_languages=['fr','en']) for s in streams]
             status, issues = classify(summary, media, captions, capture.codes, job.get('episode_reference'))
             if any(not a['ok'] for a in audio):status='attention';issues=sorted(set(issues+['preferred-audio-unverified']))
+            if any(v['status'] != 'decoded' for v in video_start):
+                status = 'attention'
+                issues = sorted(set(issues + ['video-start-' + v['status'] for v in video_start if v['status'] != 'decoded']))
             output = dict(id=job['id'], status=status, issues=issues, audio=audio, configuration_mode='aiometadata' if job.get('input_metadata') else 'native-control', discovery=summary,
                           media=media, subtitles=captions,
                           qualities=[s.get('quality', '') for s in streams],
                           production_bundle_sha256=digest(production),
                           scope='temporary-production-helper' if job['helper'] else 'production-entry-point')
+            if job.get('decode'):
+                output['video_start'] = video_start
+                output['video_start_unsampled'] = max(0,len(streams)-len(video_start))
+                if not streams:
+                    codes = [item.get('status') for item in summary.get('http_failures', [])]
+                    events = summary.get('resolver_events', [])
+                    if any(e['stage'] == 'missing-playlist' and e['data'].get('reason') == 'image-placeholder' for e in events):
+                        output['video_start_context'] = 'placeholder filtered before playback'
+                    elif codes and all(code in (401,403,429) for code in codes):
+                        output['video_start_context'] = 'access denied during discovery'
+                    else:
+                        output['video_start_context'] = 'no link to decode'
     except Exception as error:
         output['error_type'] = type(error).__name__
         with result_path.with_suffix('.private.log').open('a') as log:
@@ -351,7 +384,22 @@ def save(report, directory, endpoints):
              'Offline: ' + (', '.join(r['check'] + '=' + r['status'] for r in report['offline']) or 'not run (--skip-offline).'), '',
              'Python HTTP + TV 1.0.0/mobile JS wrappers; no physical Android playback test.', '',
              '| Probe | Status | Findings |', '| --- | --- | --- |']
-    lines += [f"| {r['id']} | {r['status']} | {', '.join(r['issues'] + r.get('observations', [])) or 'Sample passed'} |" for r in report['results']]
+    if report.get('decode'):
+        def summarize_video(result):
+            samples = []
+            for sample in result.get('video_start', []):
+                detail = sample.get('reason') or f"{sample['frames']} frames"
+                if 'fetch_seconds' in sample:
+                    detail += f", sample fetched in {sample['fetch_seconds']}s"
+                samples.append(f"{sample['link']}={sample['status']} ({detail})")
+            return ', '.join(samples) or result.get('video_start_context','not verified')
+
+        lines += [f"| {r['id']} | {r['status']} | "
+                  f"{', '.join(r['issues'] + r.get('observations', [])) or 'Media sample passed'}. "
+                  f"Video start: {summarize_video(r)}"
+                  f"; unsampled returned links: {r.get('video_start_unsampled', 0)} |" for r in report['results']]
+    else:
+        lines += [f"| {r['id']} | {r['status']} | {', '.join(r['issues'] + r.get('observations', [])) or 'Media sample passed'} |" for r in report['results']]
     if report['unsupported_hosts']:
         lines += ['', '## Advertised unsupported hosts', '', 'These are integration candidates, not automatically enabled sources.']
         lines += [f'- {host}: observed in {len(rows)} probes.' for host,rows in report['unsupported_hosts'].items()]
@@ -382,6 +430,7 @@ def main():
     parser.add_argument('--host', action='append', choices=sorted(set(endpoints['hosts']) | {'lulu'}), help='Focus shared-host probes on these families')
     parser.add_argument('--list', action='store_true', help='List planned probes without network access')
     parser.add_argument('--skip-offline', action='store_true', help='Focused recheck after offline tests have passed')
+    parser.add_argument('--decode', action='store_true', help='Check startup on up to two links per selected probe using local FFmpeg; requires --case')
     parser.add_argument('--output', type=Path, help='Fresh output directory; default reports/audit-<UTC timestamp>')
     parser.add_argument('--baseline', type=Path, help='Previous report.json; differences are observations, not fixed catalogue assertions')
     parser.add_argument('--timeout', type=int, default=180, help='Hard timeout per isolated live probe, seconds')
@@ -398,10 +447,15 @@ def main():
         return 0
     if options.timeout < 1 or options.max_seconds < 1:
         parser.error('Timeouts must be positive')
+    if options.decode and not options.case:
+        parser.error('--decode requires explicit --case selection')
     jobs = make_jobs(registry, endpoints, manifest, options.profile, options.runtime, options.provider, options.case,
                      options.integration or (['shared-hosts'] if options.host else None), options.host, options.entry_id)
     if not jobs:
         parser.error('No probes match; choose a supported movie/episode and provider')
+    if options.decode:
+        for job in jobs:
+            job['decode'] = True
     if options.list:
         for job in jobs:
             print(job['id'], '(metadata key required)' if job['needs_key'] else '')
@@ -413,7 +467,7 @@ def main():
     previous = read(options.baseline) if options.baseline else None
     report = dict(schema=1, version=manifest['version'], utc=stamp.isoformat(), state='running',
                   versions=manifest['versions'],
-                  profile=options.profile, runtime=options.runtime, physical_android_tested=False,
+                  profile=options.profile, runtime=options.runtime, physical_android_tested=False, decode=options.decode,
                   config_sha256=digest(ROOT / 'config/endpoints.json'), plan=safe(jobs), offline=[], results=[])
     save(report, directory, endpoints)
     if not options.skip_offline:
