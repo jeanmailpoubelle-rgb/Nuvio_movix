@@ -1,5 +1,13 @@
 # Changes
 
+## 26 December 2026 — Restore Ani.pm Beta and filter SeekStreaming placeholders
+
+- Sources EN+ `0.1.0-beta.24` accepts video and audio playlists scoped to one
+  Settlar VOD asset when the original trusted Beta master delegates to that asset.
+- Sources FR `1.8.39` / FR+ `1.9.0-beta.39` retry a refused SeekStreaming
+  startup HEAD with one small ranged GET. A complete tiny PNG or WebP remains
+  excluded. A partial image prefix does not exclude the stream.
+
 ## 22 December 2026 — SeekStreaming startup and Frembed quality labels
 
 - Sources FR `1.8.38` and FR+ `1.9.0-beta.38` omit migrated SeekStreaming links

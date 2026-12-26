@@ -1063,8 +1063,9 @@ range is inconclusive. A passing sample still establishes limited media access
 and does not establish successful player startup or continuous playback.
 For migrated SeekStreaming links, production also suppresses a single-variant
 or direct HLS playlist whose first segment reports a PNG or WebP content type
-and a file size of at most 1 KiB on HEAD. It does not sample the media body,
-reject ambiguous results, or change other source families.
+and a file size of at most 1 KiB on HEAD. If HEAD returns 405, one ranged
+GET requests up to 1 KiB and requires a complete tiny image in Content-Range
+before filtering. An image prefix belonging to a larger file stays eligible.
 
 A daily run's success must include completed validation/regression/publication/
 compatibility steps; a green run with skipped updater work does not pass preflight.

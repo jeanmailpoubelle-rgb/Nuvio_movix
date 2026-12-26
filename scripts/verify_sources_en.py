@@ -32,6 +32,21 @@ def probe_audio(stream, preferred_languages=None):
         lines = body.splitlines()
         groups = {attrs(l[18:]).get('AUDIO') for l in lines if l.startswith('#EXT-X-STREAM-INF:')}
         tracks = [attrs(l[13:]) for l in lines if l.startswith('#EXT-X-MEDIA:')]
+        def vod_scope(value):
+            parsed = urlsplit(urljoin(base, value))
+            if parsed.scheme != 'https' or parsed.netloc != 'vod.settlar.io' or parsed.query or parsed.fragment:
+                return None
+            match = re.fullmatch(r'(/[A-Za-z0-9]/[A-Za-z0-9_-]{16,80}/[A-Za-z0-9_-]{1,24})/[A-Za-z0-9_-]{1,32}/index\.m3u8', parsed.path)
+            return match[1] if match else None
+        master = urlsplit(stream['url'])
+        vod_asset = None
+        if (stream.get('server') == 'beta' and master.scheme == 'https' and master.netloc == 'embed.settlar.io'
+                and re.fullmatch(r'/backup/v1/h/[A-Za-z0-9_.-]+\.m3u8', master.path)):
+            children = [t['URI'] for t in tracks if t.get('TYPE') == 'AUDIO' and t.get('URI')]
+            children += [l.strip() for l in lines if l.strip() and not l.lstrip().startswith('#')]
+            scopes = {vod_scope(child) for child in children}
+            if len(scopes) == 1 and None not in scopes:
+                vod_asset = scopes.pop()
         wanted = set(stream.get('audioLanguages', []))
         if preferred_languages is not None:
             advertised={lang(t.get('LANGUAGE','')) for t in tracks if t.get('TYPE')=='AUDIO' and t.get('GROUP-ID') in groups and t.get('URI')}
@@ -45,7 +60,7 @@ def probe_audio(stream, preferred_languages=None):
             if url in seen:
                 continue
             seen.add(url)
-            if urlsplit(url).netloc != urlsplit(stream['url']).netloc:
+            if urlsplit(url).netloc != master.netloc and (not vod_asset or vod_scope(url) != vod_asset):
                 return {'ok':False, 'code':'AUDIO_ORIGIN_CHANGED'}
             result = probe_media({'url':url, 'headers':stream['headers'], 'format':'m3u8'})
             results.append({'language':language, 'ok':result['ok'], **{k:result[k] for k in ['byte_range','codec_checked','streams'] if k in result}, **({} if result['ok'] else {'code':'AUDIO_MEDIA_UNAVAILABLE'})})

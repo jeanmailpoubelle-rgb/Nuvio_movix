@@ -43,7 +43,11 @@ installation/playback evidence.
 
 ### Beta multi-audio setup and behaviour
 
-Availability check (21 December 2026): Beta has further recovered since the
+Availability check (26 December 2026): `0.1.0-beta.24` supports the new
+Settlar VOD rendition route. The Hunter S2E72 and Jujutsu Kaisen S1E1 public
+metadata controls passed live media, audio and subtitle checks.
+
+On 21 December 2026 Beta had further recovered since the
 [18 December outage](investigations/anipm-beta-2026-12-18.md) (kept as history).
 Both `ani.pm` and `anipm.pk` now report `available: true` for Hunter × Hunter
 (148 episodes), Apothecary Diaries S2 (24 episodes) and S3 (11 episodes).
@@ -71,9 +75,10 @@ For a published episode it exchanges `/copy?ep={episode}&lang=sub` for one fresh
 Settlar player grant, checks its expiry and exact embed origin/path, then reads
 the normal Settlar session. The language parameter selects a default, not a
 separate request for each audio language. The Beta master is accepted only under
-`embedOrigin + betaMediaPath` (currently `/backup/v1/h/`); referenced video/audio
-playlists must stay in that same owned route. These prefixes live in
-`config/sources-en.json`, separately from Standard's media host allowlist.
+`embedOrigin + betaMediaPath` (currently `/backup/v1/h/`). Referenced
+video/audio playlists must either all use that legacy route or all point to
+one asset on the verified Settlar VOD route at `vod.settlar.io`.
+Standard uses its separate media host policy.
 Never decode/rewrite the signed capability to invent an upstream URL.
 
 The original master keeps every audio rendition and quality, with

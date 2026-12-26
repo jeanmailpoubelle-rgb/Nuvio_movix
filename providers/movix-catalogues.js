@@ -3,7 +3,7 @@
  */
 (function () {
 'use strict';
-var PROVIDER_NAME = "Movix / Catalogues", PROVIDER_ID = "french-movix-catalogues", VERSION = "1.8.38";
+var PROVIDER_NAME = "Movix / Catalogues", PROVIDER_ID = "french-movix-catalogues", VERSION = "1.8.39";
 var INPUT_METADATA_ENABLED = false;
 var PREVIEW_INPUT_REQUIRED = false;
 var ENDPOINTS = {"catalogue":{"vidzy":"https://vidzy.org","lulu":["https://livavid.sbs","https://lulustream.com","https://luluvdo.com","https://luluvdoo.com","https://luluvid.com"],"mirrors":["https://nakios.live","https://movix.free"],"directories":[{"url":"https://nakios.org/","brand":"nakios","parser":"labelled-table"}]},"purstream":{"wrapperApi":"https://api.movix.dog","wrapperSite":"https://movix.dog","directApi":"https://api.purstream.id/api/v1","playbackSite":"https://purstream.club","status":"https://purstream.wiki/api/status"},"frembed":{"base":"https://frembed.cv"},"hosts":{"vidzy":["vidzy.org","vidzy.cc","vidzy.live","vidzy.lol"],"voe":["voe.*","tubeless.*","simpulum.*","urochs.*","nathanfromsubject.*","yip.su","metagnath.*","donaldlineelse.*","charlestoughrace.*","jeremyparticipantanything.*","magasavor.net","susanexpectcare.com","derricknationtop.com","caseyseemavoid.com"],"dood":["dood.*","d000d.*","d0000d.*","ds2play.*","ds2video.*","dsvplay.*","vide0.net","myvidplay.*","playmogo.*","dooodster.com","doodstream.com"],"uqload":["uqload.*"],"vidmoly":["vidmoly.*"],"streamwish":["streamwish.*","wish.*","strwish.*","swdyu.*","swhoi.*","streamhls.*","hgcloud.*","kswplayer.*","uqloads.*","embedwish.*","wishfast.*","sfastwish.*","playerwish.*","hlswish.*"],"mixdrop":["mixdrop.*","mxdrop.*","mdy48tn97.*"],"vidara":["vidara.to","vidara.so"],"seek":["embed4me.com","embedseek.com","embedseek.online","embedseek.xyz","seekplayer.me"],"dropload":["dropload.*","dr0pstream.*"],"sharecloudy":["sharecloudy.com"],"ansembed":["ansembed.*"],"smoothpre":["smoothpre.*"],"sendvid":["sendvid.com"]},"streams":{"minimumResolution":720},"limits":{"requests":24,"elapsedMs":45000,"hostConcurrency":3},"movix":{"directory":"https://movix.online/","mirrors":[{"api":"https://api.movix.cash","site":"https://movix.cash"}],"catalogues":["wiflix","fstream","coflix"],"sites":["https://movix.miami"],"extra":["custom","omega"]},"selection":{"targetSources":3,"hostPriority":["seek","sharecloudy","vidzy","vidara","uqload","voe","lulu","mixdrop","vidmoly","streamwish","dood","dropload"]},"yablom":{"defaultLanguage":"VF","mirrors":[{"site":"https://xatobam.com","search":"https://xatobam.com/1564e60/home/xatobam"},{"site":"https://zagziv.com","search":"https://zagziv.com/65b2ee4/home/zagziv"}],"directories":[{"url":"https://yablom.com/","parser":"brand-address"},{"url":"https://fmhy.net/non-english","parser":"fmhy"}]},"episodeMapping":{"tmdbApi":"https://api.themoviedb.org/3","inputCatalog":"auto","catalog":"https://catalog.nuvio.tv","cinemeta":"https://v3-cinemeta.strem.io","targets":{"custom":"nuvio-catalog","primary":"nuvio-catalog","direct":"nuvio-catalog","backup":"cinemeta","vidzy":"cinemeta","catalogue":"native","frembed":"nuvio-catalog","premium":"native","wiflix":"native","fstream":"native","coflix":"native","omega":"native","swiftflow":"nuvio-catalog","vodix":"native"}},"seek":{"redirectHosts":["turboembed.com"]},"vodix":{"origins":["https://vodix.top"],"maxBits":16,"maxAttempts":524288,"proofMs":8000}};
@@ -1477,7 +1477,8 @@ function request(url, referer, stage, ctx, extraHeaders, transport) {
         }
         var binary = transport && transport.binary;
         if (binary && typeof response.arrayBuffer !== 'function') throw failure(stage, 'binary bridge unavailable', 0);
-        var reading = binary ? Promise.resolve(response.arrayBuffer(transport.maxBytes)).then(function (body) { return new Uint8Array(body).subarray(0, transport.maxBytes); }) : response.text();
+        var reading = transport && transport.headersOnly ? Promise.resolve('') :
+            binary ? Promise.resolve(response.arrayBuffer(transport.maxBytes)).then(function (body) { return new Uint8Array(body).subarray(0, transport.maxBytes); }) : response.text();
         return reading.then(function (body) {
             if ((!binary && typeof body !== 'string') || body.length > (binary ? transport.maxBytes : 1024 * 1024)) throw new Error(stage + ': invalid or oversized body');
             event(stage, { host: loggedHost, status: response.status, ms: Date.now() - started });
@@ -2154,12 +2155,22 @@ function seekStartupPlaceholder(master, headers, ctx) {
         var first = uris(playlist)[0];
         var url = first && asUrl(first, playlist.url, false);
         if (!url || !/^https:\/\//.test(url)) return false;
-        return request(url, '', 'Seek startup segment', ctx, headers, {method:'HEAD'}).then(function (response) {
-            var read = response.headers && response.headers.get;
-            if (typeof read !== 'function') return false;
+        function tinyImage(response, ranged) {
+            if (!response.headers || typeof response.headers.get !== 'function') return false;
             var type = String(response.headers.get('content-type') || '').split(';')[0].trim();
             var length = String(response.headers.get('content-length') || '');
-            return /^image\/(?:png|webp)$/i.test(type) && /^[1-9]\d{0,3}$/.test(length) && Number(length) <= 1024;
+            if (!/^image\/(?:png|webp)$/i.test(type) || !/^[1-9]\d{0,3}$/.test(length) || Number(length) > 1024) return false;
+            var range = response.headers.get('content-range');
+            // A partial response may be a cover prefix for a much larger file.
+            if (ranged || range) return range === 'bytes 0-' + (Number(length)-1) + '/' + length;
+            return true;
+        }
+        return request(url, '', 'Seek startup segment', ctx, headers, {method:'HEAD',headersOnly:true}).then(function (response) {
+            return tinyImage(response,false);
+        }).catch(function (error) {
+            if (error.status !== 405) return false;
+            return request(url, '', 'Seek startup range', ctx, mergeHeaders(headers,{Range:'bytes=0-1023'}),
+                {method:'GET',headersOnly:true}).then(function (response) { return tinyImage(response,true); });
         });
     }
     return Promise.resolve().then(function () {

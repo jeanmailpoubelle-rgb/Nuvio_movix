@@ -1,5 +1,19 @@
 # Verification
 
+## 2026-12-26 — Settlar Beta and SeekStreaming startup fallback
+
+Hunter S2E72 and Jujutsu Kaisen S1E1 passed public fixture metadata, live
+video, preferred audio and caption checks with the new Settlar VOD route.
+Apothecary S2E1 and Your Name Beta returned media and verified audio/captions,
+with French audio still absent. The Beta master and playback headers stay
+intact and the new child route is limited to one asset.
+
+Stable and FR+ Mobile/TV runtime checks filtered the SeekStreaming image
+placeholder for Interstellar. The Dark Knight also returned tiny image
+placeholders on this sweep, including on the HEAD 405 fallback. Offline
+cases retain valid links and distinguish complete images from partial ranges.
+These checks do not certify playback inside Nuvio itself.
+
 ## 2026-12-22 — SeekStreaming startup and Frembed VOE MP4 labels
 
 Both released-configuration bundles were rebuilt and exercised through the

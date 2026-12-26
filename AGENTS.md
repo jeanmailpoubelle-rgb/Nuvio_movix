@@ -20,7 +20,10 @@ stop at a proposed plan. Read that guide before domain/resolver work.
   settings. Both playback names stay Sources EN+ for common sorting.
   Standard must make no Beta requests or await Beta; preserve stalled-entry tests.
   Beta requires mapped AniList episode membership in its availability response,
-  a fresh copy grant and the normal Settlar session, accepting only the configured owned /backup/v1/h/ media route.
+  a fresh copy grant and the normal Settlar session. Keep the master on the
+  owned /backup/v1/h/ route. It may reference the legacy route or a complete
+  video/audio set for one asset on vod.settlar.io. Reject mixed scopes and
+  foreign origins. Keep Standard independent of this route.
   Keep every master track, summarize preferred languages and validate referenced
   audio groups. The live verifier must probe preferred audio, not just video.
   Settlar session403 recovery reads the validated embed document and retries once
