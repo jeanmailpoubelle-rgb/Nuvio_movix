@@ -94,7 +94,8 @@ function request(url, referer, stage, ctx, extraHeaders, transport) {
         }
         var binary = transport && transport.binary;
         if (binary && typeof response.arrayBuffer !== 'function') throw failure(stage, 'binary bridge unavailable', 0);
-        var reading = binary ? Promise.resolve(response.arrayBuffer(transport.maxBytes)).then(function (body) { return new Uint8Array(body).subarray(0, transport.maxBytes); }) : response.text();
+        var reading = transport && transport.headersOnly ? Promise.resolve('') :
+            binary ? Promise.resolve(response.arrayBuffer(transport.maxBytes)).then(function (body) { return new Uint8Array(body).subarray(0, transport.maxBytes); }) : response.text();
         return reading.then(function (body) {
             if ((!binary && typeof body !== 'string') || body.length > (binary ? transport.maxBytes : 1024 * 1024)) throw new Error(stage + ': invalid or oversized body');
             event(stage, { host: loggedHost, status: response.status, ms: Date.now() - started });

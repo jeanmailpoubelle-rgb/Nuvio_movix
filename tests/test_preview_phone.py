@@ -27,7 +27,7 @@ class PreviewPhoneTests(unittest.TestCase):
             for track in ['', 'plugins/sources-fr-plus/']:
                 bundle.write_text(helper_bundle(ROOT/(track+'providers/movix-extra.js'),entry))
                 for runtime in ['tv','mobile']:
-                    for scenario in ['seek-modern', 'seek-modern-placeholder']:
+                    for scenario in ['seek-modern', 'seek-modern-placeholder', 'seek-modern-range-placeholder', 'seek-modern-range-prefix']:
                         with self.subTest(track=track, runtime=runtime, scenario=scenario):
                             _,summary=check(bundle,['603','movie',None,None],runtime=runtime,scenario=scenario,allow_empty=scenario.endswith('placeholder'),provider_settings={'episodeMetadataSource':'native'},log_sink=io.StringIO())
                             self.assertEqual(summary['pending_native_timers'],0)

@@ -934,7 +934,8 @@ function request(url, referer, stage, ctx, extraHeaders, transport) {
         }
         var binary = transport && transport.binary;
         if (binary && typeof response.arrayBuffer !== 'function') throw failure(stage, 'binary bridge unavailable', 0);
-        var reading = binary ? Promise.resolve(response.arrayBuffer(transport.maxBytes)).then(function (body) { return new Uint8Array(body).subarray(0, transport.maxBytes); }) : response.text();
+        var reading = transport && transport.headersOnly ? Promise.resolve('') :
+            binary ? Promise.resolve(response.arrayBuffer(transport.maxBytes)).then(function (body) { return new Uint8Array(body).subarray(0, transport.maxBytes); }) : response.text();
         return reading.then(function (body) {
             if ((!binary && typeof body !== 'string') || body.length > (binary ? transport.maxBytes : 1024 * 1024)) throw new Error(stage + ': invalid or oversized body');
             event(stage, { host: loggedHost, status: response.status, ms: Date.now() - started });
@@ -1611,12 +1612,22 @@ function seekStartupPlaceholder(master, headers, ctx) {
         var first = uris(playlist)[0];
         var url = first && asUrl(first, playlist.url, false);
         if (!url || !/^https:\/\//.test(url)) return false;
-        return request(url, '', 'Seek startup segment', ctx, headers, {method:'HEAD'}).then(function (response) {
-            var read = response.headers && response.headers.get;
-            if (typeof read !== 'function') return false;
+        function tinyImage(response, ranged) {
+            if (!response.headers || typeof response.headers.get !== 'function') return false;
             var type = String(response.headers.get('content-type') || '').split(';')[0].trim();
             var length = String(response.headers.get('content-length') || '');
-            return /^image\/(?:png|webp)$/i.test(type) && /^[1-9]\d{0,3}$/.test(length) && Number(length) <= 1024;
+            if (!/^image\/(?:png|webp)$/i.test(type) || !/^[1-9]\d{0,3}$/.test(length) || Number(length) > 1024) return false;
+            var range = response.headers.get('content-range');
+            // A partial response may be a cover prefix for a much larger file.
+            if (ranged || range) return range === 'bytes 0-' + (Number(length)-1) + '/' + length;
+            return true;
+        }
+        return request(url, '', 'Seek startup segment', ctx, headers, {method:'HEAD',headersOnly:true}).then(function (response) {
+            return tinyImage(response,false);
+        }).catch(function (error) {
+            if (error.status !== 405) return false;
+            return request(url, '', 'Seek startup range', ctx, mergeHeaders(headers,{Range:'bytes=0-1023'}),
+                {method:'GET',headersOnly:true}).then(function (response) { return tinyImage(response,true); });
         });
     }
     return Promise.resolve().then(function () {

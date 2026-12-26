@@ -192,6 +192,21 @@ function betaMedia(url) {
     return u.origin===config.embedOrigin&&!u.username&&!u.password&&!u.hash&&u.pathname.startsWith(config.betaMediaPath)&&/^[A-Za-z0-9_.-]+\.m3u8$/.test(u.pathname.slice(config.betaMediaPath.length));
   }catch(_error){return false;}
 }
+function betaChildScope(value) {
+  try {
+    const url=new URL(value);
+    if(url.origin!=='https://vod.settlar.io'||url.username||url.password||url.hash||url.search)return '';
+    const match=/^(\/[A-Za-z0-9]\/[A-Za-z0-9_-]{16,80}\/[A-Za-z0-9_-]{1,24})\/[A-Za-z0-9_-]{1,32}\/index\.m3u8$/.exec(url.pathname);
+    return match?.[1]||'';
+  }catch(_error){return '';}
+}
+function betaChildrenAccepted(children) {
+  if(children.every(betaMedia))return true;
+  // The trusted Beta master can delegate a complete video/audio set to a
+  // single Settlar VOD asset. Keep the master itself on the original grant.
+  const scope=betaChildScope(children[0]);
+  return !!scope&&children.every(child=>betaChildScope(child)===scope);
+}
 async function betaChannel(io,mapped,original,settings,trace) {
   const endpoint=io.baseUrl+config.betaServerPath+mapped.anilistId;
   const headers={Accept:'application/json',Referer:io.baseUrl+'/'};
@@ -214,7 +229,7 @@ async function renderSession(io,session,mapped,original,server,mode) {
   if(!(server==='beta'?betaMedia(url):config.mediaHosts.includes(new URL(url).hostname))||session.kind!=='hls')throw Input.fail('EN_MEDIA_PROTOCOL_UNSUPPORTED');
   const playbackHeaders={'User-Agent':config.userAgent,'Referer':config.embedOrigin+'/','Origin':config.embedOrigin};
   const hls=Playlist.parse(await io.text(url,playbackHeaders),url);
-  if(server==='beta'&&[...hls.variants.map(v=>v.URI),...hls.audioTracks.map(t=>t.url)].some(uri=>!betaMedia(uri)))throw Input.fail('EN_BETA_MEDIA_ORIGIN_CONFLICT');
+  if(server==='beta'&&!betaChildrenAccepted([...hls.variants.map(v=>v.URI),...hls.audioTracks.map(t=>t.url)]))throw Input.fail('EN_BETA_MEDIA_ORIGIN_CONFLICT');
   const audio=hls.audioGroups?hls.audioLanguages:[Playlist.language(session.audioLang)].filter(Boolean);
   const tracks=Playlist.subtitleTracks([...(session.subtitles||[]),...hls.subtitles]);
   if(!Playlist.eligible(audio,tracks,original))throw Input.fail('EN_LANGUAGE_FILTERED');

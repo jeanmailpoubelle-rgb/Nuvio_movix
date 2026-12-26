@@ -49,7 +49,7 @@ def helper_bundle(provider, entry):
     return text.replace(marker, '\n' + entry + marker, 1)
 
 
-def fixture_response(provider, url, scenario):
+def fixture_response(provider, url, scenario, method='GET'):
     media = 'https://cdn.example/master.m3u8'
     multi_audio = '#EXTM3U\n#EXT-X-MEDIA:TYPE=AUDIO,GROUP-ID="audio",LANGUAGE="french",NAME="Français"\n#EXT-X-MEDIA:TYPE=AUDIO,GROUP-ID="audio",LANGUAGE="english",NAME="English"\n#EXT-X-STREAM-INF:BANDWIDTH=1000000,AUDIO="audio"\nvideo.m3u8'
     if scenario.startswith(('fr-tmdb-batch','vodix-batch','coflix-batch')):
@@ -70,7 +70,7 @@ def fixture_response(provider, url, scenario):
         if '/hls/grant/master.m3u8?' in url:return '#EXTM3U\n#EXT-X-STREAM-INF:RESOLUTION=3840x2160,BANDWIDTH=22000000\nvideo.m3u8'
         if url.endswith(('/subtitles.json','/external-subtitles')):return []
         raise AssertionError('Unexpected batch-proof request')
-    if scenario in ('seek-modern', 'seek-modern-placeholder'):
+    if scenario.startswith('seek-modern'):
         fixture=json.loads((ROOT/'tests/fixtures/seek-modern.json').read_text())
         if '/api/v1/video?' in url:return {'__fixture_response':{'status':404,'body':''}}
         if '/api/public/resolve?file1=abc' in url:return fixture['mapping']
@@ -81,6 +81,11 @@ def fixture_response(provider, url, scenario):
         if url=='https://cdn.example/modern/master.m3u8':return '#EXTM3U\n#EXT-X-STREAM-INF:BANDWIDTH=1000000,RESOLUTION=1920x1080\nvideo.m3u8'
         if url=='https://cdn.example/modern/video.m3u8':return '#EXTM3U\n#EXTINF:4,\nsegment.ts'
         if url=='https://cdn.example/modern/segment.ts':
+            if 'range' in scenario:
+                if method=='HEAD':return {'__fixture_response':{'status':405,'body':''}}
+                total = '70' if scenario.endswith('placeholder') else '2500000'
+                return {'__fixture_response':{'status':206,'body':'','headers':{
+                    'content-type':'image/png','content-length':'70','content-range':f'bytes 0-69/{total}'}}}
             kind, length = ('image/png','70') if scenario.endswith('placeholder') else ('video/mp2t','4096')
             return {'__fixture_response':{'status':200,'body':'','headers':{'content-type':kind,'content-length':length}}}
         raise AssertionError('Unexpected modern Seek request')
@@ -648,7 +653,10 @@ def check(provider, args, live=False, scenario='direct', metadata_key='', provid
             grant = json.loads(body)
             assert hashlib.sha256((grant['challenge'] + ':' + grant['nonce']).encode()).digest()[0] == 0
             assert json.loads(headers_json)['Content-Type'] == 'application/json'
-        result = fixture_response(name, url, scenario)
+        if scenario.startswith('seek-modern'):
+            result = fixture_response(name, url, scenario, method)
+        else:
+            result = fixture_response(name, url, scenario)
         override = result.get('__fixture_response', {}) if isinstance(result, dict) else {}
         if override: result = override['body']
         if scenario == 'frembed-domain' and url.startswith('https://frembed.cv/api/'):
@@ -658,7 +666,7 @@ def check(provider, args, live=False, scenario='direct', metadata_key='', provid
             assert method == 'POST' and body == 'searchword=Matrix'
             assert json.loads(headers_json)['Content-Type'] == 'application/x-www-form-urlencoded'
         if scenario.startswith('seek-modern') and url.endswith('/segment.ts'):
-            assert method == 'HEAD'
+            assert method == 'HEAD' or ('range' in scenario and method == 'GET' and json.loads(headers_json)['Range']=='bytes=0-1023')
         if not live and (url.endswith('/api/player/resolve') or url == 'https://vidara.to/api/stream'):
             assert method == 'POST'
             payload = json.loads(body)
@@ -798,8 +806,8 @@ def check(provider, args, live=False, scenario='direct', metadata_key='', provid
             assert all(('/api/tmdb/' if scenario.startswith('coflix-batch') else '/api/vodix/') not in url for url in calls) if not accepted else True
         else:
             assert not result
-    elif not live and scenario in ('seek-modern', 'seek-modern-placeholder'):
-        assert len(calls)==7
+    elif not live and scenario.startswith('seek-modern'):
+        assert len(calls)==(8 if 'range' in scenario else 7)
         if scenario.endswith('placeholder'):
             assert not result
             assert any(e['stage']=='missing-playlist' and e['data']['reason']=='image-placeholder' for e in resolver_events)

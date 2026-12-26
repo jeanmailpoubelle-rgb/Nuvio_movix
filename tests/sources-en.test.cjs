@@ -278,6 +278,30 @@ test('Beta rejects foreign referenced audio or video and keeps unavailability vi
   const t=load({scraperId:'repo:sources-en-diagnostic',settings:{diagnosticServer:'beta'}}),r=await t.ctx.module.exports.getStreams('603','movie');
   assert.ok(r.length<=8);assert.ok(r.some(x=>x.name==='Serveur Beta'&&x.url.includes('Titre non proposé')));assert.match(r[0].url,/0 lien/);
 });
+
+test('Beta accepts Settlar VOD children only when they all belong to one asset',async()=>{
+  const asset='https://vod.settlar.io/v/fixture-asset-123456789/asset';
+  const master=betaFixture.master.replace(
+    /https:\/\/embed\.settlar\.io\/backup\/v1\/h\/fixture-([a-z-]+)\.m3u8\?sig=keep%2F/g,
+    (_,track)=>asset+'/'+track+'/index.m3u8');
+  assert.ok(master.includes(asset));
+  const lookup=playlist=>load({scraperId:'repo:sources-en-anipm-beta',respond:url=>betaResponse(url,{master:playlist})});
+  const healthy=lookup(master),rows=await healthy.run();
+  assert.equal(rows.length,1);
+  assert.equal(rows[0].url,betaFixture.session.source);
+  assert.ok(!healthy.calls.some(call=>call.url.startsWith('https://vod.settlar.io/')));
+  for(const changed of [
+    master.replace(asset,asset.replace('/asset','/wrong')),
+    master.replace('https://vod.settlar.io','https://foreign.example'),
+    master.replace('https://vod.settlar.io','https://vod.settlar.io:8443'),
+    master.replace('/index.m3u8','/index.m3u8?unexpected=1'),
+  ]) {
+    assert.notEqual(changed,master);
+    const invalid=lookup(changed);
+    assert.equal((await invalid.run()).length,0);
+    assert.ok(invalid.logs.some(line=>line.includes('EN_BETA_MEDIA_ORIGIN_CONFLICT')));
+  }
+});
 test('ani.zip missing, partial, unreadable and unavailable records never veto an AniBridge mapping',async()=>{
   for(const inventory of [{},{mappings:{anilist_id:null},episodes:{}},{mappings:{anilist_id:11061},episodes:{130:{tvdbShowId:null,tvdbId:null,seasonNumber:null,episodeNumber:null}}},
     {__fixture_response:{status:404,body:'missing'}},'<html>unavailable</html>']) {
