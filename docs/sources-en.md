@@ -43,7 +43,14 @@ installation/playback evidence.
 
 ### Beta multi-audio setup and behaviour
 
-Availability check (21 December 2026): Beta has further recovered since the
+Availability check (26 December 2026): Both public domains advertise Beta for
+Hunter × Hunter, Apothecary Diaries S2 and S3, and Jujutsu Kaisen S1. Hunter's
+Beta control under both configured adapters and Jujutsu Kaisen S1E1 under public
+metadata fixtures still return no Beta stream. Their masters now reference
+video and audio playlists on `vod.settlar.io`, outside the current Beta
+media policy. See the [26 December maintenance report](investigations/maintenance-2026-12-26.md).
+
+On 21 December, Beta had further recovered since the
 [18 December outage](investigations/anipm-beta-2026-12-18.md) (kept as history).
 Both `ani.pm` and `anipm.pk` now report `available: true` for Hunter × Hunter
 (148 episodes), Apothecary Diaries S2 (24 episodes) and S3 (11 episodes).
