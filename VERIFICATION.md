@@ -1,5 +1,15 @@
 # Verification
 
+## 2026-12-29 — Frembed domain move
+
+The `.cv` API redirected to `.blog` and returned HTTP 403 with
+`Invalid Referer`. Direct `.blog` requests confirmed the expected TMDB
+identities and returned inventories for Interstellar, The Matrix and The
+Office S1E1. On stable and FR+, both Mobile and TV wrappers returned four
+sampled media links for Interstellar and one for The Office S1E1. The
+Office control still reported one denied sibling request. Media probes
+sampled bytes and did not verify physical playback.
+
 ## 2026-12-26 — Settlar Beta and SeekStreaming startup fallback
 
 Hunter S2E72 and Jujutsu Kaisen S1E1 passed public fixture metadata, live
