@@ -1,5 +1,11 @@
 # Changes
 
+## 29 December 2026 — Restore Frembed discovery
+
+- Sources FR `1.8.40` and FR+ `1.9.0-beta.40` use `frembed.blog` for the
+  API, Referer and premium request Origin. The former `.cv` domain redirects
+  there and API requests carrying the old Referer return HTTP 403.
+
 ## 26 December 2026 — Restore Ani.pm Beta and filter SeekStreaming placeholders
 
 - Sources EN+ `0.1.0-beta.24` accepts video and audio playlists scoped to one

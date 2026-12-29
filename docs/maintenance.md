@@ -60,6 +60,10 @@ a passing JVM test is not physical TV evidence. Sources Host0.3.1 now includes F
 
 ## Normal and deep maintenance
 
+Fetch `origin/main` before either tier and record the commit being audited.
+Fast-forward a clean local `main`. Use a separate worktree at the fetched
+revision if local changes or commits belong to another task.
+
 Use the **Upstream health audit** workflow for either tier. Select **smoke**
 for normal maintenance and **deep** for release checks, a reported regression
 across titles, or after changing a provider, its domain, or episode mapping.
