@@ -993,6 +993,17 @@ not prove physical Pixel/Xiaomi ngrok, playback, reboot or idle battery acceptan
 
 ### Vodix
 
+**29 December 2026 follow-up.** After the user reported playback working
+again, fresh FR+ Mobile checks returned a Vodix `2160p · MULTI` link for
+Interstellar, Game of Thrones S1E1, and Harry Potter and the Deathly Hallows:
+Part 1. Standard FFmpeg decoded three startup frames from each sample. The
+sampled video fragments lacked the markers handled by
+[Movix TV's December 17 fix](https://github.com/movixstream/MovixOpenSource/commit/7120fc60f700d3c92a3fb85ec275529fc1a63524).
+The first Interstellar lookup returned no link, and a fresh lookup succeeded.
+The earlier maintenance run received HTTP 403 before decoding. The recovery
+required no plugin or Nuvio update. The exact upstream change and coverage
+beyond these startup samples remain unverified.
+
 Run `python3 scripts/audit.py --provider vodix --profile deep --runtime both` for the bounded
 UHD/empty controls. Distinguish missing catalogue rows from challenge/exchange403.
 Never cache proofs/grants or strip URL arguments. Validate same-origin exchange
